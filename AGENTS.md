@@ -54,6 +54,14 @@ Use its Python API through the adapter, following DEP-01–02 and [docs/HTFS.md]
 - Keep calls/prompts in the LLM module and use callbacks at the UI boundary. LLM-01 is the allowed task inventory.
 - Use target-day history as context, not material to restate. CAP-03 governs heading cleanup/nested bullets; D-01 requires consent to the complete resulting proposal.
 
+## Capturing notes from AI agents
+
+For user requests to save notes or conversation summaries to the diary, read
+[diary-capture](ai/skills/diary-capture/SKILL.md). It uses the existing unattended
+CLI, preserves supplied text, requires review of generated summaries, and
+checks uncertain outcomes before retrying. Keep this user workflow distinct
+from the development skills below.
+
 ## Verification and documentation
 
 Update focused behavior tests when behavior changes; see [docs/Testing.md](docs/Testing.md) for coverage and selected mathematical properties. Use focused assertions for outcomes and preserved data in capture, navigation, TODOs, storage and backend failures. Run at least:

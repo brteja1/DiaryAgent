@@ -68,6 +68,17 @@ Files use dates such as `25_03_2026.md`. Captures have time headings; repeated c
   - Reviewed the retry logic.
 ```
 
+## Capture from AI agents
+
+Ask an agent to read [the diary-capture skill](ai/skills/diary-capture/SKILL.md),
+then ask it to save your notes, for example: “Save these notes to my diary for
+yesterday.” Supplied text is captured verbatim; agent-written summaries are
+shown for approval before saving. The skill uses the unattended CLI and the
+existing diary configuration, including safe handling of uncertain saves.
+
+The skill is repository-local. Agents can read it directly; automatic discovery
+depends on the agent host's skill installation mechanism.
+
 ## TODOs and viewing
 
 ```bash
