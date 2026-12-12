@@ -87,21 +87,9 @@ def _capture_in_editor(agent: DiaryAgent, day_text: str | None) -> int:
     adapter = get_htfs_adapter(agent.diary_dir)
     all_tags = adapter.list_tags()
 
-    def rewrite(text: str) -> str:
-        candidate = agent.synthesize_entry(text, day_text=day_text)
-        return agent.prepare_rewrite_for_review(
-            candidate, day_text=day_text, original=text
-        )
-
-    final_entry, suggested_tags = launch_editor(
+    final_entry, _ = launch_editor(
         state="Capturing update",
         info_message=capture_info_message(day_text),
-        rewrite=rewrite if agent.llm_enabled else None,
-        suggest_tags=(
-            (lambda text: agent.suggest_tags_for_text(text, all_tags))
-            if agent.llm_enabled
-            else None
-        ),
     )
     path, appended = agent.append_entry_verbatim(final_entry, day_text=day_text)
     if not appended:
@@ -111,14 +99,16 @@ def _capture_in_editor(agent: DiaryAgent, day_text: str | None) -> int:
     try:
         section = agent.latest_section_for_file(path)
         if section is not None:
+            print(f"Tags for {section.section_id}: {section.body[:120]}")
             selected = prompt_for_section_tags(
                 all_tags,
                 adapter.get_top_level_tags(),
                 adapter.get_all_tag_paths(),
-                suggested_tags=suggested_tags,
             )
             if selected:
                 agent.set_section_tags(section, selected, additive=True)
+        else:
+            print("No unique section is available for tagging; use tags apply with a unique ID.")
     except PersistenceError as exc:
         print(f"Note saved; tagging pending. {exc}", file=sys.stderr)
         return 1
@@ -135,36 +125,9 @@ def _capture_text(agent: DiaryAgent, text: str, day_text: str | None) -> int:
     if not text.strip():
         print("No update captured.")
         return 0
-    entry = text
-    if agent.llm_enabled and sys.stdin.isatty():
-        try:
-            candidate = agent.synthesize_entry(text, day_text=day_text)
-            candidate = agent.prepare_rewrite_for_review(
-                candidate, day_text=day_text, original=text
-            )
-            candidate, skipped = agent.review_entry_todos(candidate)
-            if candidate != text:
-                print("Proposed content (empty means no append):\n")
-                print(candidate)
-                if prompt_yes_no("Save this complete proposal?"):
-                    entry = candidate
-                    for match in skipped:
-                        task = match.existing_task
-                        print(
-                            f"Accepted omission of similar TODO: {match.candidate_text} "
-                            f"(matches {task.file_path.name}:{task.line_number})"
-                        )
-                else:
-                    print("Proposal declined; saving original text.")
-        except RuntimeError as exc:
-            print(
-                f"Rewrite unavailable; saving original text. ({exc})", file=sys.stderr
-            )
-    elif agent.llm_enabled:
-        print("Unattended capture: saving original text without LLM changes.")
-    path, appended = agent.append_entry_verbatim(entry, day_text=day_text)
+    path, appended = agent.append_entry_verbatim(text, day_text=day_text)
     if appended:
-        _print_saved_capture(path, entry)
+        _print_saved_capture(path, text)
     else:
         print("No update captured.")
     return 0
@@ -187,18 +150,6 @@ def _print_search_results(matches: Sequence[SearchResult], heading: str) -> None
         )
         print(f"\n[{_search_result_label(match)}]{tag_suffix}")
         print(match.snippet)
-
-
-def _resolve_tag_expression(
-    agent: DiaryAgent, adapter: HTFSAdapter, raw_tag_filter: str
-) -> str:
-    normalized = raw_tag_filter.strip()
-    if not normalized:
-        return ""
-    if any(operator in normalized for operator in "&|~()"):
-        return normalized
-    available_tags = adapter.get_all_tag_paths()
-    return agent.tag_expression_from_natural_language(normalized, available_tags)
 
 
 def _section_ids_for_tag_expression(
@@ -228,7 +179,7 @@ def run_search(
 
     if tag_filter:
         adapter = get_htfs_adapter(agent.diary_dir)
-        tag_expression = _resolve_tag_expression(agent, adapter, tag_filter)
+        tag_expression = tag_filter.strip()
         if not tag_expression:
             print("No diary sections matched the provided tag filter.")
             return 0
@@ -265,40 +216,7 @@ def run_search(
         return 0
 
     matches = agent.search(query, section_ids=section_ids)
-    if not agent.llm_enabled:
-        if section_ids is not None:
-            print(
-                "LLM model is not configured; showing basic text search results for the provided tag filter.",
-                file=sys.stderr,
-            )
-        else:
-            print(
-                "LLM model is not configured; showing basic text search results.",
-                file=sys.stderr,
-            )
-        _print_search_results(matches, "Basic text search results:")
-        return 0
-    try:
-        answer = agent.answer_query(query, matches)
-    except RuntimeError as exc:
-        warning = "Warning: LLM search is unavailable; showing basic text search results instead."
-        if str(exc):
-            warning = f"{warning} ({exc})"
-        print(warning, file=sys.stderr)
-        _print_search_results(matches, "Basic text search results:")
-        return 0
-
-    print(answer)
-    if matches:
-        print("\nRelevant excerpts:")
-        for match in matches:
-            tag_suffix = (
-                f" [tags: {', '.join(match.section_tags)}]"
-                if match.section_tags
-                else ""
-            )
-            print(f"\n[{_search_result_label(match)}]{tag_suffix}")
-            print(match.snippet)
+    _print_search_results(matches, "Text search results:")
     return 0
 
 
@@ -333,11 +251,6 @@ def run_show_day(agent: DiaryAgent, day_text: str | None = None) -> int:
         print(f"[{path.name}]")
         print(body)
         return 0
-    show_suggest_tags = (
-        (lambda text: agent.suggest_tags_for_text(text, adapter.list_tags()))
-        if agent.llm_enabled
-        else None
-    )
     show_diary_entry(
         path.name,
         body,
@@ -367,7 +280,6 @@ def run_show_day(agent: DiaryAgent, day_text: str | None = None) -> int:
             adapter.get_top_level_tags(),
             adapter.get_all_tag_paths(),
         ),
-        suggest_tags=show_suggest_tags,
         delete_section=lambda current_title, heading: agent.delete_section(
             agent.diary_dir / current_title,
             heading,
@@ -460,23 +372,6 @@ def run_recovery(
     else:
         operation = agent.persistence().retry(identifier)
     print(f"Operation {operation.id}: {operation.status}")
-    return 0
-
-
-def run_tags_suggest(agent: DiaryAgent, day_text: str, time_text: str) -> int:
-    section = resolve_section(agent, day_text, time_text)
-    adapter = get_htfs_adapter(agent.diary_dir)
-    available_tags = adapter.list_tags()
-    if not available_tags:
-        print("No HTFS tags are available to suggest from.")
-        return 0
-    suggestions = agent.suggest_section_tags(section, available_tags)
-    if not suggestions:
-        print(f"No tag suggestions for {section.section_id}.")
-        return 0
-    print(f"[{section.section_id}]")
-    for tag in suggestions:
-        print(tag)
     return 0
 
 

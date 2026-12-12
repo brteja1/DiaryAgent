@@ -8,7 +8,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from diary_agent_app import cli, commands, core, llm, service
+from diary_agent_app import cli, commands, core, service
 from diary_agent_app.htfs_adapter import HTFSAdapter
 from diary_agent_app.models import AppConfig
 from diary_agent_app.persistence import OperationJournal, PersistenceError
@@ -19,7 +19,7 @@ from diary_agent_app.service import DiaryAgent
 def tagged(tmp_path):
     path = tmp_path / "14_11_2026.md"
     path.write_bytes(b"Preamble  \r\n## 09:00\r\n\r\nA note  \r\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     section = agent.section_for_id(path.name + "#09:00")
     agent.set_section_tags(section, ["Old"])
     return agent, path, section, HTFSAdapter(tmp_path)
@@ -201,7 +201,7 @@ def test_capture_tag_failure_reports_saved_note_and_recoverable_operation(
 ):
     """O-PERSIST-03/O-QUAL-03: rejected lists and exceptions cannot report success."""
     monkeypatch.setattr(
-        cli, "load_or_initialize_config", lambda: AppConfig(tmp_path, None)
+        cli, "load_or_initialize_config", lambda: AppConfig(tmp_path)
     )
     monkeypatch.setattr(commands, "launch_editor", lambda **kw: ("Saved note", []))
     monkeypatch.setattr(commands, "prompt_for_section_tags", lambda *a, **kw: ["New"])
@@ -261,7 +261,7 @@ class Missing(importlib.abc.MetaPathFinder):
 sys.meta_path.insert(0,Missing())
 from diary_agent_app import cli
 from diary_agent_app.models import AppConfig
-cli.load_or_initialize_config=lambda:AppConfig(Path(sys.argv[1]),None)
+cli.load_or_initialize_config=lambda:AppConfig(Path(sys.argv[1]))
 assert cli.main(['capture','--day','14_11_2026'])==0
 assert cli.main(['todos'])==0
 assert cli.main(['show','14_11_2026'])==0
@@ -283,21 +283,13 @@ assert cli.main(['show','14_11_2026'])==0
     )
 
 
-def test_generated_metadata_is_validated_but_verbatim_legacy_text_is_preserved(
+def test_invalid_legacy_metadata_is_preserved(
     tmp_path, monkeypatch
 ):
-    """O-TODO-08/O-CAP-13: validation is a proposal guard, never hidden save processing."""
-    monkeypatch.setattr(commands.sys.stdin, "isatty", lambda: True)
-    invalid = "- [ ] Model task [due: 31-02-2026] [priority: urgent]"
-    monkeypatch.setattr(
-        llm,
-        "ollama",
-        SimpleNamespace(chat=lambda **kw: {"message": {"content": invalid}}),
-    )
-    agent = DiaryAgent(tmp_path, "test-model")
-    assert commands.run_capture(agent, "Original note", "14_11_2026") == 0
+    """O-TODO-08/O-CAP-13: invalid metadata remains verbatim and unvalidated."""
+    invalid = "- [ ] Legacy task [due: 31-02-2026] [priority: urgent]"
+    agent = DiaryAgent(tmp_path)
     path = tmp_path / "14_11_2026.md"
-    assert "Model task" not in path.read_text() and "Original note" in path.read_text()
     agent.append_entry_verbatim(invalid, "14_11_2026")
     task = agent.scan_pending_tasks()[0]
     assert task.due == "31-02-2026" and task.priority == "urgent"
@@ -309,7 +301,7 @@ def test_generated_metadata_is_validated_but_verbatim_legacy_text_is_preserved(
 @pytest.mark.parametrize("raw", ["16-11-2026", "2026-11-16", "16_11_2026"])
 def test_legacy_due_status_retains_original_spelling(tmp_path, raw):
     """O-TODO-08: recognized dates have equal interpretation and distinct raw spelling."""
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     agent.append_entry_verbatim(
         f"- [ ] Task [due: {raw}] [priority: high]", "14_11_2026"
     )
@@ -317,15 +309,6 @@ def test_legacy_due_status_retains_original_spelling(tmp_path, raw):
     assert task.due == raw and task.due_status == task.priority_status == "validated"
 
 
-def test_completed_history_cannot_remove_new_open_task(tmp_path):
-    """O-TODO-04: compare open-task keys, not state-erased checkbox lines."""
-    path = tmp_path / "14_11_2026.md"
-    path.write_text("## 09:00\n\n- [x] Buy milk\n")
-    agent = DiaryAgent(tmp_path, "test-model")
-    assert (
-        agent.prepare_rewrite_for_review("- [ ] Buy milk", "14_11_2026")
-        == "- [ ] Buy milk"
-    )
 
 
 def test_relative_year_one_produces_navigable_filename(tmp_path):
@@ -334,7 +317,7 @@ def test_relative_year_one_produces_navigable_filename(tmp_path):
 
     target = str((dt.date(1, 1, 1) - dt.date.today()).days)
     assert core.parse_explicit_day_input(target) == "01_01_0001"
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     path, _ = agent.append_entry_verbatim("Year one", target)
     assert path.name == "01_01_0001.md" and agent.dated_diary_files() == [path]
 
@@ -466,15 +449,6 @@ def test_viewer_refreshes_committed_deletion_when_metadata_fails(tagged, monkeyp
     assert len(notices) == 1 and "partial" in notices[0] and "Operation" in notices[0]
 
 
-@pytest.mark.parametrize(
-    "input_line", ["- [ ] Call tomorrow", "- [ ] Call [due: tomorrow]"]
-)
-def test_out_of_range_proposal_dates_fail_without_mutating_notes(tmp_path, input_line):
-    """TODO-02/08: date overflow is explicit; a proposal never writes notes."""
-    agent = DiaryAgent(tmp_path, "model")
-    with pytest.raises(RuntimeError, match="outside the supported calendar"):
-        agent.prepare_rewrite_for_review(input_line, "31_12_9999")
-    assert not list(tmp_path.glob("*.md"))
 
 
 def test_conflicting_known_tag_subset_is_not_adopted_on_repeated_retries(
@@ -523,7 +497,7 @@ def test_partial_todo_batch_retains_all_intent_without_replaying_files(
     second = tmp_path / "15_11_2026.md"
     first.write_text("- [ ] First\n")
     second.write_text("- [ ] Second\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     tasks = agent.scan_pending_tasks()
     write = service.write_markdown
 
@@ -587,7 +561,7 @@ def test_mutation_interruption_retains_truthful_outcome_and_exit_status(
 ):
     """CLI-02/PERSIST-02/03: Ctrl+C during I/O cannot hide a committed/unknown write."""
     monkeypatch.setattr(
-        cli, "load_or_initialize_config", lambda: AppConfig(tmp_path, None)
+        cli, "load_or_initialize_config", lambda: AppConfig(tmp_path)
     )
     if stage == "content":
 

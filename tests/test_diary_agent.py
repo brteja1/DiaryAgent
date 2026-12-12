@@ -9,7 +9,7 @@ import diary_agent_app.commands as commands
 from diary_agent_app.service import DiaryAgent
 import diary_agent_app.cli as cli
 import diary_agent_app.service as service
-from diary_agent_app import llm, models
+from diary_agent_app import models
 import diary_agent_app.core as core
 from diary_agent_app.htfs_adapter import HTFSAdapter
 import diary_agent_app.ui as ui
@@ -22,14 +22,14 @@ def test_parse_config_text_ignores_comments_and_invalid_lines():
         # comment
         diary_path = /tmp/diary
         invalid line
-        llm_model = llama3
+        unused_key = unused
         extra=value=with=equals
         """
     )
 
     assert parsed == {
         "diary_path": "/tmp/diary",
-        "llm_model": "llama3",
+        "unused_key": "unused",
         "extra": "value=with=equals",
     }
 
@@ -40,7 +40,7 @@ def test_load_or_initialize_config_reads_required_entries(monkeypatch, tmp_path)
     config_path = fake_home / ".config" / "diary_agent" / "config.txt"
     config_path.parent.mkdir(parents=True)
     config_path.write_text(
-        "diary_path=~/journal\nllm_model=qwen2.5\nhtfs_path=~/HTFS\n",
+        "diary_path=~/journal\nunused_key=unused\nhtfs_path=~/HTFS\n",
         encoding="utf-8",
     )
     monkeypatch.setattr(commands.Path, "home", lambda: fake_home)
@@ -49,10 +49,9 @@ def test_load_or_initialize_config_reads_required_entries(monkeypatch, tmp_path)
     config = core.load_or_initialize_config()
 
     assert config.diary_dir == fake_home / "journal"
-    assert config.llm_model == "qwen2.5"
 
 
-def test_load_or_initialize_config_allows_missing_llm_model(monkeypatch, tmp_path):
+def test_load_or_initialize_config_allows_missing_optional_settings(monkeypatch, tmp_path):
     """CFG-01–03: observable contract regression."""
     fake_home = tmp_path / "home"
     config_path = fake_home / ".config" / "diary_agent" / "config.txt"
@@ -65,7 +64,6 @@ def test_load_or_initialize_config_allows_missing_llm_model(monkeypatch, tmp_pat
     config = core.load_or_initialize_config()
 
     assert config.diary_dir == fake_home / "journal"
-    assert config.llm_model is None
 
 
 def test_load_or_initialize_config_non_interactive_missing_required_values_raises(
@@ -107,35 +105,21 @@ def test_load_config_ignores_legacy_htfs_path(monkeypatch, tmp_path):
     monkeypatch.setattr(core.Path, "home", lambda: tmp_path)
     config = core.load_or_initialize_config()
     assert config.diary_dir == tmp_path / "journal"
-    assert config.llm_model is None
 
 
-def test_write_config_needs_only_diary_path_and_optional_model(tmp_path):
+def test_write_config_needs_only_diary_path(tmp_path):
     """CFG-01–03: observable contract regression."""
     config_path = tmp_path / "config.txt"
     core.write_config(
         config_path,
         tmp_path / "journal",
-        "qwen2.5",
-    )
-
-    assert config_path.read_text(encoding="utf-8") == (
-        f"diary_path={tmp_path / 'journal'}\n" f"llm_model=qwen2.5\n"
-    )
-
-
-def test_write_config_omits_llm_model_when_not_configured(tmp_path):
-    """CFG-01–03: observable contract regression."""
-    config_path = tmp_path / "config.txt"
-    core.write_config(
-        config_path,
-        tmp_path / "journal",
-        None,
     )
 
     assert config_path.read_text(encoding="utf-8") == (
         f"diary_path={tmp_path / 'journal'}\n"
     )
+
+
 
 
 def test_cli_requires_bundled_htfs_before_loading_config(monkeypatch, tmp_path, capsys):
@@ -170,7 +154,7 @@ def test_cli_htfs_initialization_failure_prevents_capture(
     monkeypatch.setattr(
         cli,
         "load_or_initialize_config",
-        lambda: core.AppConfig(diary_dir=diary_dir, llm_model=None),
+        lambda: core.AppConfig(diary_dir=diary_dir),
     )
 
     def unavailable(_boundary):
@@ -210,7 +194,7 @@ def test_search_does_not_hide_htfs_read_failures(monkeypatch, tmp_path):
 
     monkeypatch.setattr(service, "HTFSAdapter", BrokenAdapter)
     with pytest.raises(RuntimeError, match="HTFS read failed"):
-        DiaryAgent(tmp_path, model=None).search("note")
+        DiaryAgent(tmp_path).search("note")
 
 
 def test_show_does_not_mask_runtime_errors_as_ui_fallback(monkeypatch, tmp_path):
@@ -223,12 +207,12 @@ def test_show_does_not_mask_runtime_errors_as_ui_fallback(monkeypatch, tmp_path)
 
     monkeypatch.setattr(commands, "show_diary_entry", broken_viewer)
     with pytest.raises(RuntimeError, match="HTFS read failed"):
-        commands.run_show_day(DiaryAgent(tmp_path, model=None), "14_11_2026")
+        commands.run_show_day(DiaryAgent(tmp_path), "14_11_2026")
 
 
 def test_append_entry_appends_to_existing_daily_file(tmp_path):
     """DATA-01–02, CAP-06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     today = dt.date(2026, 3, 26)
     existing_path = agent.today_file(today)
     existing_path.write_text("## 09:15\n\n- first note\n", encoding="utf-8")
@@ -260,7 +244,7 @@ def test_append_entry_appends_to_existing_daily_file(tmp_path):
 
 def test_append_entry_verbatim_uses_serial_suffix_for_same_minute(tmp_path):
     """DATA-01–02, CAP-06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     today = dt.date(2026, 3, 26)
     existing_path = agent.today_file(today)
     existing_path.write_text("## 14:30\n\n- first note\n", encoding="utf-8")
@@ -310,7 +294,7 @@ def test_parse_day_sections_returns_timestamp_sections_with_stable_ids(tmp_path)
         "  - nested detail\n",
         encoding="utf-8",
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     sections = agent.parse_day_sections(file_path)
 
@@ -337,7 +321,7 @@ def test_parse_day_sections_supports_serialized_timestamp_headings(tmp_path):
         "## 14:30\n\n" "- first note\n\n" "## 14:30:2\n\n" "- second note\n",
         encoding="utf-8",
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     sections = agent.parse_day_sections(file_path)
 
@@ -354,7 +338,7 @@ def test_parse_day_sections_ignores_text_before_first_timestamp_heading(tmp_path
         "orphan text\n" "## 09:15\n\n" "- first note\n",
         encoding="utf-8",
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     sections = agent.parse_day_sections(file_path)
 
@@ -370,7 +354,7 @@ def test_section_for_id_returns_matching_section(tmp_path):
         "## 09:15\n\n" "- first note\n\n" "## 14:30\n\n" "- second note\n",
         encoding="utf-8",
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     section = agent.section_for_id("26_03_2026.md#14:30")
 
@@ -382,7 +366,7 @@ def test_section_for_id_returns_matching_section(tmp_path):
 
 def test_section_for_id_returns_none_for_missing_section(tmp_path):
     """DATA-08: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     assert agent.section_for_id("26_03_2026.md#14:30") is None
 
@@ -391,7 +375,7 @@ def test_delete_section_removes_markdown_section_and_htfs_resource(tmp_path):
     """VIEW-05/08/09, PERSIST-01: actual content/resource deletion."""
     path = tmp_path / "26_03_2026.md"
     path.write_text("## 09:15\n\n- first note\n\n## 14:30\n\n- second note\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     selected = agent.section_for_id(path.name + "#09:15")
     agent.set_section_tags(selected, ["Old"])
     assert agent.delete_section(path, "09:15") == "## 14:30\n\n- second note"
@@ -406,7 +390,7 @@ def test_delete_section_returns_none_when_heading_is_missing(monkeypatch, tmp_pa
     file_path = tmp_path / "26_03_2026.md"
     original = "## 09:15\n\n- first note\n"
     file_path.write_text(original, encoding="utf-8")
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     constructed = {"count": 0}
 
     class FakeAdapter:
@@ -445,7 +429,7 @@ def test_htfs_adapter_loads_section_from_resource_path(tmp_path):
         "## 14:30\n\n" "- second note\n",
         encoding="utf-8",
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     adapter = HTFSAdapter(boundary=tmp_path)
 
     section = adapter.load_section_by_resource_path(
@@ -480,7 +464,7 @@ def test_build_parser_accepts_tags_apply_command():
 
 def test_run_tags_show_prints_section_tags(monkeypatch, tmp_path, capsys):
     """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     section = models.DiarySection(tmp_path / "26_03_2026.md", "14:30", "- second note")
     monkeypatch.setattr(commands, "resolve_section", lambda *_args: section)
 
@@ -508,7 +492,7 @@ def test_run_tags_apply_creates_and_applies_tags(tmp_path, capsys):
     """TAG-04/05: hierarchical creation and additive section associations."""
     path = tmp_path / "26_03_2026.md"
     path.write_text("## 14:30\n\nA note\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     section = agent.section_for_id(path.name + "#14:30")
     agent.set_section_tags(section, ["Existing"])
     assert (
@@ -523,40 +507,11 @@ def test_run_tags_apply_creates_and_applies_tags(tmp_path, capsys):
     assert section.section_id in capsys.readouterr().out
 
 
-def test_run_tags_suggest_uses_available_htfs_tags(monkeypatch, tmp_path, capsys):
-    """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
-    section = models.DiarySection(tmp_path / "26_03_2026.md", "14:30", "- second note")
-    monkeypatch.setattr(commands, "resolve_section", lambda *_args: section)
-    monkeypatch.setattr(
-        agent,
-        "suggest_section_tags",
-        lambda section, available_tags: (
-            ["Project/DiaryAgent"] if "Project/DiaryAgent" in available_tags else []
-        ),
-    )
-
-    class FakeAdapter:
-        def list_tags(self):
-            return ["Project/DiaryAgent", "Topic/Retrieval"]
-
-        def get_top_level_tags(self):
-            return []
-
-        def get_all_tag_paths(self):
-            return []
-
-    monkeypatch.setattr(commands, "get_htfs_adapter", lambda *_args: FakeAdapter())
-
-    exit_code = commands.run_tags_suggest(agent, "26_03_2026", "14:30")
-
-    assert exit_code == 0
-    assert capsys.readouterr().out == "[26_03_2026.md#14:30]\nProject/DiaryAgent\n"
 
 
 def test_run_tags_list_prints_all_tags(monkeypatch, tmp_path, capsys):
     """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     class FakeAdapter:
         def list_tags(self):
@@ -572,7 +527,7 @@ def test_run_tags_list_prints_all_tags(monkeypatch, tmp_path, capsys):
 
 def test_run_tags_tree_prints_hierarchy(monkeypatch, tmp_path, capsys):
     """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     class FakeAdapter:
         def list_tags(self):
@@ -602,7 +557,7 @@ def test_run_tags_tree_prints_hierarchy(monkeypatch, tmp_path, capsys):
 
 def test_run_tags_tree_rejects_missing_root(monkeypatch, tmp_path, capsys):
     """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     class FakeAdapter:
         def list_tags(self):
@@ -636,7 +591,7 @@ def test_run_tags_delete_recursively_deletes_descendants_first(monkeypatch, tmp_
     monkeypatch.setattr(HTFSAdapter, "delete_tag", observe)
     assert (
         commands.run_tags_delete(
-            DiaryAgent(tmp_path, None),
+            DiaryAgent(tmp_path),
             "Alpha",
             descendants=True,
             only_unused=False,
@@ -650,7 +605,7 @@ def test_run_tags_delete_recursively_deletes_descendants_first(monkeypatch, tmp_
 
 def test_run_tags_delete_blocks_when_tags_are_used(monkeypatch, tmp_path, capsys):
     """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     deleted = []
 
     class FakeAdapter:
@@ -722,40 +677,13 @@ def test_build_parser_accepts_tag_list_and_tree():
     assert tag_only_args.tags == "Project/DiaryAgent"
 
 
-def test_run_capture_interactive_prompts_for_tags_and_applies_them(
-    monkeypatch, tmp_path
-):
-    """CAP-07, TAG-03: actual saved capture followed by explicit tagging."""
-    agent = DiaryAgent(tmp_path, "model")
-    adapter = commands.get_htfs_adapter(tmp_path)
-    adapter.add_tags(["Project/DiaryAgent", "Topic/Retrieval"])
-    monkeypatch.setattr(
-        agent, "suggest_tags_for_text", lambda text, all_tags: ["Topic/Retrieval"]
-    )
-
-    def editor(**kwargs):
-        suggestions = kwargs["suggest_tags"]("Final note")
-        return "Final note", suggestions
-
-    def prompt(all_tags, top_level_tags, all_paths, suggested_tags=()):
-        assert "Project" in top_level_tags
-        assert "Project/DiaryAgent" in all_paths
-        assert suggested_tags == ["Topic/Retrieval"]
-        return ["Project/DiaryAgent"]
-
-    monkeypatch.setattr(commands, "launch_editor", editor)
-    monkeypatch.setattr(commands, "prompt_for_section_tags", prompt)
-    assert commands.run_capture(agent, day_text="26_03_2026") == 0
-    section = agent.parse_day_sections(tmp_path / "26_03_2026.md")[0]
-    assert section.body == "Final note"
-    assert adapter.section_tags(section) == ["DiaryAgent"]
 
 
-def test_run_show_day_hides_llm_tag_suggestions_when_model_missing(
+def test_run_show_day_has_no_model_tag_actions(
     monkeypatch, tmp_path
 ):
     """VIEW-01/02/07: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model=None)
+    agent = DiaryAgent(diary_dir=tmp_path)
     target = tmp_path / "05_03_2026.md"
     target.write_text("## 14:30\n\n- note\n", encoding="utf-8")
 
@@ -807,29 +735,6 @@ def test_comma_separated_tag_completer_completes_after_commas():
     assert all(c.start_position == -2 for c in second)
 
 
-def test_synthesize_entry_strips_headings_and_preserves_nested_bullets(monkeypatch):
-    """CAP-03: observable contract regression."""
-
-    class FakeOllama:
-        @staticmethod
-        def chat(*, model, messages):
-            return {
-                "message": {
-                    "content": "## Work\n- Project work\n  - Finished auth cleanup\n  - Added tests"
-                }
-            }
-
-    monkeypatch.setattr(llm, "ollama", FakeOllama())
-
-    synthesized = llm.synthesize_entry(
-        model="test-model",
-        raw_update="worked on project",
-        today_context="",
-    )
-
-    assert synthesized == (
-        "- Project work\n" "  - Finished auth cleanup\n" "  - Added tests"
-    )
 
 
 def test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files(tmp_path):
@@ -843,7 +748,7 @@ def test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files(tmp_pa
         encoding="utf-8",
     )
     (tmp_path / "ignore.txt").write_text("- [ ] ignored\n", encoding="utf-8")
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     tasks = agent.scan_pending_tasks()
 
@@ -856,63 +761,10 @@ def test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files(tmp_pa
     ]
 
 
-def test_todo_proposal_ignores_optional_todo_metadata(tmp_path):
-    """TODO-04–05, CAP-11/13 (proposal only; saving requires consent): observable contract regression."""
-    (tmp_path / "25_03_2026.md").write_text(
-        "- [ ] Buy milk [due: tomorrow]\n",
-        encoding="utf-8",
-    )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
-
-    deduped = agent.dedupe_entry(
-        "- [ ] buy milk! [priority: high]\n"
-        "- [ ] Call mom [due: Friday]\n"
-        "- regular note\n"
-    )
-
-    assert deduped == "- [ ] Call mom [due: Friday]\n- regular note"
 
 
-def test_todo_proposal_removes_existing_and_new_duplicate_open_todos(tmp_path):
-    """TODO-04–05, CAP-11/13 (proposal only; saving requires consent): observable contract regression."""
-    (tmp_path / "25_03_2026.md").write_text(
-        "- [ ] Buy milk\n",
-        encoding="utf-8",
-    )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
-
-    deduped = agent.dedupe_entry(
-        "- [ ] buy milk!\n" "- [ ] Call mom\n" "- [ ] call mom\n" "- regular note\n"
-    )
-
-    assert deduped == "- [ ] Call mom\n- regular note"
 
 
-def test_todo_proposal_can_omit_a_declined_similar_task(monkeypatch, tmp_path):
-    """TODO-04–05, CAP-11/13 (proposal only; saving requires consent): observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
-    existing = models.PendingTask(
-        file_path=Path("25_03_2026.md"),
-        line_number=3,
-        text="Submit expenses",
-    )
-    match = models.SimilarTodoMatch(
-        candidate_text="Submit expense report",
-        existing_task=existing,
-    )
-    monkeypatch.setattr(
-        agent,
-        "find_similar_open_todo",
-        lambda text: match if "expense" in text else None,
-    )
-
-    entry, skipped = agent.review_entry_todos(
-        "- [ ] Submit expense report\n- regular note",
-        confirm=lambda _match: False,
-    )
-
-    assert entry == "- regular note"
-    assert skipped == [match]
 
 
 def test_search_returns_best_matching_history_chunks(tmp_path):
@@ -925,7 +777,7 @@ def test_search_returns_best_matching_history_chunks(tmp_path):
         "- login bug resurfaced in staging\n",
         encoding="utf-8",
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     results = agent.search("login bug", limit=2)
 
@@ -953,7 +805,7 @@ def test_search_attaches_section_tags_to_matching_excerpts(monkeypatch, tmp_path
             return ["Project/DiaryAgent"] if section.heading == "14:30" else []
 
     monkeypatch.setattr(service, "HTFSAdapter", FakeAdapter)
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     results = agent.search("login bug", limit=1)
 
@@ -976,7 +828,7 @@ def test_search_matches_sections_via_tags(monkeypatch, tmp_path):
             return ["Project/DiaryAgent"] if section.heading == "14:30" else []
 
     monkeypatch.setattr(service, "HTFSAdapter", FakeAdapter)
-    agent = DiaryAgent(diary_dir=tmp_path, model=None)
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     results = agent.search("DiaryAgent", limit=5)
 
@@ -987,51 +839,16 @@ def test_search_matches_sections_via_tags(monkeypatch, tmp_path):
     assert results[0].score > 0
 
 
-def test_run_search_falls_back_to_basic_text_search_when_llm_is_unavailable(
-    monkeypatch, tmp_path, capsys
-):
-    """SEARCH-01–06: observable contract regression."""
-    (tmp_path / "25_03_2026.md").write_text(
-        "## 14:30\n\n- fixed login bug\n",
-        encoding="utf-8",
-    )
-
-    class FakeAdapter:
-        def __init__(self, *args, **kwargs):
-            pass
-
-        def section_tags(self, section):
-            return ["Project/DiaryAgent"]
-
-    monkeypatch.setattr(service, "HTFSAdapter", FakeAdapter)
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
-
-    def fake_answer_query(_query, _matches):
-        raise RuntimeError("model unavailable")
-
-    monkeypatch.setattr(agent, "answer_query", fake_answer_query)
-
-    exit_code = commands.run_search(agent, "login bug")
-    captured = capsys.readouterr()
-
-    assert exit_code == 0
-    assert (
-        "Warning: LLM search is unavailable; showing basic text search results instead."
-        in captured.err
-    )
-    assert "Basic text search results:" in captured.out
-    assert "[25_03_2026.md#14:30] [tags: Project/DiaryAgent]" in captured.out
-    assert "fixed login bug" in captured.out
 
 
-def test_run_search_supports_raw_tag_expressions_without_llm(
+def test_run_search_supports_raw_tag_expressions(
     monkeypatch, tmp_path, capsys
 ):
     """SEARCH-01–06: observable contract regression."""
     (tmp_path / "25_03_2026.md").write_text(
         "## 14:30\n\n- fixed login bug\n", encoding="utf-8"
     )
-    agent = DiaryAgent(diary_dir=tmp_path, model=None)
+    agent = DiaryAgent(diary_dir=tmp_path)
 
     class FakeAdapter:
         def __init__(self, *args, **kwargs):
@@ -1065,83 +882,8 @@ def test_run_search_supports_raw_tag_expressions_without_llm(
     assert "fixed login bug" in captured.out
 
 
-def test_run_search_translates_natural_language_tag_filters_when_llm_enabled(
-    monkeypatch, tmp_path, capsys
-):
-    """SEARCH-01–06: observable contract regression."""
-    (tmp_path / "25_03_2026.md").write_text(
-        "## 14:30\n\n- fixed login bug\n", encoding="utf-8"
-    )
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
-
-    class FakeAdapter:
-        def __init__(self, *args, **kwargs):
-            self.expressions = []
-
-        def get_all_tag_paths(self):
-            return ["Project/DiaryAgent", "Topic/Retrieval"]
-
-        def query_resource_paths(self, expression):
-            self.expressions.append(expression)
-            return [f"{tmp_path / '25_03_2026.md'}#14:30"]
-
-        def load_section_by_resource_path(self, agent_obj, resource_path):
-            return models.DiarySection(
-                tmp_path / "25_03_2026.md", "14:30", "- fixed login bug"
-            )
-
-        def section_tags(self, section):
-            return ["Project/DiaryAgent"]
-
-    fake_adapter = FakeAdapter()
-    monkeypatch.setattr(commands, "get_htfs_adapter", lambda *_args: fake_adapter)
-    monkeypatch.setattr(
-        agent,
-        "tag_expression_from_natural_language",
-        lambda request, available_tags: (
-            "(Project/DiaryAgent|Topic/Retrieval)" if "login" in request else ""
-        ),
-    )
-
-    exit_code = commands.run_search(agent, tag_filter="login work")
-    captured = capsys.readouterr()
-
-    assert exit_code == 0
-    assert fake_adapter.expressions == ["(Project/DiaryAgent|Topic/Retrieval)"]
-    assert "Tag search results:" in captured.out
-    assert "[25_03_2026.md#14:30] [tags: Project/DiaryAgent]" in captured.out
 
 
-def test_answer_query_includes_section_tags_in_prompt(monkeypatch):
-    """SEARCH-01–06: observable contract regression."""
-    captured = {}
-
-    class FakeOllama:
-        @staticmethod
-        def chat(*, model, messages):
-            captured["model"] = model
-            captured["messages"] = messages
-            return {"message": {"content": "Answer"}}
-
-    monkeypatch.setattr(llm, "ollama", FakeOllama())
-
-    answer = llm.answer_query(
-        model="test-model",
-        query="What happened with login bugs?",
-        matches=[
-            models.SearchResult(
-                file_path=Path("25_03_2026.md"),
-                snippet="- fixed login bug",
-                score=3,
-                section_tags=("Project/DiaryAgent", "Topic/Retrieval"),
-            )
-        ],
-    )
-
-    assert answer == "Answer"
-    user_message = captured["messages"][1]["content"]
-    assert "Tags: Project/DiaryAgent, Topic/Retrieval" in user_message
-    assert captured["model"] == "test-model"
 
 
 def test_parse_explicit_day_input_accepts_dd_mm_yyyy():
@@ -1176,7 +918,7 @@ def test_parse_explicit_day_input_rejects_non_dd_mm_yyyy():
 
 def test_entry_options_are_sorted_newest_first_with_preview_and_search_text(tmp_path):
     """SEARCH-01–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     (tmp_path / "25_03_2026.md").write_text("\n- earlier entry\n", encoding="utf-8")
     (tmp_path / "27_03_2026.md").write_text(
         "- latest entry\nsecond line\n", encoding="utf-8"
@@ -1196,7 +938,7 @@ def test_entry_options_are_sorted_newest_first_with_preview_and_search_text(tmp_
 
 def test_run_show_day_opens_requested_file_in_ui(monkeypatch, tmp_path):
     """VIEW-01/02/07: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     target = tmp_path / "05_03_2026.md"
     target.write_text("- Met with product\n- [ ] Send notes\n", encoding="utf-8")
     monkeypatch.setattr(agent, "ensure_storage", lambda: None)
@@ -1254,7 +996,7 @@ def test_run_show_day_opens_requested_file_in_ui(monkeypatch, tmp_path):
 
 def test_run_show_day_defaults_to_today_when_day_omitted(monkeypatch, tmp_path):
     """VIEW-01/02/07: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     today = dt.date(2026, 3, 28)
     target = agent.today_file(today)
     target.write_text("- Defaulted to today\n", encoding="utf-8")
@@ -1288,7 +1030,7 @@ def test_run_show_day_asks_to_show_latest_entry_when_today_missing(
     monkeypatch, tmp_path
 ):
     """VIEW-01/02/07: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     today = dt.date(2026, 4, 5)
     older = tmp_path / "31_03_2026.md"
     latest = tmp_path / "01_04_2026.md"
@@ -1337,7 +1079,7 @@ def test_run_show_day_falls_back_to_stdout_when_ui_unavailable(
     monkeypatch, tmp_path, capsys
 ):
     """VIEW-01/02/07: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     target = tmp_path / "05_03_2026.md"
     target.write_text("- Met with product\n- [ ] Send notes\n", encoding="utf-8")
     monkeypatch.setattr(agent, "ensure_storage", lambda: None)
@@ -1363,7 +1105,7 @@ def test_run_show_day_falls_back_to_stdout_when_ui_unavailable(
 
 def test_run_show_day_reports_missing_file(monkeypatch, tmp_path, capsys):
     """VIEW-01/02/07: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     target = tmp_path / "05_03_2026.md"
     monkeypatch.setattr(agent, "ensure_storage", lambda: None)
     monkeypatch.setattr(
@@ -1403,7 +1145,7 @@ def test_run_tags_show_prints_all_sections_tags_when_time_is_none(
     monkeypatch, tmp_path, capsys
 ):
     """TAG-02–06: observable contract regression."""
-    agent = DiaryAgent(diary_dir=tmp_path, model="test-model")
+    agent = DiaryAgent(diary_dir=tmp_path)
     day_file = tmp_path / "26_03_2026.md"
     day_file.write_text(
         "## 10:00\n- first note\n## 14:30\n- second note", encoding="utf-8"

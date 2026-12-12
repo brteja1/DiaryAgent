@@ -1,34 +1,37 @@
 {
   "schema_version": 1,
-  "version": "1.1",
-  "reviewed_implementation_revision": "c6432d3 plus reviewed working-tree repairs; exact source hashes below",
+  "version": "1.2",
+  "reviewed_implementation_revision": "Working-tree review, 12 December 2026; exact source fingerprints below",
   "specification": "docs/Specification.md",
-  "specification_version": "1.0",
-  "specification_sha256": "2acf78b68dd24ab28cc00e91cd2fa7835b2276befbfb112b49510cf119c13fab",
+  "specification_version": "1.1",
+  "specification_sha256": "ef99fb95e4664ee498267250f396b4589c8e5fe3e7e32921bedec337af0af10a",
   "catalog_revision": "15bbc590a8c18289464cddaeef4ba5fdb323fc2a",
   "catalog_source_sha256": {
-    "concepts/HoareTriple.md": "3bb69dea989349b7cd7b189a43464f10d20aef6a48eed3b1c86f08d887fc5e99",
-    "concepts/TransitionSystem.md": "ef94e179f22c87ae0e353b42070c51fe1c64c1840dc1f603184f5d18d18b9b26",
-    "concepts/TotalOrder.md": "0a869cf0ada52de382103235483d280191ca4dcef897aa18b2f28ce9b8257b57",
-    "concepts/OptionType.md": "e05b66c4c249423f2c4e87ca8a9c1fa47902872f7b478ed6d80a39203ff58dc2",
-    "concepts/EquivalenceRelation.md": "d2c7f7cb61aaab107d6cab200e07ff8a4fd6ee2bc50670991049bfb5b542421b",
-    "data/shared.json": "f3c72cc4d38e667202a6b3ae5ca17f23b43fec563c103e922c2e4b90f94dbe68"
+    "concepts/HoareTriple.md": "54baffbb45cf2a0d65df4abfb49c52449c0f9367b27e2f81c29afed5882f17d2",
+    "concepts/TransitionSystem.md": "944dd76e6fa2f1cc88b0a2c67dd30e785e2b6b10eedc81a8db9ca00572cfeca9",
+    "concepts/TotalOrder.md": "19d8f9223e7698b776df3ad940989786799f59a5ff04687637cf21e044d145b9",
+    "concepts/OptionType.md": "5da7b29f88d2f8fac9da3d22990ed006be8dbc7aaa12d16edf3799c615b58b19",
+    "concepts/EquivalenceRelation.md": "c2e5de6f6375f93d5f95ab06546324f53411f487a40d073738f71e4e55830449",
+    "data/shared.json": "05b467e5cb62e2bf50cfb86bc938d1b31407893035943340e37724cdb5748949"
   },
   "runtime_source_sha256": {
     "diary_agent.py": "c113fc9376bbd00c714841b398dde2b8a60712879872d6a5762f90b545af5cfa",
     "diary_agent_app/__init__.py": "62842899d354e45eb9fe18aa91d436fdb1502a9818397a4d2213b3fd251143b6",
-    "diary_agent_app/cli.py": "22acc146651ce8d3f35f1407b81d05dd4dc647ecdf9156d4f90a36c95c7b9138",
-    "diary_agent_app/commands.py": "879b8e481cc768ff277e28ae452e057775a9a40ce699be77e59d7a99e163f3da",
-    "diary_agent_app/core.py": "2040594b14fc66b4d12e675df79c2f26c3f1b17954eba29c065c4acadf44745f",
-    "diary_agent_app/htfs_adapter.py": "54538b795a0214eae5b4c3b64be97f62c7b4fa3db833ef99c9f5f781af17613a",
-    "diary_agent_app/llm.py": "98d4bdf6294b40484a180a97d2eed882789a7ca40c9db7c10fd8cc2f0f54e62a",
+    "diary_agent_app/cli.py": "1b26d8ab7a04616ab3c4b11c894438540a6fd2301f25d455e27aa8d9350383e4",
+    "diary_agent_app/commands.py": "a3a9a232c7ad3e219c16ece58c8f6ccb86924169307feac09e5e0f443acf29a1",
+    "diary_agent_app/core.py": "a9e0749b9d02175c0224491043ceb55ba1d76279745c8547c7ea11066e572050",
+    "diary_agent_app/htfs_adapter.py": "56df2ab1eec85f92f7f303b896e51b8fb718f9efe2ef1e9f1372ee6f2089db1d",
     "diary_agent_app/markdown.py": "fc73eaa0f0d3cc97faa305997b3d5aca18992f9d0d76de19fb064b4c9836b411",
-    "diary_agent_app/models.py": "d652a090b117a8a5b2f1d57283c81cabf9a57dbaf55bd3f3893790c921a8b9e0",
+    "diary_agent_app/models.py": "776c7651b3dc72994c1e92e9ce044a5c364ad5db4c611ad36209991a2407c59c",
     "diary_agent_app/persistence.py": "b90892b946d08c267acf2da2b37aadd784016383e91a347456772655a63f817d",
-    "diary_agent_app/service.py": "08848f21bf0c74218f2d079c63279ceb46753f5862deceeaa2f1e553ef30b6ec",
+    "diary_agent_app/service.py": "17137b68b82319b9e05f87ad3bcec09389a1d43d67b4b7d5952229a4f568dd23",
     "diary_agent_app/todo_metadata.py": "bb15bf5a2d1f0d6abf63eea9f0b882a9ba556c42d34f1c2fb8a5008dca07cd31",
-    "diary_agent_app/ui.py": "caf36c9e85713142eeea97c55f44aed2405b4e70ce0920e490e7b5617c15d40e",
-    "diary_agent_app/viewer.py": "725a5a2889e20da24d8663055f420d0c63c7a7682b37fed7f809bc6d7d4a3bb1"
+    "diary_agent_app/ui.py": "7ac4849b3def6ad26a939d0bfa3285b6847db0bc4725ea10e465821aaaa19519",
+    "diary_agent_app/viewer.py": "f9330efa63c8c85498f1b6e155611deaebc5c1da11aaa744e18064eabbac418b",
+    "scripts/install.py": "f5b7fac50a86dd344d804328383dcab9164c0b620ccd73629177705c875ec5cf",
+    "requirements.txt": "393e1bbc77239375bb44f8291c2bb520026ca9d129f533c5aa052e492995e0a9",
+    "ai/skills/diary-assist/SKILL.md": "5d48a52cf6d372d9d7646e35f4ee0fe588c4932001f2691f24c6422e1212703b",
+    "ai/skills/diary-capture/SKILL.md": "03a971279aa29b52c40e9e69c22df26346d0e6d7effd0c1cbd1215b1dd88ccbd"
   },
   "profiles": {
     "direct-contract": {
@@ -55,7 +58,7 @@
         "operation/TotalOrder-basis-le",
         "axiom/TotalOrder-transitive"
       ],
-      "representation": "Carrier is supported Gregorian date, years 1..9999. Python date comparison/equality models le; filenames are rendered observations, not lexical order keys. Relative integer parsing may fail on overflow but cannot reject/change representation of an otherwise supported date. Previous/next return optional neighbor, not a synthetic sentinel date. format_diary_date renders fixed-width day/month/year explicitly, including year 0001; overflow remains an explicit error. format_diary_date renders fixed-width day/month/year explicitly, including year 0001; overflow remains an explicit error. format_diary_date renders fixed-width day/month/year explicitly, including year 0001; overflow remains an explicit error."
+      "representation": "Carrier is supported Gregorian date, years 1..9999. Python date comparison/equality models le; filenames are rendered observations, not lexical order keys. Relative integer parsing may fail on overflow but cannot reject/change representation of an otherwise supported date. Previous/next return optional neighbor, not a synthetic sentinel date. format_diary_date renders fixed-width day/month/year explicitly, including year 0001; overflow remains an explicit error."
     },
     "selection": {
       "catalog": [
@@ -118,7 +121,7 @@
     {
       "id": "O-DOC-01",
       "clause": "DOC-01",
-      "specification_locator": "docs/Specification.md:20",
+      "specification_locator": "docs/Specification.md:9",
       "symbols": [
         "docs/Specification.md",
         "docs/Requirements.md",
@@ -129,17 +132,17 @@
       "catalog_profile": "direct-contract",
       "representation": "direct-contract",
       "admissible_inputs": "Documentation changes under direct user authority.",
-      "allowed_outcomes": "Specification owns behavior; other documents summarize without override.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use this document as the behavior authority, subject to direct user instructions. Use Requirements as the feature index. Use Design for architecture, AGENTS for contributor instructions, and README for setup and use. Change this specification before an approved behavior change. Then change the related documents.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-DOC-02",
       "clause": "DOC-02",
-      "specification_locator": "docs/Specification.md:21",
+      "specification_locator": "docs/Specification.md:10",
       "symbols": [
         "docs/Specification.md",
         "docs/Testing.md",
@@ -148,17 +151,17 @@
       "catalog_profile": "direct-contract",
       "representation": "direct-contract",
       "admissible_inputs": "Current implementation-status statements and historical evidence.",
-      "allowed_outcomes": "Explicitly distinguish target/current/nonbinding/historical statements.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep approved targets, implementation status, and open decisions separate. Future contains proposals only. Historical findings do not add current requirements. Tests do not show full conformance.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Current status prose reconciled; v1.0 violations explicitly labeled historical. Specification clauses remain authoritative and unchanged in policy."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-DATA-01",
       "clause": "DATA-01",
-      "specification_locator": "docs/Specification.md:56",
+      "specification_locator": "docs/Specification.md:38",
       "symbols": [
         "service.DiaryAgent.ensure_storage",
         "service.DiaryAgent.day_file",
@@ -167,8 +170,8 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Configured writable root, UTF-8-encodable text and supported diary dates.",
-      "allowed_outcomes": "Create root and write only correctly named dd_mm_yyyy.md daily files.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use the configured diary directory. Make it when necessary. Use UTF-8 and `dd_mm_yyyy.md` day filenames.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_append_entry_appends_to_existing_daily_file",
         "test_relative_year_one_produces_navigable_filename"
@@ -177,12 +180,12 @@
         "P07-relative-year-one"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-02",
       "clause": "DATA-02",
-      "specification_locator": "docs/Specification.md:57",
+      "specification_locator": "docs/Specification.md:39",
       "symbols": [
         "service.DiaryAgent._append_body",
         "service.DiaryAgent.unique_entry_timestamp_heading"
@@ -190,20 +193,19 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Nonempty accepted body; empty/whitespace-only is a no-change input.",
-      "allowed_outcomes": "Append exact body inside fresh time framing; preserve prior identities; serials increase.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Add each accepted nonempty capture under a `## HH:MM` heading. Add blank-line separation outside the submitted body. For repeated captures in one minute, use `## HH:MM:2`, then increasing serial numbers. Keep existing section IDs.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_append_entry_verbatim_uses_serial_suffix_for_same_minute",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_append_entry_verbatim_uses_serial_suffix_for_same_minute"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-03",
       "clause": "DATA-03",
-      "specification_locator": "docs/Specification.md:58",
+      "specification_locator": "docs/Specification.md:40",
       "symbols": [
         "markdown.section_heading",
         "markdown.DiaryDocument.parse",
@@ -212,8 +214,8 @@
       "catalog_profile": "identity",
       "representation": "identity",
       "admissible_inputs": "Arbitrary external UTF-8 Markdown, including preambles and repeated reserved delimiters.",
-      "allowed_outcomes": "Every recognized timestamp-shaped line delimits a section; no silent renaming; ID derives filename and heading.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use `## HH:MM` and `## HH:MM:<serial>` as section boundaries. Other headings are body text. Text before the first timestamp heading is outside the parsed sections.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_parse_day_sections_returns_timestamp_sections_with_stable_ids",
         "test_parse_day_sections_supports_serialized_timestamp_headings",
@@ -221,12 +223,12 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-04",
       "clause": "DATA-04",
-      "specification_locator": "docs/Specification.md:59",
+      "specification_locator": "docs/Specification.md:41",
       "symbols": [
         "core.parse_explicit_day_input",
         "core.format_diary_date",
@@ -235,8 +237,8 @@
       "catalog_profile": "calendar",
       "representation": "calendar",
       "admissible_inputs": "Strict valid dd_mm_yyyy or signed relative integer; target must be representable.",
-      "allowed_outcomes": "Resolve supported dates to canonical day input; invalid/overflow inputs are explicit errors.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Accept a correct Gregorian `dd_mm_yyyy` day or a relative day integer. Resolve relative days from the local current date. Reject other formats, impossible dates, and results outside the runtime date range. Do not wrap or clamp dates.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_invalid_day_is_rejected",
         "test_parse_explicit_day_input_accepts_relative_days",
@@ -246,34 +248,32 @@
         "P07-relative-year-one"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-05",
       "clause": "DATA-05",
-      "specification_locator": "docs/Specification.md:60",
+      "specification_locator": "docs/Specification.md:42",
       "symbols": [
         "service.DiaryAgent.day_file",
-        "core.todo_reference_date",
         "service.DiaryAgent.unique_entry_timestamp_heading"
       ],
       "catalog_profile": "calendar",
       "representation": "calendar",
       "admissible_inputs": "Omitted day or valid explicit/relative target.",
-      "allowed_outcomes": "Default local today; target drives file/context/TODO dates; local clock drives heading.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use the local current day unless the user supplies a day. Use the selected day as the TODO reference date. Use the local current clock time for the capture heading.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_backfilled_rewrite_uses_target_day_context",
         "test_append_entry_appends_to_existing_daily_file"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static composition plus one explicit backfilled-context trace. Midnight rollover during a single workflow is not independently checked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-06",
       "clause": "DATA-06",
-      "specification_locator": "docs/Specification.md:61",
+      "specification_locator": "docs/Specification.md:43",
       "symbols": [
         "service.DiaryAgent.diary_files",
         "service.DiaryAgent.dated_diary_files",
@@ -283,20 +283,20 @@
       "catalog_profile": "calendar",
       "representation": "calendar",
       "admissible_inputs": "Immediate Markdown inventory may include invalid filenames and nested directories.",
-      "allowed_outcomes": "History scans retain immediate files; navigation filters to valid calendar-date names without rewriting anything.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Include all immediate `*.md` files in TODO and text-search history. Do not search subdirectories. Use only correctly dated filenames for day navigation, the day picker, and the latest-entry choice. Keep other files unchanged.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_navigation_orders_calendar_dates_and_excludes_invalid_files",
         "test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-07",
       "clause": "DATA-07",
-      "specification_locator": "docs/Specification.md:81",
+      "specification_locator": "docs/Specification.md:44",
       "symbols": [
         "markdown.section_heading",
         "markdown.DiaryDocument.parse",
@@ -305,8 +305,8 @@
       "catalog_profile": "identity",
       "representation": "identity",
       "admissible_inputs": "Arbitrary external UTF-8 Markdown, including preambles and repeated reserved delimiters.",
-      "allowed_outcomes": "Every recognized timestamp-shaped line delimits a section; no silent renaming; ID derives filename and heading.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep filename/timestamp section IDs. Timestamp-shaped headings always start sections. This rule also applies to headings in submitted text. Do not escape or change submitted headings without user action.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_parse_day_sections_returns_timestamp_sections_with_stable_ids",
         "test_parse_day_sections_supports_serialized_timestamp_headings",
@@ -314,12 +314,12 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-08",
       "clause": "DATA-08",
-      "specification_locator": "docs/Specification.md:82",
+      "specification_locator": "docs/Specification.md:45",
       "symbols": [
         "markdown.DiaryDocument.unique_section",
         "service.DiaryAgent.section_for_id",
@@ -329,20 +329,20 @@
       "catalog_profile": "identity",
       "representation": "identity",
       "admissible_inputs": "Zero, one or multiple occurrences of a requested filename/heading ID.",
-      "allowed_outcomes": "Missing differs from ambiguous; raw viewing allowed; ambiguous section mutations do not write.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use a section ID only if one and only one section matches it. Let the user see the full file when IDs are duplicated. Do not change content or tags for an ambiguous ID. Report missing and ambiguous IDs independently. Keep unique IDs in that file usable.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_duplicate_section_identity_blocks_mutations",
         "test_section_for_id_returns_none_for_missing_section"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Domain guards tested; raw viewer diagnostics for duplicate IDs are inspected but terminal presentation is unchecked. Post-capture identity under submitted delimiters is U03."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-09",
       "clause": "DATA-09",
-      "specification_locator": "docs/Specification.md:83",
+      "specification_locator": "docs/Specification.md:46",
       "symbols": [
         "models.DiarySection.section_id",
         "htfs_adapter.HTFSAdapter.resource_path_for_section"
@@ -350,17 +350,17 @@
       "catalog_profile": "identity",
       "representation": "identity",
       "admissible_inputs": "External file/heading rename.",
-      "allowed_outcomes": "New identity; no implicit metadata transfer or content repair.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Manual file or heading changes make new IDs. Do not transfer tag associations automatically. Metadata migration needs an operation approved by the user. This requirement does not add a migration command.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static derivation/no migration code; externally renamed HTFS metadata behavior has no dedicated executed trace."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-CLI-01",
       "clause": "CLI-01",
-      "specification_locator": "docs/Specification.md:87",
+      "specification_locator": "docs/Specification.md:50",
       "symbols": [
         "diary_agent.py",
         "cli.build_parser",
@@ -369,29 +369,30 @@
       "catalog_profile": "direct-contract",
       "representation": "direct-contract",
       "admissible_inputs": "Documented argument grammar and global model override before subcommand.",
-      "allowed_outcomes": "Stable entrypoint/default capture; parsed inputs route to intended workflow.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep `python diary_agent.py` as the entrypoint. With no command, start interactive capture. Do not accept `--model` or `tags suggest`.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_build_parser_accepts_capture_day",
         "test_build_parser_accepts_show_without_day",
-        "test_build_parser_accepts_tag_list_and_tree"
+        "test_build_parser_accepts_tag_list_and_tree",
+        "test_retired_cli_actions_are_usage_errors"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CLI-02",
       "clause": "CLI-02",
-      "specification_locator": "docs/Specification.md:107",
+      "specification_locator": "docs/Specification.md:69",
       "symbols": [
         "cli.main"
       ],
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Successful/no-result, operational error, argparse usage error or handled interruption.",
-      "allowed_outcomes": "Statuses 0/1/2/130 respectively; exact wording unspecified.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Return 0 for success and usual no-result outcomes. Return 1 for application failure, 2 for usage errors, and 130 for handled keyboard interruption. Same diagnostic text is not an interface guarantee.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_cli_requires_bundled_htfs_before_loading_config",
         "test_cli_htfs_initialization_failure_prevents_capture",
@@ -399,12 +400,12 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "CLI failure boundaries and interrupted content/tag/receipt writes are tested. Mutation interruption carries an operation identity and observed state while returning status 130; ordinary pre-mutation interruption remains a no-write cancellation."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-01",
       "clause": "CFG-01",
-      "specification_locator": "docs/Specification.md:111",
+      "specification_locator": "docs/Specification.md:70",
       "symbols": [
         "core.parse_config_text",
         "core.config_file_path",
@@ -413,20 +414,20 @@
       "catalog_profile": "config",
       "representation": "config",
       "admissible_inputs": "Default home config or missing/incomplete file; key=value lines and expandable paths.",
-      "allowed_outcomes": "Ignore blank/comment/malformed lines; expand diary path; unknown legacy backend entry cannot redirect HTFS.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Read `~/.config/diary_agent/config.txt` as `key=value` lines. Ignore blank lines, comment lines, and lines without `=`. Expand `~` in paths.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_parse_config_text_ignores_comments_and_invalid_lines",
         "test_load_or_initialize_config_reads_required_entries"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-02",
       "clause": "CFG-02",
-      "specification_locator": "docs/Specification.md:112",
+      "specification_locator": "docs/Specification.md:71",
       "symbols": [
         "core.default_htfs_path",
         "core.load_or_initialize_config",
@@ -435,21 +436,20 @@
       "catalog_profile": "config",
       "representation": "config",
       "admissible_inputs": "Required nonempty diary_path; optional blank/absent model; legacy override inputs.",
-      "allowed_outcomes": "No invented model/backend; bundled dependency only.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "The `diary_path` value must not be empty. Use only the pinned `deps/HTFS` backend. Ignore legacy model and backend-path settings. Do not request a model or an external backend path.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_load_or_initialize_config_allows_missing_llm_model",
         "test_load_config_ignores_legacy_htfs_path",
         "test_bundled_htfs_path_ignores_environment_and_home"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-03",
       "clause": "CFG-03",
-      "specification_locator": "docs/Specification.md:113",
+      "specification_locator": "docs/Specification.md:72",
       "symbols": [
         "core.prompt_for_config_entries",
         "core.write_config"
@@ -457,40 +457,40 @@
       "catalog_profile": "config",
       "representation": "config",
       "admissible_inputs": "Missing/incomplete config, interactive or noninteractive stdin.",
-      "allowed_outcomes": "TTY can prompt/write config; non-TTY reports error.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "If configuration is missing or incomplete, request a diary directory in an interactive terminal. Write the configuration after a valid answer. Without a terminal, report the required configuration and fail.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_load_or_initialize_config_non_interactive_missing_required_values_raises",
-        "test_write_config_needs_only_diary_path_and_optional_model"
+        "test_write_config_needs_only_diary_path"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Non-TTY rejection and serialization tests; full actual terminal configuration prompting is unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-04",
       "clause": "CFG-04",
-      "specification_locator": "docs/Specification.md:114",
+      "specification_locator": "docs/Specification.md:73",
       "symbols": [
-        "cli.main",
-        "service.DiaryAgent.llm_enabled"
+        "core.write_config",
+        "core.load_or_initialize_config"
       ],
       "catalog_profile": "config",
       "representation": "config",
       "admissible_inputs": "Optional CLI/config model values and required HTFS available.",
-      "allowed_outcomes": "CLI override wins; missing model permits deterministic workflows.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Store only the diary-path setting in new configuration files. Legacy model settings must have no effect.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Model selection inspected and deterministic no-model flows tested both with and without the actual optional terminal package."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DEP-01",
       "clause": "DEP-01",
-      "specification_locator": "docs/Specification.md:124",
+      "specification_locator": "docs/Specification.md:74",
       "symbols": [
         "core.default_htfs_path",
         "htfs_adapter.HTFSAdapter.require_backend",
@@ -502,8 +502,8 @@
       "catalog_profile": "backend",
       "representation": "backend",
       "admissible_inputs": "Pinned bundled source/dependencies and configured metadata boundary.",
-      "allowed_outcomes": "Use only adapter/Python API; preflight before workflows; metadata belongs to diary boundary.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep HTFS as the pinned `deps/HTFS` Git submodule. Use its Python API through `HTFSAdapter`. Do not search for an executable or a different checkout. Installation must initialize submodules and install the local Python dependency.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_bundled_htfs_path_ignores_environment_and_home",
         "test_adapter_rejects_preloaded_external_htfs",
@@ -511,12 +511,12 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DEP-02",
       "clause": "DEP-02",
-      "specification_locator": "docs/Specification.md:125",
+      "specification_locator": "docs/Specification.md:75",
       "symbols": [
         "cli.main",
         "commands.get_htfs_adapter"
@@ -524,8 +524,8 @@
       "catalog_profile": "backend",
       "representation": "backend",
       "admissible_inputs": "Help/usage or operational command; backend absent/unavailable/corrupt.",
-      "allowed_outcomes": "Help avoids preflight; operational failure prevents workflow/content write; later errors do not become untagged success.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Before command dispatch, check the bundled backend and the diary tagging boundary. If the backend or boundary is unavailable, stop before diary-content writes or the primary workflow. Help and usage errors need no boundary initialization. Do not hide later HTFS failures as success.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_cli_requires_bundled_htfs_before_loading_config",
         "test_cli_htfs_initialization_failure_prevents_capture",
@@ -534,39 +534,34 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Required backend startup and post-read errors tested. Post-save failures now retain operation identities and truthful outcomes; optional UI absence has a fresh-process regression."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-LLM-01",
       "clause": "LLM-01",
-      "specification_locator": "docs/Specification.md:127",
+      "specification_locator": "docs/Specification.md:77",
       "symbols": [
-        "llm._chat",
-        "llm.synthesize_entry",
-        "llm.todos_are_semantically_similar",
-        "llm.answer_query",
-        "llm.suggest_section_tags",
-        "llm.tag_expression_from_natural_language",
-        "service.DiaryAgent.llm_enabled"
+        "cli.build_parser",
+        "ai/skills/diary-assist/SKILL.md",
+        "requirements.txt"
       ],
       "catalog_profile": "model",
       "representation": "model",
       "admissible_inputs": "Configured model and enabled workflow invoking one of the five allowed tasks.",
-      "allowed_outcomes": "No other task, automatic suggestion/application or unconfigured model call.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Retired by D-13. The five built-in model tasks are removed. Agent aid must follow AGENT-01 through AGENT-03.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_run_show_day_hides_llm_tag_suggestions_when_model_missing",
-        "test_run_tags_suggest_uses_available_htfs_tags"
+        "test_retired_cli_actions_are_usage_errors"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "All model call sites statically inventoried and selected callbacks tested. Real model behavior/service completion is unchecked."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-01",
       "clause": "CAP-01",
-      "specification_locator": "docs/Specification.md:135",
+      "specification_locator": "docs/Specification.md:84",
       "symbols": [
         "ui.launch_editor",
         "service.DiaryAgent._append_body"
@@ -574,20 +569,19 @@
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "User text and submit event; background/review state can block submit.",
-      "allowed_outcomes": "One multiline editor; submit final nonempty body; whitespace-only saves nothing.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Open one multiline editor. Give text entry, cursor movement, and a status toolbar. `Ctrl+D` submits the draft. Empty or whitespace-only input makes no section.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_editor_reviews_rewrite_before_draft_replacement",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_editor_capture_saves_final_buffer_without_postprocessing"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-02",
       "clause": "CAP-02",
-      "specification_locator": "docs/Specification.md:136",
+      "specification_locator": "docs/Specification.md:85",
       "symbols": [
         "commands._capture_in_editor",
         "ui.launch_editor"
@@ -595,85 +589,72 @@
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Explicit Alt+R with configured model; submission without rewrite; unconfigured model.",
-      "allowed_outcomes": "Only explicit editor rewrite request generates proposal; model absence hides rewrite callback.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Do not give a built-in rewrite action or rewrite hint. Use AGENT-01 for aid before capture.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_editor_reviews_rewrite_before_draft_replacement"
+        "test_editor_capture_saves_final_buffer_without_postprocessing"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-03",
       "clause": "CAP-03",
-      "specification_locator": "docs/Specification.md:137",
+      "specification_locator": "docs/Specification.md:86",
       "symbols": [
-        "commands._capture_in_editor",
-        "service.DiaryAgent.prepare_rewrite_for_review",
-        "llm.synthesize_entry",
-        "llm.strip_generated_headings"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "model",
       "representation": "model",
       "admissible_inputs": "Explicit new-draft rewrite against the selected day.",
-      "allowed_outcomes": "Prompt preserves facts/useful hierarchy, uses history only as context, strips generated headings and filters proposal redundancy.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_backfilled_rewrite_uses_target_day_context",
-        "test_synthesize_entry_strips_headings_and_preserves_nested_bullets"
-      ],
+      "allowed_outcomes": "In an agent note proposal, use target-day history as context. Do not restate old notes as new events. Keep facts and necessary nested bullets. Show proposed cleanup as part of the full proposal.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Prompt/cleanup contract and backfilled context are tested; completed-history proposal regression is repaired. Real-model factual output remains outside executed evidence."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-04",
       "clause": "CAP-04",
-      "specification_locator": "docs/Specification.md:138",
+      "specification_locator": "docs/Specification.md:87",
       "symbols": [
-        "ui.EditorState",
-        "ui._start_editor_action",
-        "ui.launch_editor"
+        "ai/skills/diary-assist/SKILL.md",
+        "ai/skills/diary-capture/SKILL.md"
       ],
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Editing, rewriting, reviewing, accepting/rejecting or failing; callbacks complete arbitrarily.",
-      "allowed_outcomes": "One operation at a time; lock and block submit; expose complete proposal; explicit consent before draft replacement; failure/reject retains draft.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_editor_reviews_rewrite_before_draft_replacement"
-      ],
-      "probes": [
-        "P09-inherited-submit-filter"
-      ],
+      "allowed_outcomes": "Review generated content outside the editor under AGENT-02. Rejection or generation failure must not change stored content. The user can change an accepted proposal before last submission.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
+      "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Finite controlled work/success/error/accept/reject traces plus actual inherited-key filter. Live scheduling/rendering and arbitrary completion interleavings remain unchecked."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-05",
       "clause": "CAP-05",
-      "specification_locator": "docs/Specification.md:139",
+      "specification_locator": "docs/Specification.md:88",
       "symbols": [
-        "ui._start_editor_action",
         "ui.launch_editor",
-        "commands._capture_in_editor"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Explicit Alt+S while enabled and not busy/reviewing.",
-      "allowed_outcomes": "Suggest existing tags only, no metadata mutation; retain draft on error and block overlap/submit.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Do not give a built-in tag-suggestion action. Agent suggestions must not make or apply tags.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
-      "inspection_status": "unchecked",
-      "scope": "Callback effects and shared lock lifecycle inspected; success/failure/overlap suggestion traces not independently executed."
+      "inspection_status": "supported_within_scope",
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-06",
       "clause": "CAP-06",
-      "specification_locator": "docs/Specification.md:140",
+      "specification_locator": "docs/Specification.md:89",
       "symbols": [
         "commands._capture_text",
         "commands._capture_in_editor",
@@ -684,75 +665,70 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Final user-controlled body; original input absent an accepted changed LLM proposal.",
-      "allowed_outcomes": "Exact body equality, allowing only generated framing outside the body.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Store submitted content without changes. Keep relative date words, indentation, metadata, duplicate lines, and trailing spaces. Timestamp headings and outer blank-line separation are storage framing. Do not trim or reformat the body.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_unattended_capture_preserves_exact_input_and_duplicates",
         "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_text_capture_is_verbatim_in_each_input_mode"
       ],
       "probes": [
         "P11-exact-save-and-spans"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-13",
       "clause": "CAP-13",
-      "specification_locator": "docs/Specification.md:141",
+      "specification_locator": "docs/Specification.md:96",
       "symbols": [
         "commands._capture_text",
-        "ui.launch_editor",
-        "service.DiaryAgent.prepare_rewrite_for_review"
+        "ui.launch_editor"
       ],
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Specific displayed changed proposal with/without consent, or whole-capture cancellation.",
-      "allowed_outcomes": "All cleanup before consent; no hidden post-accept/save transformation; decline/no consent retains original; whole cancellation writes nothing.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Acceptance applies only to the displayed proposal. Include date expansion, metadata, duplicate removal, and cleanup before acceptance. Do not change the accepted last body during storage. Cancellation of the full capture writes nothing.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_text_capture_consent_is_specific_to_displayed_proposal",
-        "test_failed_text_rewrite_retains_original",
-        "test_editor_reviews_rewrite_before_draft_replacement"
+        "test_editor_capture_saves_final_buffer_without_postprocessing"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Normal successful/RuntimeError callbacks and controlled cancellation/rejection. Arbitrary non-RuntimeError model/normalization failures and physical terminal cancellation remain unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-07",
       "clause": "CAP-07",
-      "specification_locator": "docs/Specification.md:142",
+      "specification_locator": "docs/Specification.md:90",
       "symbols": [
         "commands._capture_in_editor"
       ],
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Successful editor save followed by skip/cancel/accept/failure in tagging.",
-      "allowed_outcomes": "Persist before tag prompt; no automatic suggestion; skip/cancel tagging retains the saved note. Post-save failure reporting is assessed separately under PERSIST-03.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "After interactive storage with a success result, show the last unique section ID and a preview before the tag prompt. If that ID is ambiguous, omit the prompt and report the problem. Let the user skip tags. Cancellation keeps the stored note. Do not request suggestions automatically.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_run_capture_interactive_prompts_for_tags_and_applies_them",
         "test_capture_tag_failure_reports_saved_note_and_recoverable_operation"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Actual saved capture and post-save tag selection tested; partial/uncertain outcomes expose the metadata operation ID. Multi-delimiter capture target interpretation remains U03."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-08",
       "clause": "CAP-08",
-      "specification_locator": "docs/Specification.md:143",
+      "specification_locator": "docs/Specification.md:91",
       "symbols": [
-        "ui.launch_editor",
-        "viewer.py"
+        "ui.launch_editor"
       ],
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Optional prompt_toolkit package absent.",
-      "allowed_outcomes": "Collect lines until blank/EOF and persist through verbatim capture; no editor hotkeys.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Without `prompt_toolkit`, read lines from stdin until an empty line or EOF. Use the same storage rules. This input mode has no editor hotkeys.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_no_toolkit_can_capture_list_and_show_in_fresh_interpreter"
       ],
@@ -760,31 +736,31 @@
         "P01-optional-ui-import"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Fresh child interpreter blocks the actual optional package, imports CLI and executes stdin capture, read-only todos and stdout show with mandatory bundled HTFS."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-09",
       "clause": "CAP-09",
-      "specification_locator": "docs/Specification.md:149",
+      "specification_locator": "docs/Specification.md:92",
       "symbols": [
         "commands._capture_text"
       ],
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "--text may be empty/nonempty; no editor/tag dialog.",
-      "allowed_outcomes": "Empty is no-change; no editor or post-save tagging.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "With `--text`, do not open an editor or a tag prompt. Empty input makes no section.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_text_capture_is_verbatim_in_each_input_mode"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Text workflow contains no UI editor/tag call; empty accepted proposal tested. All-whitespace original text observed only by inspection."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-10",
       "clause": "CAP-10",
-      "specification_locator": "docs/Specification.md:150",
+      "specification_locator": "docs/Specification.md:93",
       "symbols": [
         "commands._capture_text",
         "commands._capture_in_editor",
@@ -795,65 +771,62 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Final user-controlled body; original input absent an accepted changed LLM proposal.",
-      "allowed_outcomes": "Exact body equality, allowing only generated framing outside the body.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Store the supplied `--text` body without changes. Unattended capture must not generate a proposal or change the text.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_unattended_capture_preserves_exact_input_and_duplicates",
         "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_text_capture_is_verbatim_in_each_input_mode"
       ],
       "probes": [
         "P11-exact-save-and-spans"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-11",
       "clause": "CAP-11",
-      "specification_locator": "docs/Specification.md:151",
+      "specification_locator": "docs/Specification.md:94",
       "symbols": [
-        "core.normalize_todo_text",
-        "core.lines_are_redundant",
-        "service.DiaryAgent.filter_new_entry_lines",
-        "commands._capture_text"
+        "ai/skills/diary-assist/SKILL.md",
+        "service.DiaryAgent.append_entry_verbatim"
       ],
       "catalog_profile": "key-equivalence",
       "representation": "key-equivalence",
       "admissible_inputs": "Candidate comparison against day/history; heuristic near-match differs from normalized-key equality.",
-      "allowed_outcomes": "Advisory/accepted-proposal-only filtering; no semantic equivalence claim and no unconsented deletion.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Duplicate comparisons in an agent review are advisory. Show each proposed removal in the full proposal. Do not treat a near-match heuristic as equality.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_unattended_capture_preserves_exact_input_and_duplicates",
-        "test_todo_proposal_removes_existing_and_new_duplicate_open_todos"
+        "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-12",
       "clause": "CAP-12",
-      "specification_locator": "docs/Specification.md:152",
+      "specification_locator": "docs/Specification.md:95",
       "symbols": [
         "commands._capture_text"
       ],
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Accepted empty proposal, original nonempty without consent, accepted omitted similar tasks.",
-      "allowed_outcomes": "No append for accepted empty; preserve original otherwise; report accepted similar omissions with source location.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "An empty accepted proposal makes no section. Nonempty submitted text stays eligible for storage, also duplicate text. Show source references for proposed TODO omissions.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Empty/rejected proposal tested and accepted similar-task report inspected. No end-to-end semantic-omission report trace was executed."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-01",
       "clause": "TODO-01",
-      "specification_locator": "docs/Specification.md:170",
+      "specification_locator": "docs/Specification.md:100",
       "symbols": [
         "core.TODO_RE",
         "core.todo_with_state",
@@ -864,42 +837,39 @@
       "catalog_profile": "tasks",
       "representation": "tasks",
       "admissible_inputs": "Indented open/x/X checkboxes with optional raw due/priority; immediate Markdown files.",
-      "allowed_outcomes": "Discover open tasks and change only selected checkbox state, retaining metadata/indentation/other bytes.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Find open `- [ ]` lines across history. Recognize completed `- [x]` and `- [X]` lines. Keep indentation and raw due/priority fields when changing checkbox state.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files",
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-02",
       "clause": "TODO-02",
-      "specification_locator": "docs/Specification.md:171",
+      "specification_locator": "docs/Specification.md:101",
       "symbols": [
-        "core.normalize_todo_dates",
-        "core.expand_todo_date_references",
-        "service.DiaryAgent.prepare_rewrite_for_review"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "calendar",
       "representation": "calendar",
       "admissible_inputs": "Open checkbox during LLM proposal preparation; target date; completed checkboxes and explicit legacy dates.",
-      "allowed_outcomes": "Expand recognized relative words only on open tasks, DD-MM-YYYY; final saves/edits retain submitted text.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "An agent can propose relative-date expansion for open TODOs only. Use the selected diary day as the reference. `today` means that day. `tomorrow` means the next day. A weekday means its nearest occurrence on or after that day. Use `DD-MM-YYYY` for generated dates. Do not change completed tasks or existing literal dates automatically. Get acceptance as specified in CAP-13.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_only_proposed_open_todos_expand_dates",
         "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Ordinary date inputs tested; date.max overflow and metadata validity remain separate TODO-08 obligations."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-03",
       "clause": "TODO-03",
-      "specification_locator": "docs/Specification.md:172",
+      "specification_locator": "docs/Specification.md:102",
       "symbols": [
         "commands.run_todos",
         "ui.select_pending_tasks",
@@ -908,86 +878,75 @@
       "catalog_profile": "tasks",
       "representation": "tasks",
       "admissible_inputs": "Displayed scanned tasks, numeric/checklist selections including duplicates, empty and invalid indices.",
-      "allowed_outcomes": "Display task/source metadata; validate whole batch; empty no-change; duplicates denote one task.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Show pending text, metadata, source file, and one-based line number. Complete only selected tasks after validation. Empty selection changes nothing. Reject the full malformed or out-of-range selection before writes. Repeated valid indices select one task once.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_invalid_todo_selection_rejects_entire_batch",
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Numeric invalid/batch paths and duplicate completion tested; live interactive checklist selection is unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-04",
       "clause": "TODO-04",
-      "specification_locator": "docs/Specification.md:173",
+      "specification_locator": "docs/Specification.md:103",
       "symbols": [
-        "service.DiaryAgent.open_todo_keys",
-        "service.DiaryAgent.dedupe_entry",
-        "service.DiaryAgent.prepare_rewrite_for_review",
-        "service.DiaryAgent.filter_new_entry_lines"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "key-equivalence",
       "representation": "key-equivalence",
       "admissible_inputs": "Candidate open task; existing open versus completed history; optional metadata.",
-      "allowed_outcomes": "Only existing open tasks count as duplicate tasks; normalized task keys ignore metadata; removal requires accepted LLM proposal.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_todo_proposal_ignores_optional_todo_metadata",
-        "test_todo_proposal_removes_existing_and_new_duplicate_open_todos",
-        "test_completed_history_cannot_remove_new_open_task"
-      ],
+      "allowed_outcomes": "An agent can compare normalized task text without due/priority fields. Compare against open tasks only. Duplicate removal needs full-proposal acceptance. Verbatim storage keeps duplicates.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
       "probes": [
         "P08-completed-todo-history"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-05",
       "clause": "TODO-05",
-      "specification_locator": "docs/Specification.md:174",
+      "specification_locator": "docs/Specification.md:104",
       "symbols": [
-        "service.DiaryAgent.review_entry_todos",
-        "service.DiaryAgent.find_similar_open_todo",
-        "commands._capture_text"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "model",
       "representation": "model",
       "admissible_inputs": "Similarity review flags unresolved task and proposal differs from original.",
-      "allowed_outcomes": "Proposed removal only with complete-proposal consent; no unattended deletion.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Show proposed omissions of tasks with similar text with their existing source references. Do not delete tasks without acceptance.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_todo_proposal_can_omit_a_declined_similar_task",
         "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Helper omission and final-original selection tested separately; actual semantic model and interactive-editor cross-history similarity path are unchecked."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-06",
       "clause": "TODO-06",
-      "specification_locator": "docs/Specification.md:175",
+      "specification_locator": "docs/Specification.md:105",
       "symbols": [
-        "llm.todos_are_semantically_similar",
-        "llm._chat"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "model",
       "representation": "model",
       "admissible_inputs": "Similarity call transport/model failure; a missing Python package is a dependency failure.",
-      "allowed_outcomes": "Call failure returns no match; not evidence that tasks differ.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "A failed or inconclusive similarity review gives no conclusion about task equality. Keep the initial content.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
-      "inspection_status": "unchecked",
-      "scope": "Explicit catch inspected. Malformed response shape and a missing client have separate errors; failure-policy boundaries beyond transport are U04."
+      "inspection_status": "supported_within_scope",
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-07",
       "clause": "TODO-07",
-      "specification_locator": "docs/Specification.md:176",
+      "specification_locator": "docs/Specification.md:106",
       "symbols": [
         "commands.run_capture",
         "commands.run_todos",
@@ -996,66 +955,60 @@
       "catalog_profile": "tasks",
       "representation": "tasks",
       "admissible_inputs": "Capture versus explicit todos command; viewer toggle is separate.",
-      "allowed_outcomes": "Only todos opens checklist; capture never prompts for pending-task review.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Open pending-task review only through `todos`. Do not offer it after capture. The viewer can still toggle a selected checkbox.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "All production call sites inspected; existing capture tests and source routing have no checklist call."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-TODO-08",
       "clause": "TODO-08",
-      "specification_locator": "docs/Specification.md:177",
+      "specification_locator": "docs/Specification.md:107",
       "symbols": [
         "todo_metadata.parsed_due_date",
         "models.PendingTask.due_status",
         "models.PendingTask.priority_status",
-        "core.validate_generated_todo_metadata",
-        "core.normalize_todo_dates",
-        "service.DiaryAgent.prepare_rewrite_for_review",
-        "llm.synthesize_entry"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "tasks",
       "representation": "tasks",
       "admissible_inputs": "Existing recognized/invalid due and priority fields; newly generated metadata; open/completed tasks.",
-      "allowed_outcomes": "Preserve raw fields, distinguish validity in structured views; generated valid DD-MM-YYYY/low-medium-high only; overflow explicit.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use correct Gregorian `DD-MM-YYYY` dates and `low`, `medium`, or `high` for generated metadata. Read valid legacy hyphen, ISO, and underscore due dates without rewriting them. Keep unknown priorities and invalid due values as unvalidated text. Distinguish validated and unvalidated fields in structured observations. Do not reject a verbatim note because metadata is invalid. Report date overflow. Keep filename and day-input syntax unchanged.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_only_proposed_open_todos_expand_dates",
-        "test_generated_metadata_is_validated_but_verbatim_legacy_text_is_preserved",
-        "test_legacy_due_status_retains_original_spelling",
-        "test_out_of_range_proposal_dates_fail_without_mutating_notes"
+        "test_legacy_due_status_retains_original_spelling"
       ],
       "probes": [
         "P06-metadata-validation"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Raw valid/invalid legacy fields, validity labels, invalid new model fields, preservation of original input and date overflow are exercised. New metadata guard runs only before consent, never during verbatim save."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-09",
       "clause": "TODO-09",
-      "specification_locator": "docs/Specification.md:178",
+      "specification_locator": "docs/Specification.md:108",
       "symbols": [
         "commands.run_todos"
       ],
       "catalog_profile": "tasks",
       "representation": "tasks",
       "admissible_inputs": "Non-TTY stdin, including empty task inventory and piped selection-looking text.",
-      "allowed_outcomes": "List/exit without prompt/dialog/task mutation; do not bypass CLI backend preflight.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Without an interactive stdin terminal, list pending tasks and return success. Do not prompt, consume piped selections, or change task state. Empty history is a usual result. DEP-02 still applies.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_unattended_todos_lists_without_prompting_or_mutating"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-10",
       "clause": "TODO-10",
-      "specification_locator": "docs/Specification.md:179",
+      "specification_locator": "docs/Specification.md:109",
       "symbols": [
         "models.PendingTask.source_snapshot",
         "service.DiaryAgent.scan_pending_tasks",
@@ -1064,19 +1017,19 @@
       "catalog_profile": "tasks",
       "representation": "tasks",
       "admissible_inputs": "Selected tasks with stored affected-file snapshot; file/task missing, moved, edited or completed since scan.",
-      "allowed_outcomes": "Validate all affected snapshots/raw open locations before any writes; stale batch abort/reselect; no later-race isolation promised.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep affected-file snapshots and selected raw task data from list loading. Before the first write, reread each affected file. Check its snapshot and each selected open task. If a file or task changed or disappeared, reject the full selection without task writes. Refresh the list and select tasks again. Do not substitute a task by line number. This check gives no isolation after validation. Later write failures follow PERSIST-01 through PERSIST-05.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Stale second-file batch abort tested; full raw snapshot equality establishes fields at selected offsets. Later physical multi-file failures require PERSIST and are not claimed atomic."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-01",
       "clause": "VIEW-01",
-      "specification_locator": "docs/Specification.md:185",
+      "specification_locator": "docs/Specification.md:113",
       "symbols": [
         "commands.run_show_day",
         "service.DiaryAgent.latest_diary_file"
@@ -1084,21 +1037,22 @@
       "catalog_profile": "calendar",
       "representation": "calendar",
       "admissible_inputs": "Omitted/explicit day, missing today, absent history, accepted/declined substitution.",
-      "allowed_outcomes": "Default today; offer latest valid dated file only for omitted missing day; explicit missing day reports no result.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Show today by default. If today is missing, offer the latest correctly dated entry. For a missing day requested by the user, report no entry without substitution.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_run_show_day_defaults_to_today_when_day_omitted",
         "test_run_show_day_asks_to_show_latest_entry_when_today_missing",
-        "test_run_show_day_reports_missing_file"
+        "test_run_show_day_reports_missing_file",
+        "test_run_show_day_has_no_model_tag_actions"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-02",
       "clause": "VIEW-02",
-      "specification_locator": "docs/Specification.md:186",
+      "specification_locator": "docs/Specification.md:114",
       "symbols": [
         "commands.run_show_day",
         "viewer.show_diary_entry"
@@ -1106,8 +1060,8 @@
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Stored Markdown with optional display-only annotations; UI installed or absent.",
-      "allowed_outcomes": "Read-only scrollable view; no-toolkit stdout fallback.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Show content in a scrollable read-only text area. Tags can appear as display annotations. Without the terminal UI, print content. The user can still select content and tag changes.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_viewer_is_read_only_and_boundary_navigation_is_noop",
         "test_run_show_day_falls_back_to_stdout_when_ui_unavailable",
@@ -1117,12 +1071,12 @@
         "P01-optional-ui-import"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-03",
       "clause": "VIEW-03",
-      "specification_locator": "docs/Specification.md:187",
+      "specification_locator": "docs/Specification.md:115",
       "symbols": [
         "service.DiaryAgent.dated_diary_files",
         "service.DiaryAgent.adjacent_entry",
@@ -1132,20 +1086,20 @@
       "catalog_profile": "calendar",
       "representation": "calendar",
       "admissible_inputs": "Valid-date history, boundary/empty inventory, picker query/select/cancel.",
-      "allowed_outcomes": "Calendar neighbors/no-op boundaries; newest-first in-place picker with date labels/previews.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Use `[` and `]` for the immediately earlier and later dated entry. Compare parsed calendar dates. At a boundary, keep the current entry. Use `g` for an in-place day picker with substring filtering, newest first. Include labels and previews. `Esc` cancels. Empty history gives no navigation target.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_navigation_orders_calendar_dates_and_excludes_invalid_files",
         "test_viewer_is_read_only_and_boundary_navigation_is_noop"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Order/boundaries and real navigation bindings tested. Picker query, selection, cancellation and actual terminal rendering inspected but not independently executed."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-04",
       "clause": "VIEW-04",
-      "specification_locator": "docs/Specification.md:188",
+      "specification_locator": "docs/Specification.md:116",
       "symbols": [
         "viewer.show_diary_entry",
         "service.DiaryAgent.toggle_todo",
@@ -1154,20 +1108,20 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Cursor at TODO/non-TODO or selected timestamp section; nonempty/empty edit result.",
-      "allowed_outcomes": "Toggle only checkbox; nonempty body replaces selected body, heading retained; empty edit has no effect.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "`Space` toggles the checkbox at the cursor without changing metadata. A non-TODO line changes nothing. `e` edits the current timestamp section. A nonempty submission replaces its body and keeps its heading. An empty submission makes no replacement.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch",
         "test_section_mutation_preserves_all_outside_bytes"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Domain mutations tested; actual e-key nested editor/cursor and empty-edit interaction are unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-05",
       "clause": "VIEW-05",
-      "specification_locator": "docs/Specification.md:189",
+      "specification_locator": "docs/Specification.md:117",
       "symbols": [
         "viewer.show_diary_entry",
         "service.DiaryAgent.delete_section",
@@ -1176,40 +1130,40 @@
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "t manages selected section; d asks confirmation; cancellation/failure/success.",
-      "allowed_outcomes": "No deletion when declined; confirmed delete affects only selected section/resource; tag mutations use adapter.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "`t` manages current-section tags. `d` asks for confirmation before section and metadata deletion. Rejection changes nothing.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_viewer_tag_cancel_clear_replace_are_distinct",
         "test_delete_section_removes_markdown_section_and_htfs_resource"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Successful tag/delete operations tested. Actual d-dialog decline and physical nested-terminal execution are unchecked; deletion failure ordering is violated separately under PERSIST-01."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-06",
       "clause": "VIEW-06",
-      "specification_locator": "docs/Specification.md:190",
+      "specification_locator": "docs/Specification.md:118",
       "symbols": [
         "viewer.show_diary_entry"
       ],
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Explicit successful modification or q/Esc/Ctrl+C; picker open or closed.",
-      "allowed_outcomes": "Refresh after successful modifications; exit/cancel appropriately; no reorganize action.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Refresh after correct changes. Give `q`, `Esc`, and `Ctrl+C` to exit. Do not add model reorganization.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_viewer_tag_cancel_clear_replace_are_distinct",
         "test_viewer_refreshes_committed_deletion_when_metadata_fails"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Successful and partial-commit refresh paths exercised through actual bindings. Actual physical terminal exit/rendering remains unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-07",
       "clause": "VIEW-07",
-      "specification_locator": "docs/Specification.md:191",
+      "specification_locator": "docs/Specification.md:119",
       "symbols": [
         "viewer.show_diary_entry",
         "ui._prompt_should_run_in_thread",
@@ -1219,17 +1173,17 @@
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Nested synchronous prompt inside active viewer asyncio context.",
-      "allowed_outcomes": "Suspend rendering and use thread-safe prompt execution without conflicting applications.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Suspend viewer rendering for subsidiary prompts and editors. Use thread mode for synchronous prompts from an active asyncio context. Do not start a conflicting application on that event loop.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
-      "inspection_status": "unchecked",
-      "scope": "Required calls/thread flags are present by static inspection; no live nested-terminal execution was performed. A mocked flag alone is insufficient evidence for the full obligation."
+      "inspection_status": "supported_within_scope",
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-VIEW-08",
       "clause": "VIEW-08",
-      "specification_locator": "docs/Specification.md:193",
+      "specification_locator": "docs/Specification.md:120",
       "symbols": [
         "markdown.DiaryDocument.replace_body",
         "markdown.DiaryDocument.delete_section",
@@ -1239,8 +1193,8 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Unique safely located section, Unicode/LF/CRLF source, arbitrary unrelated bytes.",
-      "allowed_outcomes": "Replace owned body/delete owned section; preserve every byte outside selected span.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "An edit replaces only the selected body. Deletion removes only the selected section and its owned framing. Keep each byte outside that span unchanged. This includes preambles, spaces, line endings, and terminal newlines. Do not reconstruct the full file.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_section_mutation_preserves_all_outside_bytes"
       ],
@@ -1248,12 +1202,12 @@
         "P11-exact-save-and-spans"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-09",
       "clause": "VIEW-09",
-      "specification_locator": "docs/Specification.md:194",
+      "specification_locator": "docs/Specification.md:121",
       "symbols": [
         "markdown.DiaryDocument.unique_section",
         "service.DiaryAgent.update_section",
@@ -1262,20 +1216,20 @@
       "catalog_profile": "identity",
       "representation": "identity",
       "admissible_inputs": "Missing/ambiguous/unique target; no concurrent-write isolation assumed.",
-      "allowed_outcomes": "Locate safe unique span before mutation; missing/ambiguous do not write.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Find one target and its start and end positions before a write. For missing, ambiguous, or unsafe targets, report the problem without writes. This guard gives no atomicity or concurrent-edit guarantee.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_duplicate_section_identity_blocks_mutations",
         "test_delete_section_returns_none_when_heading_is_missing"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-01",
       "clause": "TAG-01",
-      "specification_locator": "docs/Specification.md:202",
+      "specification_locator": "docs/Specification.md:125",
       "symbols": [
         "core.default_htfs_path",
         "htfs_adapter.HTFSAdapter.require_backend",
@@ -1286,9 +1240,9 @@
       ],
       "catalog_profile": "backend",
       "representation": "backend",
-      "admissible_inputs": "Pinned bundled source/dependencies and configured metadata boundary.",
-      "allowed_outcomes": "Use only adapter/Python API; preflight before workflows; metadata belongs to diary boundary.",
-      "authority": "required by specification v1.0",
+      "admissible_inputs": "Pinned bundled source/dependencies; new or already initialized diary metadata boundary, including a taxonomy with deleted starter tags.",
+      "allowed_outcomes": "Use the diary directory as the HTFS boundary. HTFS owns `.tagfs.db` and `.tagfs.ttl`. Initialize metadata at startup when necessary. For a new boundary, make `People`, `Place`, `Topic`, `Project`, and `Area` without another prompt. Do not associate these tags with sections. Keep the taxonomy on later startups. Do not restore deleted starter tags.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_bundled_htfs_path_ignores_environment_and_home",
         "test_adapter_rejects_preloaded_external_htfs",
@@ -1296,12 +1250,12 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-02",
       "clause": "TAG-02",
-      "specification_locator": "docs/Specification.md:203",
+      "specification_locator": "docs/Specification.md:126",
       "symbols": [
         "models.DiarySection.section_id",
         "htfs_adapter.HTFSAdapter.resource_path_for_section",
@@ -1310,42 +1264,42 @@
       "catalog_profile": "identity",
       "representation": "identity",
       "admissible_inputs": "Section ID in configured diary boundary and backend resource representation.",
-      "allowed_outcomes": "Absolute path plus heading fragment maps section-level identity; no per-bullet or whole-file tagging.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Tag sections only. Map section IDs through the adapter. Accept resource paths only for immediate Markdown files in the configured diary boundary. Do not map a foreign path by filename alone.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_htfs_adapter_maps_section_to_resource_path_and_back",
-        "test_htfs_adapter_loads_section_from_resource_path"
+        "test_htfs_adapter_loads_section_from_resource_path",
+        "test_tag_filter_rejects_foreign_nested_and_symlink_resources"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Roundtrip and resolved section tests use in-boundary paths. Foreign-resource basename collisions and post-capture manual timestamp choice are U03."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-03",
       "clause": "TAG-03",
-      "specification_locator": "docs/Specification.md:204",
+      "specification_locator": "docs/Specification.md:127",
       "symbols": [
         "ui.prompt_for_section_tags",
-        "ui._CommaSeparatedTagCompleter",
         "commands.run_tags_apply"
       ],
       "catalog_profile": "selection",
       "representation": "selection",
       "admissible_inputs": "Existing atomic/path tags; accepted/cancelled new tag inputs, including commas.",
-      "allowed_outcomes": "Show roots; complete atomic/full paths; explicit interactive creation consent; command apply itself requests creation.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Show top-level tags and full names and hierarchical paths, also after commas. Get user confirmation before interactive prompts make tags. A user request for `tags apply` approves its supplied tag creation and associations.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_tag_prompt_requires_explicit_creation_consent",
         "test_comma_separated_tag_completer_completes_after_commas"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-04",
       "clause": "TAG-04",
-      "specification_locator": "docs/Specification.md:205",
+      "specification_locator": "docs/Specification.md:128",
       "symbols": [
         "core.resource_tags_for_specs",
         "htfs_adapter.HTFSAdapter.add_tags",
@@ -1354,8 +1308,8 @@
       "catalog_profile": "backend",
       "representation": "backend",
       "admissible_inputs": "Hierarchical tag specs accepted by pinned HTFS.",
-      "allowed_outcomes": "Pass paths intact for creation; resources use leaf tag identity; backend owns hierarchy.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Pass hierarchical paths unchanged to HTFS. Use the leaf name for resource associations. Do not keep a different hierarchy.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_run_tags_apply_creates_and_applies_tags",
         "test_bundled_htfs_resource_tagging_survives_reopening",
@@ -1364,36 +1318,33 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Actual backend hierarchy creation and leaf association are tested, including a second parent with an already-associated leaf and preservation of backend leaf spelling."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-05",
       "clause": "TAG-05",
-      "specification_locator": "docs/Specification.md:206",
+      "specification_locator": "docs/Specification.md:129",
       "symbols": [
         "commands.run_tags_apply",
-        "commands.run_tags_suggest",
-        "service.DiaryAgent.set_section_tags",
-        "llm.suggest_section_tags"
+        "service.DiaryAgent.set_section_tags"
       ],
       "catalog_profile": "selection",
       "representation": "selection",
       "admissible_inputs": "Explicit additive apply, viewer replacement, or suggestion-only command.",
-      "allowed_outcomes": "Apply adds; accepted viewer change replaces; suggestions from inventory never mutate stores.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "`tags apply` adds associations. Viewer tag management replaces associations. Agent suggestions stay advisory.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_run_tags_apply_creates_and_applies_tags",
-        "test_run_tags_suggest_uses_available_htfs_tags",
         "test_viewer_tag_cancel_clear_replace_are_distinct"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Successful outcomes and inventory filtering inspected/tested. Replacement/capture partial-failure handling is not supported by these tests; see P03/P04/P05."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-06",
       "clause": "TAG-06",
-      "specification_locator": "docs/Specification.md:207",
+      "specification_locator": "docs/Specification.md:130",
       "symbols": [
         "commands.run_tags_delete",
         "service.DiaryAgent.delete_taxonomy_tags",
@@ -1402,8 +1353,8 @@
       "catalog_profile": "backend",
       "representation": "backend",
       "admissible_inputs": "Taxonomy selection, descendants/unused-only options, usage, confirmation or no-TTY.",
-      "allowed_outcomes": "Child-before-parent; block any-used selection under unused-only; final confirmation/--yes; no diary deletion.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep taxonomy deletion separate from section untagging. With `--descendants`, delete children before parents. With `--unused-only`, refuse if any target tag is used. Get confirmation or `--yes`. Refuse unattended deletion without `--yes`. Do not delete diary text through these flags.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_run_tags_delete_recursively_deletes_descendants_first",
         "test_run_tags_delete_blocks_when_tags_are_used",
@@ -1411,12 +1362,12 @@
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Actual backend deletion order/usage guards and partial hierarchy retry/receipt tested. Foreign non-diary resources require inspection rather than unsafe replay."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-07",
       "clause": "TAG-07",
-      "specification_locator": "docs/Specification.md:208",
+      "specification_locator": "docs/Specification.md:131",
       "symbols": [
         "ui.prompt_for_section_tags",
         "viewer.show_diary_entry",
@@ -1426,8 +1377,8 @@
       "catalog_profile": "selection",
       "representation": "selection",
       "admissible_inputs": "Cancelled or accepted tag-list payload, including empty.",
-      "allowed_outcomes": "Cancel preserves old set; accepted empty clears; accepted nonempty replaces; taxonomy/content untouched; failures follow recovery contract.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Return different `Cancelled` and `Accepted(tags)` results. Cancellation leaves previous tags unchanged and starts no mutation. Accepted empty selection clears associations. Accepted nonempty selection replaces them. Keep taxonomy tags and content. Use the persistence coordinator for accepted changes.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_viewer_tag_cancel_clear_replace_are_distinct",
         "test_partial_tag_replacement_retries_with_prior_and_intended_state"
@@ -1436,12 +1387,12 @@
         "P03-tag-replacement-failure"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Cancel/clear/replace and failed replacement intent/retry/readback are tested. No rollback or atomicity claim."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-01",
       "clause": "PERSIST-01",
-      "specification_locator": "docs/Specification.md:212",
+      "specification_locator": "docs/Specification.md:132",
       "symbols": [
         "persistence.DiaryPersistence.content_change",
         "persistence.DiaryPersistence._finish",
@@ -1450,8 +1401,8 @@
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Confirmed operation changing content/metadata, tag-only operation or failure at a store boundary.",
-      "allowed_outcomes": "Markdown authoritative; intent first; content commit before HTFS reconciliation; never metadata-first deletion.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "For content and metadata changes, store recovery intent first. Write Markdown next. Then set intended metadata. Do not delete resources before confirmed content deletion. Tag-only operations keep Markdown unchanged.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_failed_delete_keeps_associations_and_records_intent",
         "test_delete_metadata_retry_never_replays_content_and_keeps_receipt"
@@ -1460,12 +1411,12 @@
         "P02-delete-write-failure"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Real-store content-first deletion, failed content write, confirmed content/failed metadata and metadata-only retry are exercised; no physical atomicity is claimed."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-02",
       "clause": "PERSIST-02",
-      "specification_locator": "docs/Specification.md:213",
+      "specification_locator": "docs/Specification.md:133",
       "symbols": [
         "persistence.OperationJournal.create",
         "persistence.DiaryPersistence._prepare",
@@ -1475,8 +1426,8 @@
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Any mutation requiring prior/intended content/tag state and durable operation identity.",
-      "allowed_outcomes": "Persist sufficient intent first; failure to record intent prevents mutation; retain deletion identity.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Before either store changes, record operation ID, targets, type, previous and intended content fingerprints, previous and intended tags, and progress. Keep deletion targets after content deletion. If intent storage fails, do not start mutation. Post-capture tagging is a separate operation.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_failed_intent_prevents_content_and_tag_mutation",
         "test_failed_delete_keeps_associations_and_records_intent",
@@ -1489,12 +1440,12 @@
         "P03-tag-replacement-failure"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Capture, edit/delete, tasks, additive/replacement tags and taxonomy operations use shared recorded intent. Setup/preflight initialization is separate. Failure to persist intent prevents operational mutation."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-03",
       "clause": "PERSIST-03",
-      "specification_locator": "docs/Specification.md:214",
+      "specification_locator": "docs/Specification.md:134",
       "symbols": [
         "persistence.PersistenceError",
         "persistence.DiaryPersistence._fail",
@@ -1504,8 +1455,8 @@
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "No-change failure, confirmed success, partial change or uncertain write/reconciliation.",
-      "allowed_outcomes": "Truthful distinct outcomes; confirmed content remains; pending metadata has recovery identity; no false rollback/complete success.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Distinguish success, failure without confirmed change, partial completion, and uncertain outcome. After confirmed content storage and metadata failure, keep the content. Report pending metadata and the operation ID. Do not claim rollback, atomicity, or a confirmed save for uncertain content.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_capture_tag_failure_reports_saved_note_and_recoverable_operation",
         "test_uncertain_and_post_write_failures_are_not_success",
@@ -1518,12 +1469,12 @@
         "P05-capture-tag-rejected"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Failed/no-change, partial confirmed content, uncertain bytes/tag outcome, rejected tags and lost acknowledgements have observed assertions; viewer remains usable after confirmed content with failed metadata."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-04",
       "clause": "PERSIST-04",
-      "specification_locator": "docs/Specification.md:215",
+      "specification_locator": "docs/Specification.md:135",
       "symbols": [
         "persistence.DiaryPersistence.retry",
         "persistence.DiaryPersistence._guard_content",
@@ -1534,8 +1485,8 @@
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Explicit operation-targeted metadata retry, divergence/ambiguity, or completed receipt replay.",
-      "allowed_outcomes": "Reconcile metadata only; never replay content; conflict without mutation; retain completion receipt preventing replay.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Before retry, compare current state with the record. Retry metadata only. Do not replay capture, edit, or content deletion. Stop on divergent or ambiguous content. Set intended associations without duplicate resources. Keep completion receipts. Repeating a completed operation must cause no mutation, even after later manual changes.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_delete_metadata_retry_never_replays_content_and_keeps_receipt",
         "test_retry_rejects_divergence_without_metadata_mutation",
@@ -1547,12 +1498,12 @@
         "P10-recovery-interface"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Retry executes no Markdown writer. Content/identity/tag divergence blocks mutation, including repeated retries. Completed/resolved receipts protect later manual content/tag changes. Unknown in-flight states may require inspection rather than guessed reconciliation."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-05",
       "clause": "PERSIST-05",
-      "specification_locator": "docs/Specification.md:216",
+      "specification_locator": "docs/Specification.md:136",
       "symbols": [
         "persistence.OperationJournal.save",
         "persistence.DiaryPersistence._step",
@@ -1562,8 +1513,8 @@
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Pending reconciliation including backend close/flush/readback failure.",
-      "allowed_outcomes": "Retain prior/intended state until verified completion or explicit resolution; expose recovery actions; no suppressed cleanup errors.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep pending records and previous tags until verified backend close/readback or user resolution. Do not hide resource-deletion errors. Give recovery commands. Startup still requires HTFS. These rules give no power-loss durability, multi-store atomicity, automatic rollback, or unlimited concurrency safety.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_metadata_close_failure_retains_intent_until_verified",
         "test_partial_tag_replacement_retries_with_prior_and_intended_state",
@@ -1575,12 +1526,12 @@
         "P03-tag-replacement-failure"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Flushed journal records retain prior/intended/checkpoint/error state. Backend close/readback failure cannot complete the operation; lost/uninspectable receipt acknowledgement never downgrades a possibly completed receipt. Power-loss durability is not promised."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-SEARCH-01",
       "clause": "SEARCH-01",
-      "specification_locator": "docs/Specification.md:220",
+      "specification_locator": "docs/Specification.md:140",
       "symbols": [
         "commands.run_search",
         "service.DiaryAgent.search",
@@ -1590,20 +1541,20 @@
       "catalog_profile": "search",
       "representation": "search",
       "admissible_inputs": "Nonblank query/filter; history with/without timestamp sections; optional section restriction.",
-      "allowed_outcomes": "Retrieve locally and rank body/tag excerpts, six by default; invalid empty request reports error.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "The query or tag filter must not be blank. Score local lexical overlap in section bodies and available tags. Use text chunks for files without sections. Return the highest scores, with a default limit of six. The current tokenizer uses ASCII letters and digits.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_search_returns_best_matching_history_chunks",
         "test_search_matches_sections_via_tags"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-SEARCH-02",
       "clause": "SEARCH-02",
-      "specification_locator": "docs/Specification.md:221",
+      "specification_locator": "docs/Specification.md:141",
       "symbols": [
         "commands._section_ids_for_tag_expression",
         "commands.run_search",
@@ -1613,81 +1564,71 @@
       "catalog_profile": "search",
       "representation": "search",
       "admissible_inputs": "HTFS expression result IDs plus optional text query.",
-      "allowed_outcomes": "Restrict retrieval to matches; tag-only lists sections/tags without answer synthesis.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Restrict tag-filter results to matching sections. Use HTFS expressions with `&`, `|`, `~`, and parentheses. Without a query, list matching sections and tags.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
-        "test_run_search_supports_raw_tag_expressions_without_llm"
+        "test_run_search_supports_raw_tag_expressions",
+        "test_tag_filter_rejects_foreign_nested_and_symlink_resources"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-SEARCH-03",
       "clause": "SEARCH-03",
-      "specification_locator": "docs/Specification.md:222",
+      "specification_locator": "docs/Specification.md:142",
       "symbols": [
-        "commands._resolve_tag_expression",
-        "commands.run_search",
-        "llm.tag_expression_from_natural_language"
+        "commands.run_search"
       ],
       "catalog_profile": "search",
       "representation": "search",
       "admissible_inputs": "Raw expression or natural language depending on model configuration; translation/query error.",
-      "allowed_outcomes": "Only configured workflow translates; failures never widen to unfiltered search.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_run_search_translates_natural_language_tag_filters_when_llm_enabled",
-        "test_run_search_supports_raw_tag_expressions_without_llm"
-      ],
+      "allowed_outcomes": "Pass tag expressions to HTFS. Do not translate natural language in the CLI. Invalid expressions must not cause an unfiltered search.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Translation routing and scoped success tested; actual invalid-expression/backend parser failures are inspected only, with no new executed invalid-filter trace."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-SEARCH-04",
       "clause": "SEARCH-04",
-      "specification_locator": "docs/Specification.md:223",
+      "specification_locator": "docs/Specification.md:143",
       "symbols": [
-        "llm.answer_query",
-        "commands.run_search"
+        "ai/skills/diary-assist/SKILL.md"
       ],
       "catalog_profile": "model",
       "representation": "model",
       "admissible_inputs": "Configured model, query and locally retrieved excerpts/tags.",
-      "allowed_outcomes": "Prompt uses only supplied evidence/cites filenames/acknowledges insufficiency; print supporting excerpts.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_answer_query_includes_section_tags_in_prompt"
-      ],
+      "allowed_outcomes": "Retired for the runtime by D-13. Agent answers follow AGENT-03.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Prompt inspected/tested. No claim of factual model output or complete live-model compliance."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-SEARCH-05",
       "clause": "SEARCH-05",
-      "specification_locator": "docs/Specification.md:224",
+      "specification_locator": "docs/Specification.md:144",
       "symbols": [
-        "commands.run_search",
-        "llm._chat"
+        "commands.run_search"
       ],
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "No model or failed answer synthesis after retrieval.",
-      "allowed_outcomes": "Print same local results with warning on synthesis failure; do not extend fallback to tag-filter failure.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_run_search_falls_back_to_basic_text_search_when_llm_is_unavailable"
-      ],
+      "allowed_outcomes": "Print local results with source references. A backend failure is an error. It must not become unfiltered retrieval with a success result.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-SEARCH-06",
       "clause": "SEARCH-06",
-      "specification_locator": "docs/Specification.md:225",
+      "specification_locator": "docs/Specification.md:145",
       "symbols": [
         "commands.run_search",
         "service.DiaryAgent.search"
@@ -1695,67 +1636,61 @@
       "catalog_profile": "search",
       "representation": "search",
       "admissible_inputs": "Empty result or ordinary search.",
-      "allowed_outcomes": "No-match is normal; no diary/tag mutation by search.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "No matches is a usual result. Search must not change content or apply tags.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "All search code paths inspected; empty-answer early return is explicit. Metadata initialization at operational startup is separately required, so no assertion of a write-free whole CLI invocation."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-QUAL-01",
       "clause": "QUAL-01",
-      "specification_locator": "docs/Specification.md:243",
+      "specification_locator": "docs/Specification.md:146",
       "symbols": [
-        "diary_agent_app/llm.py",
         "diary_agent_app/markdown.py",
         "requirements.txt"
       ],
       "catalog_profile": "direct-contract",
       "representation": "direct-contract",
       "admissible_inputs": "Local workflows and existing dependencies.",
-      "allowed_outcomes": "Human-readable local Markdown; no added cloud/model-download workflow.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep Markdown local and readable. Do not add a cloud dependency or automatic model download.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Dependency/call-site inspection, not a network-isolation proof."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-QUAL-02",
       "clause": "QUAL-02",
-      "specification_locator": "docs/Specification.md:244",
+      "specification_locator": "docs/Specification.md:147",
       "symbols": [
-        "ui._start_editor_action",
         "ui.launch_editor"
       ],
       "catalog_profile": "editor",
       "representation": "editor",
       "admissible_inputs": "Background model action completion/failure and enabled toolbar actions.",
-      "allowed_outcomes": "Off-loop work; release lock on error; hints reflect actual enabled actions.",
-      "authority": "required by specification v1.0",
-      "tests": [
-        "test_editor_reviews_rewrite_before_draft_replacement"
-      ],
+      "allowed_outcomes": "Keep terminal prompts safe for the active event loop. Show hints only for available actions.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
+      "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Shared executor use and lock transitions tested with deterministic scheduled work. Actual worker-thread execution and all toolbar rendering states remain unchecked."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-QUAL-03",
       "clause": "QUAL-03",
-      "specification_locator": "docs/Specification.md:245",
+      "specification_locator": "docs/Specification.md:148",
       "symbols": [
         "cli.main",
-        "commands._capture_in_editor",
-        "ui.py",
-        "viewer.py"
+        "commands._capture_in_editor"
       ],
       "catalog_profile": "outcomes",
       "representation": "outcomes",
       "admissible_inputs": "Config/backend/package/model/command failures, including failures after save.",
-      "allowed_outcomes": "Clear failures and documented fallbacks; no silent successful no-op or false complete success.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Report configuration, dependency, backend, and command failures clearly. Keep documented input/display fallbacks. Do not hide errors as correct no-change outcomes.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_cli_htfs_initialization_failure_prevents_capture",
         "test_search_does_not_hide_htfs_read_failures",
@@ -1768,12 +1703,12 @@
         "P05-capture-tag-rejected"
       ],
       "inspection_status": "supported_within_scope",
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-QUAL-04",
       "clause": "QUAL-04",
-      "specification_locator": "docs/Specification.md:246",
+      "specification_locator": "docs/Specification.md:149",
       "symbols": [
         "service.DiaryAgent.day_file",
         "models.DiarySection.section_id",
@@ -1782,14 +1717,86 @@
       "catalog_profile": "store",
       "representation": "store",
       "admissible_inputs": "Existing stored data and documented CLI surface during refactoring.",
-      "allowed_outcomes": "Keep filename/heading/identity/metadata/entrypoint formats; no incidental migration.",
-      "authority": "required by specification v1.0",
+      "allowed_outcomes": "Keep day filenames, headings, section IDs, metadata syntax, and the Python entrypoint compatible. D-13 removes model CLI features with user approval. Do not add an incidental storage migration.",
+      "authority": "required by specification v1.1; D-13 user-authorized withdrawal and external skills",
       "tests": [
         "test_append_entry_verbatim_uses_serial_suffix_for_same_minute"
       ],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Storage/identity derivation and entrypoint compatibility inspected and ordinary historical formats tested. New relative-date rendering boundary failure is recorded under DATA-01/04."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
+    },
+    {
+      "id": "O-DEP-03",
+      "clause": "DEP-03",
+      "specification_locator": "docs/Specification.md:76",
+      "symbols": [
+        "scripts/install.py",
+        "Makefile",
+        "requirements.txt"
+      ],
+      "catalog_profile": "direct-contract",
+      "representation": "direct-contract",
+      "admissible_inputs": "User-authorized setup or assistance under the stated CLI and consent preconditions.",
+      "allowed_outcomes": "Give an installer that uses a repository-local virtual environment. Check the supported Python version and submodule availability. Give a useful error if setup fails. Use that environment for documented commands and tests.",
+      "authority": "specification v1.1; direct user authorization in this session",
+      "tests": [],
+      "probes": [],
+      "inspection_status": "supported_within_scope",
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+    },
+    {
+      "id": "O-AGENT-01",
+      "clause": "AGENT-01",
+      "specification_locator": "docs/Specification.md:78",
+      "symbols": [
+        "ai/skills/diary-assist/SKILL.md",
+        "ai/skills/diary-capture/SKILL.md"
+      ],
+      "catalog_profile": "direct-contract",
+      "representation": "direct-contract",
+      "admissible_inputs": "User-authorized setup or assistance under the stated CLI and consent preconditions.",
+      "allowed_outcomes": "Give skills for note proposals, TODO review, search answers, tag suggestions, and tag-filter aid. Keep these skills outside the runtime. A skill must read the applicable CLI contract before use.",
+      "authority": "specification v1.1; direct user authorization in this session",
+      "tests": [],
+      "probes": [],
+      "inspection_status": "supported_within_scope",
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+    },
+    {
+      "id": "O-AGENT-02",
+      "clause": "AGENT-02",
+      "specification_locator": "docs/Specification.md:79",
+      "symbols": [
+        "ai/skills/diary-assist/SKILL.md",
+        "ai/skills/diary-capture/SKILL.md"
+      ],
+      "catalog_profile": "direct-contract",
+      "representation": "direct-contract",
+      "admissible_inputs": "User-authorized setup or assistance under the stated CLI and consent preconditions.",
+      "allowed_outcomes": "Show the full generated note proposal before storage. Get user acceptance for the full proposal. A request to generate text is not acceptance. Save supplied final text without changes. Use the diary-capture skill for storage and uncertain outcomes.",
+      "authority": "specification v1.1; direct user authorization in this session",
+      "tests": [],
+      "probes": [],
+      "inspection_status": "supported_within_scope",
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+    },
+    {
+      "id": "O-AGENT-03",
+      "clause": "AGENT-03",
+      "specification_locator": "docs/Specification.md:80",
+      "symbols": [
+        "ai/skills/diary-assist/SKILL.md"
+      ],
+      "catalog_profile": "direct-contract",
+      "representation": "direct-contract",
+      "admissible_inputs": "User-authorized setup or assistance under the stated CLI and consent preconditions.",
+      "allowed_outcomes": "Use retrieved excerpts for search answers. Give source file and section references. Tell the user when the evidence is not sufficient. Suggest existing tags without automatic application. Apply tags or complete tasks only when the user requests that action.",
+      "authority": "specification v1.1; direct user authorization in this session",
+      "tests": [],
+      "probes": [],
+      "inspection_status": "supported_within_scope",
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
     }
   ],
   "design_choices": [
@@ -1807,33 +1814,30 @@
   "unchecked": [
     {
       "id": "U01",
-      "scope": "Live prompt_toolkit terminal rendering, nested synchronous execution and worker scheduling; CAP-05 suggestion-specific traces and VIEW-07."
+      "scope": "Live terminal rendering, nested prompts, and nondeterministic event-loop schedules."
     },
     {
       "id": "U02",
-      "scope": "Live Ollama factual output, timeout/cancellation/liveness, arbitrary malformed responses and performance; no universal model guarantees are asserted."
+      "scope": "Live external-agent compliance, answer quality, liveness, and arbitrary conversations. Skills are reviewed instructions."
     },
     {
       "id": "U03",
-      "scope": "Capture text containing manually entered timestamp delimiters: post-save tagging currently selects latest parsed section; desired target among multiple new sections is not explicit. Foreign HTFS resource paths sharing a diary basename are not separately validated in this audit."
-    },
-    {
-      "id": "U04",
-      "scope": "TODO-06 states similarity-model call failure yields no match. Transport/model-call exceptions are caught, but missing client/malformed response raises. Whether malformed response is a call failure is unclear; record the boundary rather than silently narrowing it."
+      "scope": "Concurrent append between capture and interactive tagging. The chosen latest unique section is disclosed before consent; no writer isolation is promised."
     },
     {
       "id": "U05",
-      "scope": "Actual device/power loss, concurrent external writes after validation, arbitrary process crashes and nondeterministic schedules; no unsupported atomicity/durability/progress promise."
+      "scope": "Actual device or power loss, arbitrary crashes, concurrent writes after validation, and all supported platform/Python installer combinations."
     },
     {
       "id": "U06",
-      "scope": "No compiled concrete-to-abstract refinement proof or Lean witness reuse; all support is static or finite execution evidence."
+      "scope": "No compiled concrete-to-abstract refinement proof or audited Lean witness."
     }
   ],
   "repair_baseline_revision": "c6432d3",
   "review_notes": [
-    "Version 1.0 records and code-review narrative are preserved under history/1.0.",
-    "Version 1.1 re-reviewed all changed representations after the authorized repairs; no required domains or failure outcomes were weakened.",
-    "Catalog source files match the retrieved v1.0 semantics; no automatic catalog semantic refresh was made."
+    "Historical review v1.0 remains archival, not a current requirement.",
+    "Reviewed D-13 withdraws built-in model behavior; retained storage, identity, tag-consent and recovery obligations keep their scope.",
+    "Catalog fingerprints have not been refreshed automatically. Selected records are retrieved by the checker.",
+    "Test references were checked against current definitions. Removed proposal tests represented retired behavior, not established redundancy."
   ]
 }

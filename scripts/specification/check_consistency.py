@@ -2,13 +2,11 @@
 """Finite specification models, not implementation-conformance tests.
 
 Run from any directory. All domains and translations are documented in
-docs/specification/MathematicalModel.md. No model calls or diary writes occur.
+docs/specification/MathematicalModel.md. No agent calls or diary writes occur.
 """
 from __future__ import annotations
 
 import argparse
-from collections import deque
-from dataclasses import asdict, dataclass, replace
 from datetime import date, timedelta
 from hashlib import sha256
 from itertools import combinations, product
@@ -67,21 +65,21 @@ def save_contracts():
         "LEGACY-TODO-02[relative-date-input]": lambda changed: changed,
     })
     repaired = []
-    for llm_used, proposal_changed, consent in product(BITS, repeat=3):
+    for agent_used, proposal_changed, consent in product(BITS, repeat=3):
         outputs = [changed for changed in BITS
-                   if (not changed or llm_used)
+                   if (not changed or agent_used)
                    and (not changed or consent)
-                   and changed == (llm_used and proposal_changed and consent)]
+                   and changed == (agent_used and proposal_changed and consent)]
         require(len(outputs) == 1, "Consent-based save coverage failed")
-        repaired.append({"llm_used": llm_used, "proposal_changed": proposal_changed,
+        repaired.append({"agent_used": agent_used, "proposal_changed": proposal_changed,
                          "consent": consent, "changed_outputs": outputs})
     originals = ("- [ ] Call mom tomorrow  \n", "- Same note\n- Same note\n", "  Personal reflection Ω  ")
     preserved = 0
-    for original, llm_used, consent in product(originals, BITS, BITS):
-        proposal = "- An LLM proposal"
-        saved = proposal if llm_used and consent else original
-        require(saved == (proposal if llm_used and consent else original), "Save policy failed")
-        if not llm_used or not consent:
+    for original, agent_used, consent in product(originals, BITS, BITS):
+        proposal = "- An agent proposal"
+        saved = proposal if agent_used and consent else original
+        require(saved == (proposal if agent_used and consent else original), "Save policy failed")
+        if not agent_used or not consent:
             require(saved == original, "Unconsented save changed exact text")
             preserved += 1
     # SC-02: all-redundant processed input is nonempty but must not append.
@@ -91,7 +89,7 @@ def save_contracts():
     })
     append_coverage = []
     for mode, nonempty, all_redundant in product(("verbatim", "accepted_proposal"), BITS, BITS):
-        expected = nonempty and (mode == "verbatim" or not all_redundant)
+        expected = nonempty
         outputs = [appended for appended in BITS if appended == expected]
         require(len(outputs) == 1, "Capture coverage failed")
         append_coverage.append({"mode": mode, "nonempty": nonempty,
@@ -101,113 +99,30 @@ def save_contracts():
             "SC-02": {"original_conflict": append_conflict, "repair_coverage": append_coverage}}
 
 
-def llm_allowlist():
-    tasks = ("rewrite", "todo_similarity", "answer", "tag_suggestion", "tag_translation")
-    old = set(tasks[:3])
-    no_outputs = []
-    witnesses = []
-    for configured, task in product(BITS, tasks):
-        # requested task, available service and explicit invocation are fixed background.
-        original = [call for call in BITS if (not call or task in old) and call == configured]
-        if not original:
-            no_outputs.append({"configured": configured, "task": task})
-        repaired = [call for call in BITS if (not call or task in tasks) and call == configured]
-        require(len(repaired) == 1, "Expanded allowlist has uncovered input")
-        witnesses.append({"configured": configured, "task": task, "outputs": repaired})
-    require(len(no_outputs) == 2, "Expected both legacy tag-operation conflicts")
-    return {"SC-03": {"legacy_uncovered_inputs": no_outputs,
-                      "expanded_profile_coverage": witnesses}}
 
 
-@dataclass(frozen=True)
-class Editor:
-    configured: bool
-    phase: str = "editing"
-    draft: str = "raw"
-    suggested: bool = False
-    saved: bool = False
-    proposal: str | None = None
-    accepted: bool = False
 
 
-EVENTS = ("edit_raw", "edit_empty", "rewrite", "suggest", "submit",
-          "rewrite_ok", "rewrite_empty", "rewrite_error", "suggest_ok", "suggest_error",
-          "accept", "reject")
-
-
-def step(s, event):
-    if s.phase == "closed":
-        return s
-    if s.phase == "reviewing":
-        if event == "accept":
-            return replace(s, phase="editing", draft=s.proposal, proposal=None, accepted=True)
-        if event == "reject":
-            return replace(s, phase="editing", proposal=None)
-        return s
-    if s.phase == "rewriting":
-        if event in ("rewrite_ok", "rewrite_empty", "rewrite_error"):
-            draft = {"rewrite_ok": "rewritten", "rewrite_empty": "empty"}.get(event, s.draft)
-            if event == "rewrite_error":
-                return replace(s, phase="editing")
-            return replace(s, phase="reviewing", proposal=draft)
-        return s
-    if s.phase == "suggesting":
-        if event in ("suggest_ok", "suggest_error"):
-            return replace(s, phase="editing", suggested=s.suggested or event == "suggest_ok")
-        return s
-    if event.startswith("edit_"):
-        return replace(s, draft=event.removeprefix("edit_"))
-    if event == "submit":
-        return replace(s, phase="closed", saved=s.draft != "empty")
-    if event in ("rewrite", "suggest") and s.configured:
-        return replace(s, phase="rewriting" if event == "rewrite" else "suggesting")
-    return s
+def assistance_boundary():
+    cases = 0
+    for supplied, generated, accepted in product(BITS, repeat=3):
+        # A user-supplied final body needs no further proposal review.
+        permitted = supplied or (generated and accepted)
+        outputs = [save for save in BITS if save == permitted]
+        require(len(outputs) == 1, "Assistance boundary lacks an outcome")
+        require(not (generated and not supplied and not accepted and outputs[0]),
+                "Unaccepted generated body can be stored")
+        cases += 1
+    return {"SC-03": {"cases": cases, "scope": "external agent consent policy; no model execution"}}
 
 
 def editor_model():
-    initial = {Editor(configured=m, draft=d) for m, d in product(BITS, ("empty", "raw"))}
-    require(bool(initial), "Empty initial-state set")
-    reached = set(initial)
-    queue = deque(initial)
-    edge_count = 0
-    while queue:
-        s = queue.popleft()
-        for event in EVENTS:
-            t = step(s, event)
-            edge_count += 1
-            # CAP-01/02/04/05 and QUAL-02 checked together on each edge.
-            require(not t.saved or (t.phase == "closed" and t.draft != "empty"), "Invalid save")
-            require(t.draft != "rewritten" or t.accepted, "LLM draft applied without consent")
-            require((t.phase == "reviewing") == (t.proposal is not None), "Invalid proposal state")
-            if s.phase in ("rewriting", "suggesting", "reviewing"):
-                if event in ("submit", "rewrite", "suggest", "edit_raw", "edit_empty"):
-                    require(t == s, "Busy editor accepted a conflicting action")
-            if s.phase == "rewriting" and event in ("rewrite_ok", "rewrite_empty"):
-                require(t.draft == s.draft and not t.saved, "Unreviewed proposal changed content")
-            if s.phase == "reviewing" and event == "reject":
-                require(t.phase == "editing" and t.draft == s.draft, "Rejection lost prior draft")
-            if s.phase == "reviewing" and event == "accept":
-                require(t.draft == s.proposal and t.accepted, "Accepted wrong proposal")
-            if s.phase == "rewriting" and event == "rewrite_error":
-                require(t.phase == "editing" and t.draft == s.draft, "Rewrite failure lost draft")
-            if s.phase == "suggesting" and event in ("suggest_ok", "suggest_error"):
-                require(t.phase == "editing" and t.draft == s.draft and not t.saved,
-                        "Suggestion changed or saved content")
-            if not s.configured and event in ("rewrite", "suggest"):
-                require(t == s, "Disabled LLM operation started")
-            if t not in reached:
-                reached.add(t)
-                queue.append(t)
-    busy = Editor(True, phase="rewriting")
-    require(step(busy, "submit") == busy, "Missing permitted waiting trace")
-    trace = [Editor(True)]
-    for event in ("rewrite", "rewrite_ok", "accept", "submit"):
-        trace.append(step(trace[-1], event))
-    return {"initial_states": len(initial), "reachable_states": len(reached),
-            "checked_edges": edge_count, "events_per_state": len(EVENTS),
-            "safety": "PASS for complete reachable finite reference model",
-            "progress": "NOT CLAIMED; waiting self-loop permits noncompletion",
-            "witness_trace": [asdict(s) for s in trace]}
+    cases = 0
+    for text, submit in product(("", " ", "raw", "raw  \nΩ"), BITS):
+        saved = text if submit and text.strip() else None
+        require(saved is None or saved == text, "Editor transformed the body")
+        cases += 1
+    return {"SC-EDITOR": {"cases": cases, "scope": "plain editor submission, no runtime/UI refinement"}}
 
 
 def cancellation_model():
@@ -232,7 +147,7 @@ def cancellation_model():
     collapsed_cancel = collapsed_accept_empty = frozenset()
     require(collapsed_cancel == collapsed_accept_empty and old != frozenset(), "No collision witness")
     return {"SC-04": {"repair_inputs": cases, "repair_coverage": "PASS",
-                       "case_counts": case_counts, "decision": "D-09 approved; runtime repair pending",
+                       "case_counts": case_counts, "decision": "D-09 approved; runtime evidence is recorded separately",
                        "collapsed_representation": [], "same_previous_tags": sorted(old),
                        "required_cancel_output": sorted(old), "required_accept_empty_output": []}}
 
@@ -310,7 +225,7 @@ def key_collision():
     repaired_ids = ["14_11_2026.md#14:30", "14_11_2026.md#14:30:2"]
     require(len(repaired_ids) == len(set(repaired_ids)), "Fresh headings collide")
     headings = ("14:30", "14:30:2", "15:00")
-    operations = ("view", "edit", "delete", "tags_show", "tags_apply", "tags_suggest")
+    operations = ("view", "edit", "delete", "tags_show", "tags_apply", "tags_replace")
     outcomes = ("viewable", "missing", "ambiguous", "allowed")
     sequence_count = operation_inputs = 0
     outcome_counts = dict.fromkeys(outcomes, 0)
@@ -383,7 +298,7 @@ def required_htfs():
     commands = ("capture", "show", "todos", "search", "tags")
     outcomes = (("ready", True), ("failed", False))
     inputs = ready = failed = 0
-    for command, model, source, dependencies, boundary in product(commands, BITS, BITS, BITS, BITS):
+    for command, source, dependencies, boundary in product(commands, BITS, BITS, BITS):
         available = source and dependencies and boundary
         permitted = [(status, dispatch) for status, dispatch in outcomes
                      if dispatch == available and (status == "ready") == available]
@@ -393,7 +308,7 @@ def required_htfs():
         ready += status == "ready"
         failed += status == "failed"
         inputs += 1
-    require(inputs == 80 and ready == 10 and failed == 70, "Incomplete mandatory-HTFS coverage")
+    require(inputs == 40 and ready == 5 and failed == 35, "Incomplete mandatory-HTFS coverage")
     return {"SC-09": {"input_cases_checked": inputs, "ready_outcomes": ready,
                       "explicit_failure_outcomes": failed,
                       "scope": "mandatory startup gate, not later write/recovery guarantees"}}
@@ -515,9 +430,9 @@ def todo_metadata_contract():
     weekdays = ("monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday")
     bases = (date(2024, 2, 28), date(2026, 3, 25), date(9999, 12, 31))
     cases = changed = retained_count = out_of_range = 0
-    for base, token, state, llm_used, consent in product(
+    for base, token, state, agent_used, consent in product(
             bases, ("today", "tomorrow") + weekdays, (" ", "x", "X"), BITS, BITS):
-        permitted = state == " " and llm_used and consent
+        permitted = state == " " and agent_used and consent
         status, output = "unchanged", token
         if permitted:
             offset = 0 if token == "today" else (1 if token == "tomorrow" else
@@ -548,7 +463,7 @@ def todo_metadata_contract():
                       "priority_fixtures": len(priorities), "relative_date_cases": cases,
                       "consented_open_task_proposals": changed, "preserved_text_cases": retained_count,
                       "out_of_range_errors": out_of_range,
-                      "scope": "finite metadata/proposal reference model; not general LLM/text interpretation or implementation conformance"}}
+                      "scope": "finite metadata/proposal reference model; not general agent/text interpretation or implementation conformance"}}
 
 
 def todo_selection_contract():
@@ -639,7 +554,7 @@ def main():
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     catalog_names = ("PropositionalLogic", "PropositionalFormula", "HoareTriple", "TransitionSystem",
-                     "SumType", "Function", "TotalOrder", "EquivalenceRelation", "CandidateKey")
+                     "SumType", "Function", "TotalOrder", "EquivalenceRelation", "Relation")
     inputs = [Path("AGENTS.md"), Path("README.md"), Path("docs/Requirements.md"),
               Path("docs/Design.md"), Path("docs/Future.md"), Path("docs/Specification.md"),
               Path("docs/specification/MathematicalModel.md"),
@@ -666,7 +581,7 @@ def main():
         "catalog_structure": catalog_check, "input_sha256": hashes,
         "catalog_sha256": catalog_hashes, "skill_sha256": skill_hashes,
         "skill_example": boolean_demonstration(),
-        "save": save_contracts(), "llm": llm_allowlist(), "editor": editor_model(),
+        "save": save_contracts(), "assistance": assistance_boundary(), "editor": editor_model(),
         "cancellation": cancellation_model(), "relations": order_and_similarity(),
         "identity": key_collision(), "preservation": targeted_mutations(),
         "required_dependency": required_htfs(), "recovery": recovery_contract(),

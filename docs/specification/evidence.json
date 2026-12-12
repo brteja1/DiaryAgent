@@ -3,61 +3,60 @@
   "python": "3.13.9",
   "catalog_backend": "dependency-free Markdown retrieval",
   "catalog_structure": {
-    "concepts": 222,
-    "nodes": 2160,
+    "concepts": 310,
+    "nodes": 3052,
     "errors": []
   },
   "input_sha256": {
-    "AGENTS.md": "8db9732a33177d0cc71f2a1dd180636e4cca1212cbe7e530ed57d2a3f76d030b",
-    "README.md": "12fdbca06927ae816be1694f7a8da693d0c597b39bb77c2901fd768fdeee855f",
-    "docs/Requirements.md": "db62766543e8c7a5756b51fc90c7b44b1d953dab302c048e1674126b2db27b6c",
-    "docs/Design.md": "454a6bc4175dc2af2472f9f78a55a7393f3378c83376f3aef24ea93c24cceade",
-    "docs/Future.md": "927fc13a0b1382fcc9d4bb446e4d3120b09244b9d743c1508f08fd64ab0c8567",
-    "docs/Specification.md": "2acf78b68dd24ab28cc00e91cd2fa7835b2276befbfb112b49510cf119c13fab",
-    "docs/specification/MathematicalModel.md": "cebd9b57795947f4da3c4b1496cd840d5006d7c27a08c8a0184fd9134fe74f34",
-    "docs/specification/ConsistencyReview.md": "1d27596ba43b7b5075cf6d44ea31cd2f80951f8b7d7856e5889648a2fcc68d94",
-    "docs/HTFS.md": "c014ed80a03c0c285f5850c6475ae966b40b1e3728086d58c41faa4205ed49e4",
+    "AGENTS.md": "0b777688ebd4ded85019a232086674e4d3a266c02fc79b33f167d1a5f08d10a0",
+    "README.md": "fbe4625eb5a2ce8e8797bb71449e01023f6162567b5cb6875ae3c3f684a39cec",
+    "docs/Requirements.md": "46d0c5b177a8ade13fbe827b7d87666613a5c22dc76451ea02d4aa4389a25b05",
+    "docs/Design.md": "0b77bd33130492d7d208cb5e560298b0ac1492acdfd1d5ab816d8393a74f8cd0",
+    "docs/Future.md": "3b5868f0bffeea14d13efd31c0bbedd155fc712b713986c3f6f32881c10fddeb",
+    "docs/Specification.md": "ef99fb95e4664ee498267250f396b4589c8e5fe3e7e32921bedec337af0af10a",
+    "docs/specification/MathematicalModel.md": "ed09c696640bf32adfd29290c548d3e09964698d268a41f5743e9427770729a7",
+    "docs/specification/ConsistencyReview.md": "21c944fc3a781acdde3db78085101e039a77fc9d4c4095568facea0ae6106c9b",
+    "docs/HTFS.md": "2c4068b8b89e26064566b8bcd094c46b7c05c3b368b246845db78d6fd604e0b5",
     ".gitmodules": "e9dafd4f463be8ddd3295656ef4f574d05354fa6c082e9072de9b066a93cae89",
-    "requirements.txt": "beb3892a94eba54563b2e91489b1e1acefa903290f2dc285d85d65048d0bb43b",
-    "Makefile": "78a2114534432ee6fceeb607d006951309d3ea1a76fd1c0945057a3e8899d4dc",
+    "requirements.txt": "393e1bbc77239375bb44f8291c2bb520026ca9d129f533c5aa052e492995e0a9",
+    "Makefile": "08bcc43664ded5f8f3426d4c4f2edc346d8a4d8d382c8da428d127f7592812a5",
     "pytest.ini": "208d38c296a8bafc454f1297be6dda50afce48efe611051f58669f5d3726c6cc",
     "diary_agent.py": "c113fc9376bbd00c714841b398dde2b8a60712879872d6a5762f90b545af5cfa",
-    "docs/Testing.md": "b82031951b3449a8a479a228463f45b22e3e899beec62672c90ee9c361efad5f",
-    "docs/Refactoring.md": "1bf72f92533089a3cb77d6905b75eb1d9d713bd0677d5df55f87788466f0e774",
+    "docs/Testing.md": "eb57cd53087afcd16f951087221707eba2ed6c1c4d22c9cf4e4f96d04eba491f",
+    "docs/Refactoring.md": "23a0c9fe406b3444b2218dba220afcbbe854e200513a4048db7a64cef49d6669",
     "diary_agent_app/__init__.py": "62842899d354e45eb9fe18aa91d436fdb1502a9818397a4d2213b3fd251143b6",
-    "diary_agent_app/cli.py": "22acc146651ce8d3f35f1407b81d05dd4dc647ecdf9156d4f90a36c95c7b9138",
-    "diary_agent_app/commands.py": "879b8e481cc768ff277e28ae452e057775a9a40ce699be77e59d7a99e163f3da",
-    "diary_agent_app/core.py": "2040594b14fc66b4d12e675df79c2f26c3f1b17954eba29c065c4acadf44745f",
-    "diary_agent_app/htfs_adapter.py": "54538b795a0214eae5b4c3b64be97f62c7b4fa3db833ef99c9f5f781af17613a",
-    "diary_agent_app/llm.py": "98d4bdf6294b40484a180a97d2eed882789a7ca40c9db7c10fd8cc2f0f54e62a",
+    "diary_agent_app/cli.py": "1b26d8ab7a04616ab3c4b11c894438540a6fd2301f25d455e27aa8d9350383e4",
+    "diary_agent_app/commands.py": "bf5c13e588cf22128aa93c29afd18edca53f79c2df34d2c6fe20d55bde538506",
+    "diary_agent_app/core.py": "0a2d8a66926ee520b543ef3126f9e50a8060e0a22500d53738f612292b5e5b69",
+    "diary_agent_app/htfs_adapter.py": "56df2ab1eec85f92f7f303b896e51b8fb718f9efe2ef1e9f1372ee6f2089db1d",
     "diary_agent_app/markdown.py": "fc73eaa0f0d3cc97faa305997b3d5aca18992f9d0d76de19fb064b4c9836b411",
-    "diary_agent_app/models.py": "d652a090b117a8a5b2f1d57283c81cabf9a57dbaf55bd3f3893790c921a8b9e0",
+    "diary_agent_app/models.py": "776c7651b3dc72994c1e92e9ce044a5c364ad5db4c611ad36209991a2407c59c",
     "diary_agent_app/persistence.py": "b90892b946d08c267acf2da2b37aadd784016383e91a347456772655a63f817d",
-    "diary_agent_app/service.py": "08848f21bf0c74218f2d079c63279ceb46753f5862deceeaa2f1e553ef30b6ec",
+    "diary_agent_app/service.py": "80deee720bff220396ee91936efd6f4b4f013765af6e3a973bd92bb94210d4b5",
     "diary_agent_app/todo_metadata.py": "bb15bf5a2d1f0d6abf63eea9f0b882a9ba556c42d34f1c2fb8a5008dca07cd31",
-    "diary_agent_app/ui.py": "caf36c9e85713142eeea97c55f44aed2405b4e70ce0920e490e7b5617c15d40e",
-    "diary_agent_app/viewer.py": "725a5a2889e20da24d8663055f420d0c63c7a7682b37fed7f809bc6d7d4a3bb1",
+    "diary_agent_app/ui.py": "7ac4849b3def6ad26a939d0bfa3285b6847db0bc4725ea10e465821aaaa19519",
+    "diary_agent_app/viewer.py": "f9330efa63c8c85498f1b6e155611deaebc5c1da11aaa744e18064eabbac418b",
     "tests/conftest.py": "9f76404ad1ae8515ac7ab8d84517f432e2374da7bc953d336c3268fd44c6bc9c",
-    "tests/test_contracts.py": "4744591181f9df405461e22096deabe44e24328a6f67d65e19f989cdaf0ab697",
-    "tests/test_diary_agent.py": "ba5970d4ab75f1368464fe06e39854390bcfc11a50448af2256c30c84613003e",
-    "tests/test_recovery.py": "4e3f2954ca4f7f880301b4b6e1b0f635c5b2d2e16b097e0e019f907bc98ec7d1",
-    "scripts/specification/check_consistency.py": "518f9a47356bfc5ff9b0705b336562e9ce0632a17a416b416db0e8ace9688942"
+    "tests/test_contracts.py": "b45d84e5d3ae82d255cd25fa9d5e6f2d91b0d0bf7209ce22e7b1f8b9874eb116",
+    "tests/test_diary_agent.py": "4842815af12bb19d428654534b5b3ce36971ad532043308089c8d6e323e27e4d",
+    "tests/test_recovery.py": "ef23ba3e98100fe85111f19b33a8e5741cc869b53e7f5cd1d5718061e974f5a5",
+    "scripts/specification/check_consistency.py": "899ac7e9c5a4c6f49df2dab9078258c54b24a1a66cf9bbae34ad004f4576c505"
   },
   "catalog_sha256": {
-    "concepts/PropositionalLogic.md": "1b9508c76a8899b636e89c68f53d143b8abf5ead8ca7b0682f98d8e04152e547",
-    "concepts/PropositionalFormula.md": "a6fed2702d751af819be43426ab2b302f658d958b831e58d1b5cfeaa46906cca",
-    "concepts/HoareTriple.md": "3bb69dea989349b7cd7b189a43464f10d20aef6a48eed3b1c86f08d887fc5e99",
-    "concepts/TransitionSystem.md": "ef94e179f22c87ae0e353b42070c51fe1c64c1840dc1f603184f5d18d18b9b26",
-    "concepts/SumType.md": "7a0baa90a9f102aa88871dbf4a45974758ef345683922e6c097494739544b6a0",
-    "concepts/Function.md": "76f115b75dba0cb58e6cdd9b41ce11c0b99633833038ef2c97759c515c879938",
-    "concepts/TotalOrder.md": "0a869cf0ada52de382103235483d280191ca4dcef897aa18b2f28ce9b8257b57",
-    "concepts/EquivalenceRelation.md": "d2c7f7cb61aaab107d6cab200e07ff8a4fd6ee2bc50670991049bfb5b542421b",
-    "concepts/CandidateKey.md": "c7d3e71ae2dec70e4f19e2789ff74d7b4b66dbd8542eb7b8272c27b20c13d51d"
+    "concepts/PropositionalLogic.md": "8dcc58b5f1e038336e964962a89d988d80775020e3989a3efbbb4984979dc165",
+    "concepts/PropositionalFormula.md": "0ebd0317e61656bfd2ede5430077826d8c1562bb17365029ef5e791e539f2b6d",
+    "concepts/HoareTriple.md": "54baffbb45cf2a0d65df4abfb49c52449c0f9367b27e2f81c29afed5882f17d2",
+    "concepts/TransitionSystem.md": "944dd76e6fa2f1cc88b0a2c67dd30e785e2b6b10eedc81a8db9ca00572cfeca9",
+    "concepts/SumType.md": "88826ea0bf5f951b335b46a5a87440dea9c20aff6e12457cf030a64141c18379",
+    "concepts/Function.md": "d9bf74663835be9e975825b90d7687828e2cc0e9cb204b2b23dbc3f25bf8be2a",
+    "concepts/TotalOrder.md": "19d8f9223e7698b776df3ad940989786799f59a5ff04687637cf21e044d145b9",
+    "concepts/EquivalenceRelation.md": "c2e5de6f6375f93d5f95ab06546324f53411f487a40d073738f71e4e55830449",
+    "concepts/Relation.md": "0fc3d5cc12095db0b95e02632d0c4b66de24242750e0a3671da53cbbe82a16ce"
   },
   "skill_sha256": {
-    "ai/skills/specification-consistency/SKILL.md": "f9f824163f7abcc7d9c2288549e14fe8772a8b6b8c739d723ee3a2a2e950ce74",
-    "ai/skills/specification-consistency/references/checking-and-reporting.md": "c18ce5fb5f5d182018955e67061d4a5d44e9110b8db3dfb82ab9015b6a06bb11",
-    "ai/skills/specification-consistency/references/boolean-example.md": "561e8d0f1c9de230ccb751698a9b034eab862fb3efa5b4309962b76186949f96"
+    "ai/skills/specification-consistency/SKILL.md": "87115682922a17c8c6457c2a077929e28939f98446fb4cf3b135e1af4bbbe13f",
+    "ai/skills/specification-consistency/references/checking-and-reporting.md": "c0d132aa7b39ba628a34a58bba90c633f34f416bcf3e01861ac00c5d7a9c2d23",
+    "ai/skills/specification-consistency/references/boolean-example.md": "f06f66489caad85834f9db5b309ec681930b36d0cc1025341a096648fdfe7146"
   },
   "skill_example": {
     "valuation_count": 4,
@@ -121,7 +120,7 @@
       },
       "repair_coverage": [
         {
-          "llm_used": false,
+          "agent_used": false,
           "proposal_changed": false,
           "consent": false,
           "changed_outputs": [
@@ -129,39 +128,7 @@
           ]
         },
         {
-          "llm_used": false,
-          "proposal_changed": false,
-          "consent": true,
-          "changed_outputs": [
-            false
-          ]
-        },
-        {
-          "llm_used": false,
-          "proposal_changed": true,
-          "consent": false,
-          "changed_outputs": [
-            false
-          ]
-        },
-        {
-          "llm_used": false,
-          "proposal_changed": true,
-          "consent": true,
-          "changed_outputs": [
-            false
-          ]
-        },
-        {
-          "llm_used": true,
-          "proposal_changed": false,
-          "consent": false,
-          "changed_outputs": [
-            false
-          ]
-        },
-        {
-          "llm_used": true,
+          "agent_used": false,
           "proposal_changed": false,
           "consent": true,
           "changed_outputs": [
@@ -169,7 +136,7 @@
           ]
         },
         {
-          "llm_used": true,
+          "agent_used": false,
           "proposal_changed": true,
           "consent": false,
           "changed_outputs": [
@@ -177,7 +144,39 @@
           ]
         },
         {
-          "llm_used": true,
+          "agent_used": false,
+          "proposal_changed": true,
+          "consent": true,
+          "changed_outputs": [
+            false
+          ]
+        },
+        {
+          "agent_used": true,
+          "proposal_changed": false,
+          "consent": false,
+          "changed_outputs": [
+            false
+          ]
+        },
+        {
+          "agent_used": true,
+          "proposal_changed": false,
+          "consent": true,
+          "changed_outputs": [
+            false
+          ]
+        },
+        {
+          "agent_used": true,
+          "proposal_changed": true,
+          "consent": false,
+          "changed_outputs": [
+            false
+          ]
+        },
+        {
+          "agent_used": true,
           "proposal_changed": true,
           "consent": true,
           "changed_outputs": [
@@ -264,152 +263,23 @@
           "nonempty": true,
           "all_redundant": true,
           "outputs": [
-            false
+            true
           ]
         }
       ]
     }
   },
-  "llm": {
+  "assistance": {
     "SC-03": {
-      "legacy_uncovered_inputs": [
-        {
-          "configured": true,
-          "task": "tag_suggestion"
-        },
-        {
-          "configured": true,
-          "task": "tag_translation"
-        }
-      ],
-      "expanded_profile_coverage": [
-        {
-          "configured": false,
-          "task": "rewrite",
-          "outputs": [
-            false
-          ]
-        },
-        {
-          "configured": false,
-          "task": "todo_similarity",
-          "outputs": [
-            false
-          ]
-        },
-        {
-          "configured": false,
-          "task": "answer",
-          "outputs": [
-            false
-          ]
-        },
-        {
-          "configured": false,
-          "task": "tag_suggestion",
-          "outputs": [
-            false
-          ]
-        },
-        {
-          "configured": false,
-          "task": "tag_translation",
-          "outputs": [
-            false
-          ]
-        },
-        {
-          "configured": true,
-          "task": "rewrite",
-          "outputs": [
-            true
-          ]
-        },
-        {
-          "configured": true,
-          "task": "todo_similarity",
-          "outputs": [
-            true
-          ]
-        },
-        {
-          "configured": true,
-          "task": "answer",
-          "outputs": [
-            true
-          ]
-        },
-        {
-          "configured": true,
-          "task": "tag_suggestion",
-          "outputs": [
-            true
-          ]
-        },
-        {
-          "configured": true,
-          "task": "tag_translation",
-          "outputs": [
-            true
-          ]
-        }
-      ]
+      "cases": 8,
+      "scope": "external agent consent policy; no model execution"
     }
   },
   "editor": {
-    "initial_states": 4,
-    "reachable_states": 64,
-    "checked_edges": 768,
-    "events_per_state": 12,
-    "safety": "PASS for complete reachable finite reference model",
-    "progress": "NOT CLAIMED; waiting self-loop permits noncompletion",
-    "witness_trace": [
-      {
-        "configured": true,
-        "phase": "editing",
-        "draft": "raw",
-        "suggested": false,
-        "saved": false,
-        "proposal": null,
-        "accepted": false
-      },
-      {
-        "configured": true,
-        "phase": "rewriting",
-        "draft": "raw",
-        "suggested": false,
-        "saved": false,
-        "proposal": null,
-        "accepted": false
-      },
-      {
-        "configured": true,
-        "phase": "reviewing",
-        "draft": "raw",
-        "suggested": false,
-        "saved": false,
-        "proposal": "rewritten",
-        "accepted": false
-      },
-      {
-        "configured": true,
-        "phase": "editing",
-        "draft": "rewritten",
-        "suggested": false,
-        "saved": false,
-        "proposal": null,
-        "accepted": true
-      },
-      {
-        "configured": true,
-        "phase": "closed",
-        "draft": "rewritten",
-        "suggested": false,
-        "saved": true,
-        "proposal": null,
-        "accepted": true
-      }
-    ]
+    "SC-EDITOR": {
+      "cases": 8,
+      "scope": "plain editor submission, no runtime/UI refinement"
+    }
   },
   "cancellation": {
     "SC-04": {
@@ -420,7 +290,7 @@
         "accepted_empty": 4,
         "accepted_nonempty": 12
       },
-      "decision": "D-09 approved; runtime repair pending",
+      "decision": "D-09 approved; runtime evidence is recorded separately",
       "collapsed_representation": [],
       "same_previous_tags": [
         "Project"
@@ -542,9 +412,9 @@
   },
   "required_dependency": {
     "SC-09": {
-      "input_cases_checked": 80,
-      "ready_outcomes": 10,
-      "explicit_failure_outcomes": 70,
+      "input_cases_checked": 40,
+      "ready_outcomes": 5,
+      "explicit_failure_outcomes": 35,
       "scope": "mandatory startup gate, not later write/recovery guarantees"
     }
   },
@@ -574,7 +444,7 @@
       "consented_open_task_proposals": 20,
       "preserved_text_cases": 304,
       "out_of_range_errors": 7,
-      "scope": "finite metadata/proposal reference model; not general LLM/text interpretation or implementation conformance"
+      "scope": "finite metadata/proposal reference model; not general agent/text interpretation or implementation conformance"
     }
   },
   "todo_selection": {

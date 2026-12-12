@@ -5,7 +5,7 @@ Exit 1 means a conformance violation; exit 2 means evidence could not be built.
 The runtime and specification are pinned by the mapping; changed semantics
 require a fresh review. Static conclusions are labeled separately from direct
 comparison probes; this is not a general-purpose future-code verifier.
-Each probe runs against temporary data. External work (model/terminal/storage
+Each probe runs against temporary data. External work (agent/terminal/storage
 failure) is controlled at its boundary; Markdown and HTFS observations are real.
 """
 from __future__ import annotations
@@ -24,13 +24,12 @@ import re
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from types import SimpleNamespace
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from diary_agent_app import cli, commands, core, llm, service  # noqa: E402
+from diary_agent_app import cli, commands, core, service  # noqa: E402
 from diary_agent_app.htfs_adapter import HTFSAdapter  # noqa: E402
 from diary_agent_app.markdown import read_markdown  # noqa: E402
 from diary_agent_app.models import AppConfig  # noqa: E402
@@ -121,7 +120,7 @@ def cross_store_delete(root):
     original = "## 09:00\n\nA note\n"
     path.write_text(original)
     adapter = commands.get_htfs_adapter(root)
-    agent = DiaryAgent(root, None)
+    agent = DiaryAgent(root)
     section = agent.section_for_id(path.name + "#09:00")
     agent.set_section_tags(section, ["Old"])
     record = None
@@ -168,7 +167,7 @@ def replacement_failure(root):
     path.write_text("## 09:00\n\nA note\n")
     before = path.read_bytes()
     adapter = commands.get_htfs_adapter(root)
-    agent = DiaryAgent(root, None)
+    agent = DiaryAgent(root)
     section = agent.section_for_id(path.name + "#09:00")
     agent.set_section_tags(section, ["Old"])
     record = None
@@ -221,7 +220,7 @@ def post_capture_failure(root, reject_list=False):
         else dict(side_effect=RuntimeError("injected tagging failure"))
     )
     with patch.object(
-        cli, "load_or_initialize_config", return_value=AppConfig(root, None)
+        cli, "load_or_initialize_config", return_value=AppConfig(root)
     ), patch.object(
         commands, "launch_editor", return_value=("Saved note", [])
     ), patch.object(
@@ -239,7 +238,7 @@ def post_capture_failure(root, reject_list=False):
     pending = OperationJournal(root).list()
     identified = len(pending) == 1 and pending[0].id in stderr.getvalue()
     complete = (
-        DiaryAgent(root, None).persistence().retry(pending[0].id)
+        DiaryAgent(root).persistence().retry(pending[0].id)
         if identified
         else None
     )
@@ -273,7 +272,7 @@ def metadata(root):
         "- [ ] Invalid [due: 31-02-2026] [priority: urgent]\n"
         "- [ ] Valid [due: 2026-11-16] [priority: high]\n"
     )
-    tasks = DiaryAgent(root, None).scan_pending_tasks()
+    tasks = DiaryAgent(root).scan_pending_tasks()
     observation = [
         dict(
             text=t.text,
@@ -284,35 +283,13 @@ def metadata(root):
         )
         for t in tasks
     ]
-    generated = "- [ ] New generated item [due: 31-02-2026] [priority: urgent]"
-    model = SimpleNamespace(chat=lambda **kwargs: {"message": {"content": generated}})
-    output = io.StringIO()
-    with patch.object(llm, "ollama", model), patch.object(
-        sys.stdin, "isatty", return_value=True
-    ), patch.object(commands, "prompt_yes_no", return_value=True), redirect_stdout(
-        output
-    ):
-        code = commands.run_capture(
-            DiaryAgent(root, "controlled-model"),
-            "Raw input without metadata",
-            "13_11_2026",
-        )
-    saved = read_markdown(root / "13_11_2026.md")
     return result(
-        "P06-metadata-validation",
-        ["O-TODO-08"],
-        "Structured observation distinguishes validated due/priority from preserved unvalidated text",
-        dict(
-            existing_task_observations=observation,
-            generated_invalid_metadata_saved=generated in saved,
-            generated_capture_code=code,
-            generated_capture_output=output.getvalue(),
-        ),
+        "P06-metadata-validation", ["O-TODO-08"],
+        "Raw metadata remains unchanged; structured status distinguishes validity",
+        observation,
         [t.due_status for t in tasks] == ["unvalidated", "validated"]
         and [t.priority_status for t in tasks] == ["unvalidated", "validated"]
-        and generated not in saved
-        and "Raw input without metadata" in saved
-        and code == 0,
+        and tasks[0].due == "31-02-2026" and tasks[0].priority == "urgent",
     )
 
 
@@ -321,7 +298,7 @@ def relative_lower_bound():
     offset = str((dt.date(1, 1, 1) - dt.date.today()).days)
     actual = core.parse_explicit_day_input(offset)
     with TemporaryDirectory(prefix="diary-date-boundary-") as directory:
-        path, _ = DiaryAgent(Path(directory), None).append_entry_verbatim(
+        path, _ = DiaryAgent(Path(directory)).append_entry_verbatim(
             "Year one note", offset
         )
         filename = path.name
@@ -338,57 +315,27 @@ def completed_history(root):
     """O-TODO-04: completed tasks are not an existing open-task duplicate."""
     path = root / "26_03_2026.md"
     path.write_text("## 09:00\n\n- [x] Buy milk\n")
-    agent = DiaryAgent(root, "test-model")
-    proposed = agent.prepare_rewrite_for_review("- [ ] Buy milk", "26_03_2026")
-    return result(
-        "P08-completed-todo-history",
-        ["O-TODO-04"],
-        "- [ ] Buy milk",
-        proposed,
-        proposed == "- [ ] Buy milk",
-    )
+    agent = DiaryAgent(root)
+    agent.append_entry_verbatim("- [ ] Buy milk", "26_03_2026")
+    tasks = agent.scan_pending_tasks()
+    return result("P08-completed-todo-history", ["O-TODO-01"],
+                  "One open task, unchanged completed history", [task.text for task in tasks],
+                  len(tasks) == 1 and "- [x] Buy milk" in read_markdown(path))
 
 
-def inherited_submit_filter():
-    """O-CAP-04: refute the suspected inherited Meta+Enter bypass correctly.
-
-    Evaluating an inactive handler directly would produce a false finding.
-    Evaluate the *actual* toolkit binding filter under the real application.
-    """
-    from prompt_toolkit import PromptSession
-    from prompt_toolkit.application.current import set_app
-    from prompt_toolkit.filters import Condition
-    from prompt_toolkit.input import DummyInput
-    from prompt_toolkit.output import DummyOutput
-    from prompt_toolkit.keys import Keys
-
-    session = PromptSession(multiline=True, input=DummyInput(), output=DummyOutput())
-    session.default_buffer.read_only = Condition(lambda: True)
-    with set_app(session.app):
-        bindings = session.app._default_bindings.get_bindings_for_keys(
-            (Keys.Escape, Keys.ControlM)
-        )
-        enabled = [b.handler.__name__ for b in bindings if b.filter()]
-    return result(
-        "P09-inherited-submit-filter",
-        ["O-CAP-04"],
-        "No inherited Meta+Enter submit binding is enabled while read-only",
-        dict(binding_count=len(bindings), enabled=enabled),
-        bool(bindings) and not enabled,
-    )
 
 
 def journal_interface():
     """O-PERSIST-04: execute inspection, retry and receipt behavior via the CLI."""
     with TemporaryDirectory(prefix="diary-recovery-cli-") as directory:
         root = Path(directory)
-        agent = DiaryAgent(root, None)
+        agent = DiaryAgent(root)
         path, _ = agent.append_entry_verbatim("Original note", "14_11_2026")
         identifier = agent.last_operation_id
         path.write_text("Later manual content\n")
         output = io.StringIO()
         with patch.object(
-            cli, "load_or_initialize_config", return_value=AppConfig(root, None)
+            cli, "load_or_initialize_config", return_value=AppConfig(root)
         ), redirect_stdout(output):
             shown = cli.main(["recovery", "show", identifier])
             retried = cli.main(["recovery", "retry", identifier])
@@ -418,7 +365,7 @@ def journal_interface():
 
 def exact_save_and_spans(root):
     """O-CAP-06/10/O-VIEW-08: independent exact-byte observations."""
-    agent = DiaryAgent(root, None)
+    agent = DiaryAgent(root)
     body = "  Ω draft  \n- [ ] tomorrow [priority: unusual]  \n\n"
     with patch.object(sys.stdin, "isatty", return_value=False), redirect_stdout(
         io.StringIO()
@@ -530,7 +477,7 @@ def main():
     spec = (ROOT / "docs/Specification.md").read_text()
     clauses = set(
         re.findall(
-            r"\*\*((?:DOC|DATA|CLI|CFG|DEP|LLM|CAP|TODO|VIEW|TAG|PERSIST|SEARCH|QUAL)-\d{2})(?:\s[^*]*)?\*\*:",
+            r"\*\*((?:DOC|DATA|CLI|CFG|DEP|LLM|AGENT|CAP|TODO|VIEW|TAG|PERSIST|SEARCH|QUAL)-\d{2})(?:\s[^*]*)?\*\*:",
             spec,
         )
     )
@@ -570,7 +517,6 @@ def main():
     probes = [
         optional_ui_import(),
         relative_lower_bound(),
-        inherited_submit_filter(),
         journal_interface(),
     ]
     temporary_probes = [
@@ -652,7 +598,7 @@ def main():
             probes=dict(Counter(p["status"] for p in probes)),
         ),
         unchecked=mapping["unchecked"],
-        limitations="Static inspection and finite controlled traces; no universal refinement, durability, liveness or live terminal/model proof.",
+        limitations="Static inspection and finite controlled traces; no universal refinement, durability, liveness or live terminal/agent proof.",
     )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(evidence, indent=2, ensure_ascii=False) + "\n")

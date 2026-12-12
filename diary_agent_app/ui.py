@@ -3,10 +3,8 @@ from __future__ import annotations
 import asyncio
 import datetime as dt
 import sys
-from dataclasses import dataclass, field
 from html import escape
-from typing import TypeVar
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 
 from .models import PendingTask
 
@@ -223,15 +221,13 @@ def _tag_input_dialog(top_level_tags, initial_tags, completer) -> str | None:
 
 
 def _tag_input_cli(
-    top_level_tags, initial_tags, suggested_tags, completer
+    top_level_tags, initial_tags, completer
 ) -> str | None:
     if not sys.stdin.isatty():
         return None
     print("\nTop level HTFS tags: " + (", ".join(top_level_tags) or "(none)"))
     if initial_tags:
         print("Current tags: " + ", ".join(initial_tags))
-    if suggested_tags:
-        print("Suggestions: " + ", ".join(suggested_tags))
     print("Enter comma-separated tags; empty accepts no tags, Ctrl+C cancels.")
     try:
         if PromptSession is not None:
@@ -250,7 +246,6 @@ def prompt_for_section_tags(
     top_level_tags: Sequence[str],
     all_paths: Sequence[str],
     initial_tags: Sequence[str] = (),
-    suggested_tags: Sequence[str] = (),
 ) -> list[str] | None:
     """None cancels; an accepted empty list explicitly clears associations."""
     available = sorted(set(all_tags) | set(all_paths))
@@ -263,10 +258,10 @@ def prompt_for_section_tags(
     except RuntimeError:
         use_dialog = False
     if use_dialog:
-        initial = sorted(set(initial_tags) | set(suggested_tags))
+        initial = sorted(set(initial_tags))
         raw = _tag_input_dialog(top_level_tags, initial, completer)
     else:
-        raw = _tag_input_cli(top_level_tags, initial_tags, suggested_tags, completer)
+        raw = _tag_input_cli(top_level_tags, initial_tags, completer)
     if raw is None:
         return None
 
@@ -288,139 +283,21 @@ def prompt_for_section_tags(
     return selected
 
 
-@dataclass
-class EditorState:
-    """One active operation owns the editor lock until its finally block."""
-
-    message: str
-    busy: bool = False
-    rewrite_ready: bool = False
-    suggested_tags: list[str] = field(default_factory=list)
-    original_draft: str | None = None
-
-
-ActionResult = TypeVar("ActionResult")
-
-
-def _start_editor_action(
-    event,
-    state: EditorState,
-    work: Callable[[str], ActionResult] | None,
-    apply: Callable[[ActionResult], None],
-    waiting: str,
-    failure: str,
-) -> None:
-    """Run model work off the UI loop and always release the buffer lock."""
-    if work is None or state.busy or state.original_draft is not None:
-        return
-    text = event.current_buffer.text
-    state.busy = True
-    state.message = waiting
-    event.app.invalidate()
-
-    async def run():
-        try:
-            result = await asyncio.get_running_loop().run_in_executor(None, work, text)
-            # prompt_toolkit rejects programmatic text changes while read-only.
-            state.busy = False
-            apply(result)
-        except Exception as exc:
-            state.message = f"{failure}: {exc}"
-        finally:
-            state.busy = False
-            event.app.invalidate()
-
-    event.app.create_background_task(run())
-
-
 def launch_editor(
     initial_text: str = "",
     state: str = "Capturing update",
     info_message: str | None = None,
-    rewrite: Callable[[str], str] | None = None,
-    suggest_tags: Callable[[str], list[str]] | None = None,
 ) -> tuple[str, list[str]]:
     try:
         require_prompt_toolkit()
         session = PromptSession(multiline=True)
         bindings = KeyBindings()
-        editor_state = EditorState(state)
-        session.default_buffer.read_only = Condition(
-            lambda: editor_state.busy or editor_state.original_draft is not None
-        )
-
         @bindings.add("c-d")
         def submit(event) -> None:
-            if not editor_state.busy and editor_state.original_draft is None:
-                event.current_buffer.validate_and_handle()
-
-        @bindings.add("escape", "r")
-        def request_rewrite(event) -> None:
-            def apply(text: str):
-                original = event.current_buffer.text
-                event.current_buffer.text = text
-                event.current_buffer.cursor_position = len(text)
-                editor_state.original_draft = original
-                editor_state.message = (
-                    "Review complete proposal: Alt+Y accept | Alt+N reject"
-                )
-
-            _start_editor_action(
-                event,
-                editor_state,
-                rewrite,
-                apply,
-                "Waiting for LLM rewrite...",
-                "Rewrite failed",
-            )
-
-        @bindings.add("escape", "y")
-        def accept_rewrite(event) -> None:
-            if editor_state.original_draft is not None:
-                editor_state.original_draft = None
-                editor_state.rewrite_ready = True
-                editor_state.message = "Rewrite accepted."
-
-        @bindings.add("escape", "n")
-        def reject_rewrite(event) -> None:
-            if editor_state.original_draft is not None:
-                original = editor_state.original_draft
-                editor_state.original_draft = None
-                event.current_buffer.text = original
-                editor_state.message = "Rewrite rejected; draft retained."
-
-        @bindings.add("escape", "s")
-        def request_tags(event) -> None:
-            def apply(tags: list[str]):
-                editor_state.suggested_tags = tags
-                editor_state.message = (
-                    f"Tags suggested: {', '.join(tags)}"
-                    if tags
-                    else "No tags suggested."
-                )
-
-            _start_editor_action(
-                event,
-                editor_state,
-                suggest_tags,
-                apply,
-                "Waiting for tag suggestions...",
-                "Suggestion failed",
-            )
+            event.current_buffer.validate_and_handle()
 
         def toolbar():
-            if editor_state.busy or editor_state.original_draft is not None:
-                return status_toolbar(editor_state.message)
-            hints = []
-            if rewrite is not None:
-                hints.append(
-                    "Alt+R rewrite again"
-                    if editor_state.rewrite_ready
-                    else "Alt+R rewrite"
-                )
-            if suggest_tags is not None:
-                hints.append("Alt+S suggest tags")
-            return status_toolbar("  ".join([editor_state.message, *hints]))
+            return status_toolbar(state)
 
         prompt_text = (
             "Diary update> " if not info_message else f"{info_message}\nDiary update> "
@@ -432,7 +309,7 @@ def launch_editor(
             bottom_toolbar=toolbar,
             in_thread=_prompt_should_run_in_thread(),
         )
-        return final_text, editor_state.suggested_tags
+        return final_text, []
     except RuntimeError:
         # CLI fallback
         if info_message:

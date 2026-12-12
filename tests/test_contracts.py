@@ -4,21 +4,18 @@ import asyncio
 from types import SimpleNamespace
 
 import pytest
-from prompt_toolkit.buffer import Buffer
-from prompt_toolkit.keys import Keys
 
-from diary_agent_app import commands, core, llm, ui, viewer
+from diary_agent_app import commands, core, ui, viewer
 from diary_agent_app.markdown import read_markdown
 from diary_agent_app.service import DiaryAgent
 
 
-@pytest.mark.parametrize("model", [None, "local-model"])
 def test_unattended_capture_preserves_exact_input_and_duplicates(
-    tmp_path, monkeypatch, model
+    tmp_path, monkeypatch
 ):
     """CAP-06/10/11/13: unconsented saves use exact string equality."""
     monkeypatch.setattr(commands.sys.stdin, "isatty", lambda: False)
-    agent = DiaryAgent(tmp_path, model)
+    agent = DiaryAgent(tmp_path)
     text = "  Ω note  \n- [ ] Call tomorrow [priority: unusual]  \n\n"
     for _ in range(2):
         assert commands.run_capture(agent, text, "31_12_2026") == 0
@@ -27,44 +24,15 @@ def test_unattended_capture_preserves_exact_input_and_duplicates(
     assert len(agent.parse_day_sections(tmp_path / "31_12_2026.md")) == 2
 
 
-@pytest.mark.parametrize(
-    "accept,proposal", [(False, "Changed"), (True, "Changed"), (True, "")]
-)
-def test_text_capture_consent_is_specific_to_displayed_proposal(
-    tmp_path, monkeypatch, capsys, accept, proposal
-):
-    """CAP-10/12/13: accept uses displayed proposal; decline retains original."""
-    monkeypatch.setattr(commands.sys.stdin, "isatty", lambda: True)
-    agent = DiaryAgent(tmp_path, "local-model")
-    monkeypatch.setattr(agent, "synthesize_entry", lambda text, day_text=None: proposal)
-    monkeypatch.setattr(commands, "prompt_yes_no", lambda prompt: accept)
-    assert commands.run_capture(agent, "Original  ", "01_01_2027") == 0
-    assert "Proposed content" in capsys.readouterr().out
-    path = tmp_path / "01_01_2027.md"
-    expected = proposal if accept else "Original  "
-    assert path.exists() == bool(expected)
-    if expected:
-        assert read_markdown(path).endswith(expected + "\n")
 
 
-def test_failed_text_rewrite_retains_original(tmp_path, monkeypatch):
-    """CAP-13: generation failure cannot mutate original content."""
-    monkeypatch.setattr(commands.sys.stdin, "isatty", lambda: True)
-    agent = DiaryAgent(tmp_path, "local-model")
-
-    def fail(*args, **kwargs):
-        raise RuntimeError("service unavailable")
-
-    monkeypatch.setattr(agent, "synthesize_entry", fail)
-    commands.run_capture(agent, "Original  ", "01_01_2027")
-    assert read_markdown(tmp_path / "01_01_2027.md").endswith("Original  \n")
 
 
 @pytest.mark.parametrize("newline", ["\n", "\r\n"])
 @pytest.mark.parametrize("action", ["edit", "delete"])
 def test_section_mutation_preserves_all_outside_bytes(tmp_path, newline, action):
     """VIEW-08/09, D-06: independent prefix/suffix oracle, exact UTF-8 bytes."""
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     path = tmp_path / "01_01_2027.md"
     prefix = newline.join(["Preamble Ω  ", "## 09:00", "", "first  ", "", ""])
     header = "## 10:00" + newline
@@ -90,7 +58,7 @@ def test_duplicate_section_identity_blocks_mutations(tmp_path, action):
     path = tmp_path / "01_01_2027.md"
     original = b"## 10:00\n\nfirst\n## 10:00\n\nsecond\n"
     path.write_bytes(original)
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     sections = agent.parse_day_sections(path)
     assert len(sections) == 2
     with pytest.raises(RuntimeError, match="Ambiguous"):
@@ -117,7 +85,7 @@ def test_navigation_orders_calendar_dates_and_excludes_invalid_files(tmp_path):
     nested = tmp_path / "03_02_2026.md"
     nested.mkdir()
     (nested / "hidden.md").write_text("- [ ] nested task\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     assert [p.name for p in agent.dated_diary_files()] == ordered
     assert [o.file_path.name for o in agent.entry_options()] == ordered[::-1]
     assert agent.latest_diary_file().name == ordered[-1]
@@ -148,7 +116,7 @@ def test_todo_completion_changes_only_selected_state_and_rejects_stale_batch(tmp
     raw = b"Preamble\r\n  - [ ] Call tomorrow [priority: odd]  \r\n- [ ] Other"
     first.write_bytes(raw)
     second.write_text("- [ ] Second\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     tasks = agent.scan_pending_tasks()
     selected = next(task for task in tasks if task.file_path == first)
     assert agent.mark_tasks_complete([selected, selected]) == 1
@@ -171,7 +139,7 @@ def test_unattended_todos_lists_without_prompting_or_mutating(
     path.write_text("- [ ] Call tomorrow\n")
     monkeypatch.setattr(commands.sys.stdin, "isatty", lambda: False)
     monkeypatch.setattr("builtins.input", lambda *a: pytest.fail("unattended prompt"))
-    assert commands.run_todos(DiaryAgent(tmp_path, None)) == 0
+    assert commands.run_todos(DiaryAgent(tmp_path)) == 0
     assert "Call tomorrow" in capsys.readouterr().out
     assert path.read_text() == "- [ ] Call tomorrow\n"
 
@@ -188,20 +156,10 @@ def test_invalid_todo_selection_rejects_entire_batch(tmp_path, monkeypatch, sele
 
     monkeypatch.setattr(ui, "require_prompt_toolkit", no_toolkit)
     monkeypatch.setattr("builtins.input", lambda *a: selection)
-    assert commands.run_todos(DiaryAgent(tmp_path, None)) == 1
+    assert commands.run_todos(DiaryAgent(tmp_path)) == 1
     assert path.read_text() == "- [ ] Call\n"
 
 
-def test_only_proposed_open_todos_expand_dates(tmp_path):
-    """TODO-02/08, CAP-13: display cleanup before consent, DD-MM-YYYY."""
-    agent = DiaryAgent(tmp_path, "local-model")
-    source = "- [ ] Call tomorrow [due: Friday]\n- [x] Finished today\n- note tomorrow"
-    proposal = agent.prepare_rewrite_for_review(source, "26_03_2026")
-    assert (
-        proposal
-        == "- [ ] Call 27-03-2026 [due: 27-03-2026]\n- [x] Finished today\n- note tomorrow"
-    )
-    assert not list(tmp_path.glob("*.md"))
 
 
 def press(bindings, event, *keys):
@@ -209,73 +167,6 @@ def press(bindings, event, *keys):
     bindings.get_bindings_for_keys(keys)[-1].handler(event)
 
 
-@pytest.mark.parametrize("decision", ["y", "n", "error"])
-def test_editor_reviews_rewrite_before_draft_replacement(monkeypatch, decision):
-    """CAP-04/06: single-operation lifecycle; failure/rejection retain draft."""
-
-    class Session:
-        def __init__(self, **kwargs):
-            self.default_buffer = Buffer()
-
-        def prompt(self, *args, **kwargs):
-            buffer = self.default_buffer
-            buffer.text = "Original  "
-            pending = []
-            submitted = []
-            app = SimpleNamespace(
-                invalidate=lambda: None, create_background_task=pending.append
-            )
-            event = SimpleNamespace(app=app, current_buffer=buffer)
-            bindings = kwargs["key_bindings"]
-            buffer.validate_and_handle = lambda: submitted.append(buffer.text)
-            press(bindings, event, Keys.Escape, "r")
-            assert buffer.read_only()
-            press(bindings, event, Keys.ControlD)
-            press(bindings, event, Keys.Escape, "r")
-            assert len(pending) == 1 and not submitted
-
-            async def finish():
-                loop = asyncio.get_running_loop()
-
-                def executor(_executor, work, text):
-                    future = loop.create_future()
-
-                    def resolve():
-                        try:
-                            future.set_result(work(text))
-                        except Exception as exc:
-                            future.set_exception(exc)
-
-                    loop.call_soon(resolve)
-                    return future
-
-                monkeypatch.setattr(loop, "run_in_executor", executor)
-                await pending.pop()
-
-            asyncio.run(finish())
-            if decision != "error":
-                assert buffer.text == "Complete proposal" and buffer.read_only()
-                press(bindings, event, Keys.ControlD)
-                assert not submitted
-                press(bindings, event, Keys.Escape, decision)
-            assert not buffer.read_only()
-            press(bindings, event, Keys.ControlD)
-            assert submitted == [
-                "Complete proposal" if decision == "y" else "Original  "
-            ]
-            return buffer.text
-
-    monkeypatch.setattr(ui, "PromptSession", Session)
-
-    def rewrite(text):
-        assert text == "Original  "
-        if decision == "error":
-            raise RuntimeError("offline")
-        return "Complete proposal"
-
-    final, tags = ui.launch_editor(rewrite=rewrite)
-    assert final == ("Complete proposal" if decision == "y" else "Original  ")
-    assert tags == []
 
 
 @pytest.mark.parametrize(
@@ -291,7 +182,7 @@ def test_viewer_tag_cancel_clear_replace_are_distinct(
     """
     path = tmp_path / "01_01_2027.md"
     path.write_text("## 10:00\n\nA note\n")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
     section = agent.section_for_id(path.name + "#10:00")
     commands.get_htfs_adapter(tmp_path)
     agent.set_section_tags(section, ["Old"])
@@ -318,17 +209,14 @@ def test_viewer_tag_cancel_clear_replace_are_distinct(
     assert agent.get_section_tags(path)["10:00"] == expected
 
 
-@pytest.mark.parametrize("model", [None, "local-model"])
 def test_editor_capture_saves_final_buffer_without_postprocessing(
-    tmp_path, monkeypatch, model
+    tmp_path, monkeypatch
 ):
-    """CAP-02/06/07: callbacks require a model; final draft stays verbatim."""
-    agent = DiaryAgent(tmp_path, model)
+    """CAP-02/06/07: final draft stays verbatim."""
+    agent = DiaryAgent(tmp_path)
     final = "  Ω draft  \n- [ ] Call tomorrow  \n\n"
 
     def editor(**kwargs):
-        assert (kwargs["rewrite"] is not None) == bool(model)
-        assert (kwargs["suggest_tags"] is not None) == bool(model)
         return final, []
 
     monkeypatch.setattr(commands, "launch_editor", editor)
@@ -367,7 +255,7 @@ def test_viewer_is_read_only_and_boundary_navigation_is_noop(tmp_path, monkeypat
     late = tmp_path / "01_01_2027.md"
     early.write_text("Earlier")
     late.write_text("Later")
-    agent = DiaryAgent(tmp_path, None)
+    agent = DiaryAgent(tmp_path)
 
     def run(app, **kwargs):
         event = SimpleNamespace(app=app)
@@ -392,21 +280,49 @@ def test_viewer_is_read_only_and_boundary_navigation_is_noop(tmp_path, monkeypat
     )
 
 
-def test_backfilled_rewrite_uses_target_day_context(tmp_path, monkeypatch):
-    """CAP-03, DATA-05: model receives target history rather than another day."""
-    (tmp_path / "26_03_2026.md").write_text("Target history")
-    (tmp_path / "27_03_2026.md").write_text("Unrelated history")
-    prompts = []
 
-    def chat(**kwargs):
-        prompts.extend(message["content"] for message in kwargs["messages"])
-        return {"message": {"content": "- New note"}}
 
-    monkeypatch.setattr(llm, "ollama", SimpleNamespace(chat=chat))
-    assert (
-        DiaryAgent(tmp_path, "local-model").synthesize_entry("Raw note", "26_03_2026")
-        == "- New note"
-    )
-    combined = "\n".join(prompts)
-    assert "Target history" in combined and "Raw note" in combined
-    assert "Unrelated history" not in combined
+@pytest.mark.parametrize("terminal", [False, True])
+def test_text_capture_is_verbatim_in_each_input_mode(tmp_path, monkeypatch, terminal):
+    """CAP-09/10/13: terminal presence cannot change supplied content or prompt."""
+    monkeypatch.setattr(commands.sys.stdin, "isatty", lambda: terminal)
+    def unexpected(*args, **kwargs):
+        raise AssertionError("Text capture must not open a prompt")
+    monkeypatch.setattr(commands, "launch_editor", unexpected)
+    monkeypatch.setattr(commands, "prompt_for_section_tags", unexpected)
+    text = "  Ω $() `literal`\n- [ ] Tomorrow [priority: legacy]  \n"
+    assert commands.run_capture(DiaryAgent(tmp_path), text, "31_12_2026") == 0
+    assert read_markdown(tmp_path / "31_12_2026.md").endswith("\n\n" + text)
+
+
+def test_retired_cli_actions_are_usage_errors():
+    """CLI-01/D-13: removed actions cannot silently select another workflow."""
+    from diary_agent_app.cli import build_parser
+    for argv in (["--model", "anything"], ["tags", "suggest", "01_01_2027", "10:00"]):
+        with pytest.raises(SystemExit) as result:
+            build_parser().parse_args(argv)
+        assert result.value.code == 2
+
+
+def test_tag_filter_rejects_foreign_nested_and_symlink_resources(tmp_path, monkeypatch):
+    """TAG-02/SEARCH-02: resource identity includes the diary boundary, not just a basename."""
+    from diary_agent_app.htfs_adapter import HTFSAdapter
+    root = tmp_path / "diary"
+    root.mkdir()
+    foreign = tmp_path / "foreign"
+    foreign.mkdir()
+    name = "01_01_2027.md"
+    (root / name).write_text("## 10:00\n\nLocal\n")
+    (foreign / name).write_text("## 10:00\n\nForeign\n")
+    nested = root / "nested"
+    nested.mkdir()
+    (nested / name).write_text("## 10:00\n\nNested\n")
+    (root / "alias.md").symlink_to(foreign / name)
+    adapter = HTFSAdapter(root)
+    resources = [str(foreign / name), str(nested / name), str(root / "alias.md"), name]
+    for path in resources:
+        assert adapter.section_id_from_resource_path(path + "#10:00") is None
+    assert adapter.section_id_from_resource_path(str(root / name) + "#10:00") == name + "#10:00"
+    agent = DiaryAgent(root)
+    monkeypatch.setattr(adapter, "query_resource_paths", lambda expr: [str(foreign / name) + "#10:00"])
+    assert commands._section_ids_for_tag_expression(agent, adapter, "Topic") == set()

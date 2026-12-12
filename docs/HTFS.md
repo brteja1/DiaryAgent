@@ -1,30 +1,15 @@
-# Bundled HTFS dependency
+# HTFS integration
 
-HTFS is mandatory under user decision D-07. Source: [brteja1/HTFS](https://github.com/brteja1/HTFS), MIT licensed. The repository carries it at `deps/HTFS` as a Git submodule, initially pinned to `fa82438b63e6b9daa146cd05812b062b0beffd7c` (Fix local tagfs package import). The parent repository's gitlink is the authoritative pin.
+DEP-01/02 and TAG-01–07 in [Specification.md](Specification.md) define the integration contract.
 
-From the Diary Agent repository root:
+HTFS is the pinned `deps/HTFS` Git submodule. Install with `python3 scripts/install.py`; this initializes submodules and installs the local Python package in `.venv`. Do not configure an executable or external checkout. `HTFSAdapter` checks that the imported backend comes from the bundled source.
 
-```bash
-git submodule update --init --recursive
-python -m pip install -r requirements.txt
-```
+The configured diary directory is the tagging boundary. HTFS owns `.tagfs.db` and `.tagfs.ttl` there. A new boundary gets the starter tags People, Place, Topic, Project and Area. Later startup preserves the existing taxonomy, including intentionally deleted starter tags. Dependency source contains no user diary metadata.
 
-Use an activated virtual environment when appropriate. `make deps` runs both steps; `make PYTHON=/path/to/venv/bin/python deps` selects an interpreter. A new clone can use `git clone --recurse-submodules <repository-url>`.
+A resource refers to an immediate Markdown file and a timestamp section: `/absolute/diary/26_03_2026.md#14:30`. Foreign paths, nested files and symlinks outside the boundary cannot alias local IDs. Missing and ambiguous section targets cannot receive mutations. Manual renames do not migrate associations.
 
-The dependency installs from local source (`-e ./deps/HTFS`), with `rdflib` declared by HTFS. The optional HTFS filesystem daemon is not required. Runtime uses the bundled Python package through `HTFSAdapter`, not a `tagfs` executable. Backend origin checks prevent silently using a previously imported external HTFS package.
+`tags apply` adds associations and authorizes creation of its supplied tags. Interactive tag creation requires confirmation. Viewer management replaces associations. Cancellation and accepted empty selection differ. Taxonomy deletion never deletes diary text.
 
-Config requires only `diary_path`; `llm_model` is optional. Legacy `htfs_path` keys and `DIARY_AGENT_HTFS_PATH` are ignored. Model/UI availability is independent of mandatory HTFS availability.
+The persistence coordinator records intent, writes Markdown first and then changes metadata. Partial and uncertain outcomes include an operation ID. Recovery retries metadata only after checking current content. Completion and resolution leave receipts. These mechanisms do not guarantee multi-store atomicity, power-loss durability or concurrent-writer isolation.
 
-Every operational CLI invocation checks importability, initializes the diary's HTFS metadata if absent, and reads its tag inventory before dispatch. A missing submodule, missing Python dependency or inaccessible/broken boundary is an error before diary content writes. No command silently switches to a tag-free mode. `--help` remains available without initialization. `.tagfs.db` and `.tagfs.ttl` stay in the configured diary directory, outside the submodule.
-
-Verify integration:
-
-```bash
-git submodule status deps/HTFS
-python -c 'from diary_agent_app.htfs_adapter import HTFSAdapter; print(HTFSAdapter.require_backend())'
-pytest -q tests/test_diary_agent.py
-```
-
-Tests exercise the bundled import, ignored external path settings, mandatory startup failure, and persistent resource tagging/querying in temporary diary boundaries. `pytest.ini` limits normal collection to Diary Agent tests. `make clean` excludes Git metadata and dependencies; it must not delete files from the pinned HTFS checkout.
-
-Submodule updates are explicit maintenance changes: review the new upstream revision, update the gitlink, and rerun integration tests. Do not modify or copy another checkout's uncommitted files to manufacture a pin. Later backend failures can still occur after Markdown persistence. D-08 is now decided but not implemented: retain written content, report partial/uncertain outcomes, preserve recovery information and retry metadata without duplicating diary content. See PERSIST-01–05 in [Specification.md](Specification.md); do not infer atomicity from startup preflight.
+Run the installation check and test suite through `.venv`. Real temporary-backend tests and fault-injection checks cover the recorded paths; they do not prove arbitrary backend or terminal behavior.

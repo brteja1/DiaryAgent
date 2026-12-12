@@ -39,7 +39,6 @@ def show_diary_entry(
     update_section=None,
     set_tags=None,
     get_all_tags=None,
-    suggest_tags=None,
     delete_section=None,
     reload_entry=None,
 ) -> None:
@@ -244,17 +243,11 @@ def show_diary_entry(
         if not heading:
             return
 
-        def suggest_tags_callback(text):
-            if suggest_tags:
-                return suggest_tags(text)
-            return []
-
         # Use run_in_terminal to avoid hanging the event loop
         result = await run_in_terminal(
             lambda: launch_editor(
                 initial_text=section_body,
                 state=f"Editing {heading}",
-                suggest_tags=suggest_tags_callback,
             )
         )
 

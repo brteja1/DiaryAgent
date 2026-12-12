@@ -15,13 +15,8 @@ from .persistence import PersistenceInterrupted
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        description="Offline diary agent powered by Ollama.",
+        description="Local Markdown diary with TODOs, tags and search.",
     )
-    parser.add_argument(
-        "--model",
-        help="Optional Ollama model override. If omitted, the app stays in no-LLM mode unless the config provides a model.",
-    )
-
     subparsers = parser.add_subparsers(dest="command")
 
     capture_parser = subparsers.add_parser(
@@ -34,7 +29,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     capture_parser.add_argument(
         "--text",
-        help="Text to capture without opening the editor; changed proposals require consent.",
+        help="Exact text to capture without opening the editor.",
     )
     capture_parser.add_argument(
         "--day",
@@ -53,7 +48,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     search_parser.add_argument(
         "--tags",
-        help="Optional HTFS tag expression, or a natural-language tag filter when a model is configured.",
+        help="Optional HTFS tag expression.",
     )
 
     show_parser = subparsers.add_parser(
@@ -73,7 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     tags_parser = subparsers.add_parser(
         "tags",
-        help="Show, apply, or suggest HTFS tags for a diary section.",
+        help="Show or apply HTFS tags for a diary section.",
     )
     tags_subparsers = tags_parser.add_subparsers(dest="tags_command", required=True)
 
@@ -116,18 +111,6 @@ def build_parser() -> argparse.ArgumentParser:
     )
     tags_apply_parser.add_argument(
         "tags", nargs="+", help="One or more HTFS tags to apply."
-    )
-
-    tags_suggest_parser = tags_subparsers.add_parser(
-        "suggest",
-        help="Suggest HTFS tags for a specific diary section.",
-    )
-    tags_suggest_parser.add_argument(
-        "day", help="Day in dd_mm_yyyy format or relative days like -1, +1, 0."
-    )
-
-    tags_suggest_parser.add_argument(
-        "time", help="Section time in HH:MM or HH:MM:<serial> format."
     )
 
     tags_delete_parser = tags_subparsers.add_parser(
@@ -185,7 +168,6 @@ def main(argv: Sequence[str] | None = None) -> int:
         config = load_or_initialize_config()
         agent = DiaryAgent(
             diary_dir=config.diary_dir,
-            model=args.model or config.llm_model,
         )
         agent.ensure_storage()
         commands.get_htfs_adapter(agent.diary_dir).list_tags()
@@ -220,8 +202,6 @@ def main(argv: Sequence[str] | None = None) -> int:
                 return commands.run_tags_show(agent, args.day, args.time)
             if tags_command == "apply":
                 return commands.run_tags_apply(agent, args.day, args.time, args.tags)
-            if tags_command == "suggest":
-                return commands.run_tags_suggest(agent, args.day, args.time)
             if tags_command == "delete":
                 return commands.run_tags_delete(
                     agent,

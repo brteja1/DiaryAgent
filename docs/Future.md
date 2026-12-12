@@ -1,3 +1,7 @@
+# Historical future proposals
+
+This document keeps earlier proposals for reference. These proposals are nonbinding. Specification v1.1 is authoritative. D-13 withdraws the built-in model direction described below. No proposal authorizes a dependency, runtime action, or storage change.
+
 # Future Roadmap
 
 Status: nonbinding proposal archive under D-10. [Specification.md](Specification.md) is the authoritative active contract. Ideas here do not authorize implementation, add LLM tasks, or override explicit consent/tagging rules. Some historical integration steps are already implemented; consult [Design.md](Design.md) and [Requirements.md](Requirements.md) for current status.

@@ -36,11 +36,8 @@ installed copy, locate the checkout from session context or ask for its path.
 
 Read the checkout's [configuration and setup](../../../README.md#configuration)
 when needed. The app requires `diary_path` in
-`~/.config/diary_agent/config.txt` and the pinned `deps/HTFS` backend even without
-an LLM. If setup/configuration is missing, report the specific blocker and obtain
-any missing diary location before configuring it. Do not guess another diary or
-edit configuration merely to disable a model. A configured Ollama model is not
-called by the unattended text path.
+`~/.config/diary_agent/config.txt` and the pinned `deps/HTFS` backend. If setup/configuration is missing, report the specific blocker and obtain
+any missing diary location before configuring it. Do not guess another diary.
 
 Run `diary_agent.py capture --text=BODY` with stdin disconnected from a terminal.
 Do not pipe the body into bare `capture`: that selects an editor/fallback path.
@@ -72,8 +69,7 @@ raise SystemExit(result.returncode)
 
 Do not append Markdown directly, call storage internals, or write HTFS databases.
 The CLI performs backend preflight, timestamp allocation and journaled
-persistence. It adds storage framing and preserves the submitted body. Unattended
-capture skips proposal prompts and post-save tagging. Remove temporary note
+persistence. It adds storage framing and preserves the submitted body. Text capture skips editor and post-save tagging prompts. Remove temporary note
 files you created once they are no longer needed.
 
 ## Check and report the result

@@ -1,314 +1,184 @@
-# Diary Agent Specification
+# Diary Agent specification
 
-Version: 1.0 — authoritative behavior specification; D-01 through D-12 resolved, 14 November 2026.
+Version: 1.1. Date: 12 December 2026.
 
-## 1. Purpose and status
+## 1. Authority and terms
 
-This specification defines the behavior to preserve while cleaning up Diary Agent, the boundaries that should guide implementation, and the decisions needed before changing ambiguous behavior. It is intended to support incremental refactoring and acceptance testing.
+This document gives the behavior requirements for Diary Agent. Each requirement has a stable ID. The application must meet these requirements. A test with a pass result gives evidence only for its specified scope.
 
-The baseline was extracted from [AGENTS.md](../AGENTS.md), [Requirements.md](Requirements.md), [Design.md](Design.md), [README.md](../README.md), the Python implementation, and `tests/test_diary_agent.py`. Historical statements that the implementation is aligned or tests pass are not evidence of conformance to this new document.
+- **DOC-01**: Use this document as the behavior authority, subject to direct user instructions. Use Requirements as the feature index. Use Design for architecture, AGENTS for contributor instructions, and README for setup and use. Change this specification before an approved behavior change. Then change the related documents.
+- **DOC-02**: Keep approved targets, implementation status, and open decisions separate. Future contains proposals only. Historical findings do not add current requirements. Tests do not show full conformance.
 
-**Status vocabulary:**
+This revision uses ASD-STE100 Issue 9 as its language reference. [STE.md](specification/STE.md) gives the technical terms and review limits. Code, paths, key names, and literal examples keep their spelling.
 
-- **Baseline**: documented behavior supported by the inspected implementation; preserve during refactoring.
-- **Decision required**: conflicting or incomplete contracts; retain the observed behavior until a decision is recorded.
-- **Proposed**: a cleanup goal or stronger guarantee that is not claimed to exist today.
-- **Decided target**: user-approved behavior; takes precedence over contradictory baseline wording for that decision. Implementation conformance must be tracked separately.
-
-Requirement IDs below are stable references for tests and future changes. “Must” expresses the baseline contract unless explicitly marked proposed or decided target. Subject to direct user instructions, this document is the authoritative behavior contract under D-10. All twelve recorded decisions are resolved. A decided target is not a claim of current implementation conformance; D-07's bundled dependency/startup integration is implemented and tested separately. Section 10 records implementation status; the conformance review distinguishes executed coverage from unchecked integration behavior.
-
-- **DOC-01 — decided target (D-10), applied**: This specification owns behavior clauses and decision/implementation status. [Requirements.md](Requirements.md) is a feature index referencing these IDs; [Design.md](Design.md) describes current/target architecture; [AGENTS.md](../AGENTS.md) gives operational contributor guidance; [README.md](../README.md) gives setup/use guidance. These supporting documents must not define competing requirements or override approved clauses. Update the specification first for an authorized behavior change, then reconcile its supporting descriptions.
-- **DOC-02 — decided target (D-10), applied**: Label approved-but-unimplemented targets and open decisions explicitly. Passing existing tests does not establish full conformance. [Future.md](Future.md) contains nonbinding proposals and adds no active requirements or LLM tasks; automatic tagging is not authorized by roadmap text. Historical excerpts in the consistency review describe prior versions, not current obligations.
-
-The [mathematical interpretation](specification/MathematicalModel.md) defines carriers, equality, guards, outcomes and quantifier scope using the mathematical-abstractions catalog. The [consistency review](specification/ConsistencyReview.md) records demonstrated and conditional conflicts, repairs and executed finite evidence. Version 0.3 replaces the former normalized-save proposal with the user's consent-based D-01 decision. Mathematical abstractions constrain the interpretation; they do not supply new product features.
-
-## 2. Product scope
-
-Diary Agent is a local-first, single-user Python terminal application. The user can capture notes, manage persistent TODOs, browse and modify diary sections through explicit actions, attach hierarchical tags, and search history. Markdown is the canonical diary content; HTFS owns tag metadata. Ollama provides optional assistance.
-
-In scope:
-
-- Daily Markdown storage and timestamp-section identity.
-- Interactive capture and capture through `--text`.
-- Open TODO discovery, completion, duplicate handling, and relative-date expansion.
-- Day viewing, navigation, section editing, section deletion, and tag management.
-- Lexical retrieval, tag filtering, and optional LLM answer synthesis.
-- Configuration, dependency fallbacks, and clear command outcomes.
-
-Outside this cleanup: Android or web clients, synchronization, cloud models, embeddings, derived summaries, background agents, automatic tagging, new reflection workflows, and new LLM tasks. [Future.md](Future.md) describes separate planning work; its proposals do not extend this specification.
-
-## 3. Terminology and data contracts
-
-| Entity | Meaning and identity |
+| Technical term | Definition |
 | --- | --- |
-| Diary directory | Configured content root and HTFS boundary. |
-| Day entry | UTF-8 Markdown file named `dd_mm_yyyy.md`. |
-| Section | Timestamp heading and following body up to the next recognized timestamp heading. |
-| Section ID | `<filename>#<time>`, such as `26_03_2026.md#14:30:2`. |
-| HTFS resource | Absolute section file path plus `#<time>`, mapped through `HTFSAdapter`. |
-| TODO | Markdown checkbox line, optionally indented, with state space, `x`, or `X`. |
-| Pending task | Open TODO text, optional metadata, source path, and one-based line number. Line numbers are locations, not durable task IDs. |
-| Search result | Source file, excerpt, score, and optional section ID and tags. |
-| Draft | Unsaved user-controlled text; a changed LLM proposal replaces it only after review and explicit acceptance. |
+| Diary directory | The configured root for content and HTFS metadata. |
+| Day file | A UTF-8 Markdown file with a `dd_mm_yyyy.md` filename. |
+| Section | A timestamp heading and its body, up to the next timestamp heading. |
+| Section ID | The filename and timestamp, separated by `#`. Example: `26_03_2026.md#14:30:2`. |
+| Resource path | An absolute section file path with `#<timestamp>` at the end. |
+| TODO | A Markdown checkbox line with a space, `x`, or `X` as its state. |
+| Pending task | An open TODO, its raw metadata, its source file, and its line number. |
+| Draft | Text that the user can change before storage. |
+| Proposal | The full text that an AI agent shows for user acceptance before storage. |
+| Recovery record | Stored operation intent, progress, and previous and intended state. |
+| Receipt | A stored record of an operation that is completed or resolved by the user. |
 
-### Storage and dates — baseline
+## 2. Scope and approved change
 
-- **DATA-01**: Use the configured diary directory and create it when required. Store day files using `dd_mm_yyyy.md` and UTF-8.
-- **DATA-02**: Append each nonempty capture accepted for storage under `## HH:MM`, with blank-line separation. In processed capture, acceptance follows CAP-10–12; an explicitly accepted empty proposal causes no append; unconsented nonempty input remains eligible for verbatim storage. For repeated captures in the same minute within the target file, use `## HH:MM:2`, then increasing serials. Existing sections keep their identifiers.
-- **DATA-03**: Recognize `## HH:MM` and `## HH:MM:<serial>` as section boundaries. Ignore text before the first recognized heading for section parsing. Other Markdown headings remain body content.
-- **DATA-04**: Accept explicit day input only as a valid `dd_mm_yyyy` calendar date or relative day integer, such as `-1`, `+1`, or `0`. Resolve relative days against the local current date. Reject other formats and impossible dates.
-- **DATA-05**: Capture defaults to the local current day. An explicit day selects the target file and TODO reference date; the capture heading still uses the local current clock time.
-- **DATA-06 — decided target (D-04)**: TODO and unfiltered text-search history scans include all immediate `*.md` files, without recursive traversal. Day navigation, its picker, and latest-entry selection use only valid `dd_mm_yyyy.md` calendar-date filenames. Non-date, malformed and impossible-date filenames remain on disk and available to TODO scans/text search, but are excluded from day navigation. Do not rename or repair them automatically.
+Diary Agent is a Python terminal application for one user. Markdown is the content authority. HTFS stores tag metadata. The application stores notes, lists TODOs, shows day files, manages sections and tags, and searches local history.
 
-Example:
+D-13 removes built-in model calls and model configuration. AI agent skills give optional aid outside the application. The application must not select a model, start a model service, or download a model. Agent skills must use the existing CLI for storage.
 
-```markdown
-## 14:30
+D-01 through D-12 stay approved, except for the changes recorded under D-13. Installation must use an isolated Python environment. Android clients, web clients, synchronization, encryption, and background agents are outside this change.
 
-- Finished the reconciliation.
-- [ ] Follow up with finance [due: 16-11-2026] [priority: high]
+## 3. Storage and dates
 
-## 14:30:2
+- **DATA-01**: Use the configured diary directory. Make it when necessary. Use UTF-8 and `dd_mm_yyyy.md` day filenames.
+- **DATA-02**: Add each accepted nonempty capture under a `## HH:MM` heading. Add blank-line separation outside the submitted body. For repeated captures in one minute, use `## HH:MM:2`, then increasing serial numbers. Keep existing section IDs.
+- **DATA-03**: Use `## HH:MM` and `## HH:MM:<serial>` as section boundaries. Other headings are body text. Text before the first timestamp heading is outside the parsed sections.
+- **DATA-04**: Accept a correct Gregorian `dd_mm_yyyy` day or a relative day integer. Resolve relative days from the local current date. Reject other formats, impossible dates, and results outside the runtime date range. Do not wrap or clamp dates.
+- **DATA-05**: Use the local current day unless the user supplies a day. Use the selected day as the TODO reference date. Use the local current clock time for the capture heading.
+- **DATA-06**: Include all immediate `*.md` files in TODO and text-search history. Do not search subdirectories. Use only correctly dated filenames for day navigation, the day picker, and the latest-entry choice. Keep other files unchanged.
+- **DATA-07**: Keep filename/timestamp section IDs. Timestamp-shaped headings always start sections. This rule also applies to headings in submitted text. Do not escape or change submitted headings without user action.
+- **DATA-08**: Use a section ID only if one and only one section matches it. Let the user see the full file when IDs are duplicated. Do not change content or tags for an ambiguous ID. Report missing and ambiguous IDs independently. Keep unique IDs in that file usable.
+- **DATA-09**: Manual file or heading changes make new IDs. Do not transfer tag associations automatically. Metadata migration needs an operation approved by the user. This requirement does not add a migration command.
 
-- Project work
-  - Reviewed the retry logic.
-```
+## 4. Commands and installation
 
-Section IDs are stable under body edits that do not add, remove or rename timestamp delimiters. External file renames and timestamp-heading edits change identity under D-05.
+- **CLI-01**: Keep `python diary_agent.py` as the entrypoint. With no command, start interactive capture. Do not accept `--model` or `tags suggest`.
 
-The relative-date grammar does not promise an infinite calendar: a syntactically valid integer whose resolved date is outside the runtime's date range is an error outcome. No wrapping or silent clamping is specified. Uniqueness of section lookup is conditional on unique recognized headings within a file; no such invariant is asserted for arbitrary externally edited Markdown.
-
-- **DATA-07 — decided target (D-05)**: Retain `<filename>#<timestamp>` section IDs and automatic serial suffixes for app-generated repeated captures. Recognized timestamp-shaped heading lines always delimit sections, including when entered manually. Do not silently escape, rename or normalize submitted headings or body content. D-01's verbatim-save rule remains in force.
-- **DATA-08 — decided target (D-05)**: A section-ID lookup is usable only when exactly one occurrence matches. For duplicate IDs, allow whole-file viewing but report ambiguity and block section-specific editing, deletion and tagging for that ID until the headings are explicitly corrected. Do not choose the first match, merge occurrences, or apply a tag to every match. Missing IDs are reported separately from ambiguous IDs. Unique IDs in the same file remain usable.
-- **DATA-09 — decided target (D-05)**: Manual file/heading renames produce new IDs. Do not silently transfer tag associations or rewrite content. Metadata migration requires an explicit operation; defining this policy does not add a migration command. Automatic heading allocation affects storage framing only and does not repair manual duplicate headings.
-
-## 4. Command interface
-
-**CLI-01**: Keep `python diary_agent.py` as the entrypoint; omitting the command selects interactive capture. The global `--model MODEL` option overrides configuration for one invocation and appears before the subcommand.
-
-| Command | Inputs | Outcome |
+| Command | Inputs | Result |
 | --- | --- | --- |
-| `capture` | `[--day DAY] [--text TEXT]` | Append a section, or report empty/redundant input. |
-| `todos` | None | Review pending tasks across history and complete selected tasks. |
-| `show` | `[DAY]` | View the requested day, defaulting to today. |
-| `search` | `[QUERY] [--tags FILTER]` | Retrieve excerpts, optionally synthesize an answer. |
-| `tags show` | `DAY [TIME]` | Show tags for one section, or tagged sections in the day. |
-| `tags apply` | `DAY TIME TAG...` | Ensure tags exist and add associations to the section. |
-| `tags suggest` | `DAY TIME` | Print suggestions without applying them. |
-| `tags ls` / `tags list` | None | List the flat tag inventory. |
-| `tags tree` | `[TAG]` | Show the taxonomy, optionally rooted at a tag. |
-| `tags delete` | `TAG [--descendants] [--unused-only] [--yes]` | Delete taxonomy tags after the applicable checks and confirmation. |
-| `recovery list` | `[--all]` | Inspect pending operations, optionally including retained receipts. |
-| `recovery show` / `recovery retry` | `OPERATION_ID` | Inspect one operation or retry only its metadata reconciliation. |
-| `recovery resolve` | `OPERATION_ID --reason TEXT [--yes]` | Explicitly retain a resolution receipt without retrying mutations. |
+| `capture` | `[--day DAY] [--text TEXT]` | Store a note, or report empty input. |
+| `todos` | None | List pending tasks. Let the user select tasks in a terminal. |
+| `show` | `[DAY]` | Show the selected day. Default to today. |
+| `search` | `[QUERY] [--tags FILTER]` | Show local excerpts. |
+| `tags show` | `DAY [TIME]` | Show section tags. |
+| `tags apply` | `DAY TIME TAG...` | Make supplied tags as necessary and add associations. |
+| `tags ls` / `tags list` | None | List tags. |
+| `tags tree` | `[TAG]` | Show the taxonomy or a subtree. |
+| `tags delete` | `TAG [--descendants] [--unused-only] [--yes]` | Delete taxonomy tags after checks and confirmation. |
+| `recovery list` | `[--all]` | List pending records. Optionally include receipts. |
+| `recovery show` / `recovery retry` | `OPERATION_ID` | Show a record or retry its metadata operation. |
+| `recovery resolve` | `OPERATION_ID --reason TEXT [--yes]` | Keep a resolution receipt. |
 
-`DAY` follows DATA-04. `TIME` identifies the heading text, including a serial suffix if present.
+`DAY` uses DATA-04. `TIME` includes the serial suffix if there is one.
 
-**CLI-02**: Return status 0 for successful commands and ordinary no-result/no-change outcomes, 1 for application failures, 2 for argparse usage errors, and 130 for keyboard interruption handled by the main boundary. Do not promise machine-readable output or exact diagnostic wording.
+- **CLI-02**: Return 0 for success and usual no-result outcomes. Return 1 for application failure, 2 for usage errors, and 130 for handled keyboard interruption. Same diagnostic text is not an interface guarantee.
+- **CFG-01**: Read `~/.config/diary_agent/config.txt` as `key=value` lines. Ignore blank lines, comment lines, and lines without `=`. Expand `~` in paths.
+- **CFG-02**: The `diary_path` value must not be empty. Use only the pinned `deps/HTFS` backend. Ignore legacy model and backend-path settings. Do not request a model or an external backend path.
+- **CFG-03**: If configuration is missing or incomplete, request a diary directory in an interactive terminal. Write the configuration after a valid answer. Without a terminal, report the required configuration and fail.
+- **CFG-04**: Store only the diary-path setting in new configuration files. Legacy model settings must have no effect.
+- **DEP-01**: Keep HTFS as the pinned `deps/HTFS` Git submodule. Use its Python API through `HTFSAdapter`. Do not search for an executable or a different checkout. Installation must initialize submodules and install the local Python dependency.
+- **DEP-02**: Before command dispatch, check the bundled backend and the diary tagging boundary. If the backend or boundary is unavailable, stop before diary-content writes or the primary workflow. Help and usage errors need no boundary initialization. Do not hide later HTFS failures as success.
+- **DEP-03**: Give an installer that uses a repository-local virtual environment. Check the supported Python version and submodule availability. Give a useful error if setup fails. Use that environment for documented commands and tests.
+- **LLM-01**: Retired by D-13. The five built-in model tasks are removed. Agent aid must follow AGENT-01 through AGENT-03.
+- **AGENT-01**: Give skills for note proposals, TODO review, search answers, tag suggestions, and tag-filter aid. Keep these skills outside the runtime. A skill must read the applicable CLI contract before use.
+- **AGENT-02**: Show the full generated note proposal before storage. Get user acceptance for the full proposal. A request to generate text is not acceptance. Save supplied final text without changes. Use the diary-capture skill for storage and uncertain outcomes.
+- **AGENT-03**: Use retrieved excerpts for search answers. Give source file and section references. Tell the user when the evidence is not sufficient. Suggest existing tags without automatic application. Apply tags or complete tasks only when the user requests that action.
 
-### Configuration — baseline
+## 5. Capture
 
-- **CFG-01**: Read `~/.config/diary_agent/config.txt` as `key=value` lines. Ignore blank lines, comment lines beginning with `#`, and lines without `=`. Expand `~` in paths.
-- **CFG-02 — decided target (D-07), implemented**: Require nonempty `diary_path`. Treat absent/empty `llm_model` as no-LLM mode. Do not invent a default model. HTFS always comes from the pinned `deps/HTFS` submodule; ignore legacy `htfs_path` settings and `DIARY_AGENT_HTFS_PATH`. Do not prompt for an external checkout.
-- **CFG-03**: On missing/incomplete configuration, prompt and write configuration in an interactive terminal. Fail clearly when stdin is not a TTY.
-- **CFG-04**: Resolve the effective model from the CLI override first, then configuration. A missing model must not prevent deterministic note, TODO, or lexical-search behavior.
+- **CAP-01**: Open one multiline editor. Give text entry, cursor movement, and a status toolbar. `Ctrl+D` submits the draft. Empty or whitespace-only input makes no section.
+- **CAP-02**: Do not give a built-in rewrite action or rewrite hint. Use AGENT-01 for aid before capture.
+- **CAP-03**: In an agent note proposal, use target-day history as context. Do not restate old notes as new events. Keep facts and necessary nested bullets. Show proposed cleanup as part of the full proposal.
+- **CAP-04**: Review generated content outside the editor under AGENT-02. Rejection or generation failure must not change stored content. The user can change an accepted proposal before last submission.
+- **CAP-05**: Do not give a built-in tag-suggestion action. Agent suggestions must not make or apply tags.
+- **CAP-06**: Store submitted content without changes. Keep relative date words, indentation, metadata, duplicate lines, and trailing spaces. Timestamp headings and outer blank-line separation are storage framing. Do not trim or reformat the body.
+- **CAP-07**: After interactive storage with a success result, show the last unique section ID and a preview before the tag prompt. If that ID is ambiguous, omit the prompt and report the problem. Let the user skip tags. Cancellation keeps the stored note. Do not request suggestions automatically.
+- **CAP-08**: Without `prompt_toolkit`, read lines from stdin until an empty line or EOF. Use the same storage rules. This input mode has no editor hotkeys.
+- **CAP-09**: With `--text`, do not open an editor or a tag prompt. Empty input makes no section.
+- **CAP-10**: Store the supplied `--text` body without changes. Unattended capture must not generate a proposal or change the text.
+- **CAP-11**: Duplicate comparisons in an agent review are advisory. Show each proposed removal in the full proposal. Do not treat a near-match heuristic as equality.
+- **CAP-12**: An empty accepted proposal makes no section. Nonempty submitted text stays eligible for storage, also duplicate text. Show source references for proposed TODO omissions.
+- **CAP-13**: Acceptance applies only to the displayed proposal. Include date expansion, metadata, duplicate removal, and cleanup before acceptance. Do not change the accepted last body during storage. Cancellation of the full capture writes nothing.
 
-```text
-diary_path=~/Diary
-# Optional:
-llm_model=llama3
-```
+## 6. TODOs
 
-Python 3.10+ is the documented runtime. `prompt_toolkit` is optional at runtime; Ollama and its Python client are required only for LLM operations. HTFS and its Python dependencies are mandatory in every operational mode and are imported from the bundled checkout through the adapter. See [HTFS.md](HTFS.md) for setup and the initial pin.
+- **TODO-01**: Find open `- [ ]` lines across history. Recognize completed `- [x]` and `- [X]` lines. Keep indentation and raw due/priority fields when changing checkbox state.
+- **TODO-02**: An agent can propose relative-date expansion for open TODOs only. Use the selected diary day as the reference. `today` means that day. `tomorrow` means the next day. A weekday means its nearest occurrence on or after that day. Use `DD-MM-YYYY` for generated dates. Do not change completed tasks or existing literal dates automatically. Get acceptance as specified in CAP-13.
+- **TODO-03**: Show pending text, metadata, source file, and one-based line number. Complete only selected tasks after validation. Empty selection changes nothing. Reject the full malformed or out-of-range selection before writes. Repeated valid indices select one task once.
+- **TODO-04**: An agent can compare normalized task text without due/priority fields. Compare against open tasks only. Duplicate removal needs full-proposal acceptance. Verbatim storage keeps duplicates.
+- **TODO-05**: Show proposed omissions of tasks with similar text with their existing source references. Do not delete tasks without acceptance.
+- **TODO-06**: A failed or inconclusive similarity review gives no conclusion about task equality. Keep the initial content.
+- **TODO-07**: Open pending-task review only through `todos`. Do not offer it after capture. The viewer can still toggle a selected checkbox.
+- **TODO-08**: Use correct Gregorian `DD-MM-YYYY` dates and `low`, `medium`, or `high` for generated metadata. Read valid legacy hyphen, ISO, and underscore due dates without rewriting them. Keep unknown priorities and invalid due values as unvalidated text. Distinguish validated and unvalidated fields in structured observations. Do not reject a verbatim note because metadata is invalid. Report date overflow. Keep filename and day-input syntax unchanged.
+- **TODO-09**: Without an interactive stdin terminal, list pending tasks and return success. Do not prompt, consume piped selections, or change task state. Empty history is a usual result. DEP-02 still applies.
+- **TODO-10**: Keep affected-file snapshots and selected raw task data from list loading. Before the first write, reread each affected file. Check its snapshot and each selected open task. If a file or task changed or disappeared, reject the full selection without task writes. Refresh the list and select tasks again. Do not substitute a task by line number. This check gives no isolation after validation. Later write failures follow PERSIST-01 through PERSIST-05.
 
-- **DEP-01 — decided target (D-07), implemented**: Carry HTFS as the Git submodule `deps/HTFS`, pinned by the parent gitlink. Use its Python API through `HTFSAdapter`. No `tagfs` command lookup/execution, sibling/home checkout discovery, configurable backend path, or silent system-package substitution is permitted. Setup initializes submodules recursively and installs the local dependency through `requirements.txt`.
-- **DEP-02 — decided target (D-07), implemented**: Before dispatching any operational CLI command, validate the bundled backend import and initialize/read the configured diary tagging boundary. If the source, Python dependencies or boundary are unavailable, fail explicitly before writing diary content or starting the main workflow. Do not run in a tag-free fallback mode, including no-LLM operation. Help/usage parsing does not require boundary initialization. Later HTFS failures must not silently become untagged search results or a successful UI fallback; D-08 governs partial persistence and recovery after writes.
+## 7. Viewer and section changes
 
-**LLM-01 — decided target (D-03)**: The allowed LLM operation set is capture rewrite (including TODO classification), TODO similarity, search answer synthesis, explicit tag suggestion, and natural-language tag-filter translation. Each call must belong to an enabled workflow and use a configured model. This retains all five existing tasks and does not authorize additional tasks or automatic tag application. Content changes remain subject to D-01 consent. AGENTS.md and Requirements now use this same allowlist. A configured model is distinct from an available service and from a successful response.
+- **VIEW-01**: Show today by default. If today is missing, offer the latest correctly dated entry. For a missing day requested by the user, report no entry without substitution.
+- **VIEW-02**: Show content in a scrollable read-only text area. Tags can appear as display annotations. Without the terminal UI, print content. The user can still select content and tag changes.
+- **VIEW-03**: Use `[` and `]` for the immediately earlier and later dated entry. Compare parsed calendar dates. At a boundary, keep the current entry. Use `g` for an in-place day picker with substring filtering, newest first. Include labels and previews. `Esc` cancels. Empty history gives no navigation target.
+- **VIEW-04**: `Space` toggles the checkbox at the cursor without changing metadata. A non-TODO line changes nothing. `e` edits the current timestamp section. A nonempty submission replaces its body and keeps its heading. An empty submission makes no replacement.
+- **VIEW-05**: `t` manages current-section tags. `d` asks for confirmation before section and metadata deletion. Rejection changes nothing.
+- **VIEW-06**: Refresh after correct changes. Give `q`, `Esc`, and `Ctrl+C` to exit. Do not add model reorganization.
+- **VIEW-07**: Suspend viewer rendering for subsidiary prompts and editors. Use thread mode for synchronous prompts from an active asyncio context. Do not start a conflicting application on that event loop.
+- **VIEW-08**: An edit replaces only the selected body. Deletion removes only the selected section and its owned framing. Keep each byte outside that span unchanged. This includes preambles, spaces, line endings, and terminal newlines. Do not reconstruct the full file.
+- **VIEW-09**: Find one target and its start and end positions before a write. For missing, ambiguous, or unsafe targets, report the problem without writes. This guard gives no atomicity or concurrent-edit guarantee.
 
-## 5. Capture contract
+## 8. Tags and recovery
 
-### Interactive capture — baseline
+- **TAG-01**: Use the diary directory as the HTFS boundary. HTFS owns `.tagfs.db` and `.tagfs.ttl`. Initialize metadata at startup when necessary. For a new boundary, make `People`, `Place`, `Topic`, `Project`, and `Area` without another prompt. Do not associate these tags with sections. Keep the taxonomy on later startups. Do not restore deleted starter tags.
+- **TAG-02**: Tag sections only. Map section IDs through the adapter. Accept resource paths only for immediate Markdown files in the configured diary boundary. Do not map a foreign path by filename alone.
+- **TAG-03**: Show top-level tags and full names and hierarchical paths, also after commas. Get user confirmation before interactive prompts make tags. A user request for `tags apply` approves its supplied tag creation and associations.
+- **TAG-04**: Pass hierarchical paths unchanged to HTFS. Use the leaf name for resource associations. Do not keep a different hierarchy.
+- **TAG-05**: `tags apply` adds associations. Viewer tag management replaces associations. Agent suggestions stay advisory.
+- **TAG-06**: Keep taxonomy deletion separate from section untagging. With `--descendants`, delete children before parents. With `--unused-only`, refuse if any target tag is used. Get confirmation or `--yes`. Refuse unattended deletion without `--yes`. Do not delete diary text through these flags.
+- **TAG-07**: Return different `Cancelled` and `Accepted(tags)` results. Cancellation leaves previous tags unchanged and starts no mutation. Accepted empty selection clears associations. Accepted nonempty selection replaces them. Keep taxonomy tags and content. Use the persistence coordinator for accepted changes.
+- **PERSIST-01**: For content and metadata changes, store recovery intent first. Write Markdown next. Then set intended metadata. Do not delete resources before confirmed content deletion. Tag-only operations keep Markdown unchanged.
+- **PERSIST-02**: Before either store changes, record operation ID, targets, type, previous and intended content fingerprints, previous and intended tags, and progress. Keep deletion targets after content deletion. If intent storage fails, do not start mutation. Post-capture tagging is a separate operation.
+- **PERSIST-03**: Distinguish success, failure without confirmed change, partial completion, and uncertain outcome. After confirmed content storage and metadata failure, keep the content. Report pending metadata and the operation ID. Do not claim rollback, atomicity, or a confirmed save for uncertain content.
+- **PERSIST-04**: Before retry, compare current state with the record. Retry metadata only. Do not replay capture, edit, or content deletion. Stop on divergent or ambiguous content. Set intended associations without duplicate resources. Keep completion receipts. Repeating a completed operation must cause no mutation, even after later manual changes.
+- **PERSIST-05**: Keep pending records and previous tags until verified backend close/readback or user resolution. Do not hide resource-deletion errors. Give recovery commands. Startup still requires HTFS. These rules give no power-loss durability, multi-store atomicity, automatic rollback, or unlimited concurrency safety.
 
-D-01's decided target applies to all capture and section-edit save paths, including `--text` and stdin fallback. It overrides the earlier automatic normalization/deduplication policies wherever they would silently change submitted content.
+## 9. Search and quality
 
-- **CAP-01**: Open one multiline editor. Provide text entry, cursor movement, and a status toolbar. `Ctrl+D` submits when no background operation is running. Empty/whitespace-only submission creates no section.
-- **CAP-02**: `Alt+R` explicitly requests a rewrite. With no model, expose no rewrite callback or misleading hint. Do not automatically rewrite on submission.
-- **CAP-03**: Supply the target day's existing notes as rewrite context. Ask the model to rewrite only the new draft, preserve facts, distinguish notes from actionable TODOs, avoid repeating existing notes/open tasks, and preserve useful nested bullets. Strip generated Markdown headings. Filter redundant lines before putting the rewrite back into the editor.
-- **CAP-04 — decided target (D-01)**: During rewrite, lock editing, block submission and overlapping LLM actions, and show waiting status. On success, show the complete proposed content and obtain explicit acceptance before replacing the draft in the same editor. `Alt+R` requests generation; it does not consent to unseen output. Rejecting/cancelling the proposal or a rewrite failure retains the prior draft. The user may keep editing an accepted draft before submission.
-- **CAP-05**: `Alt+S` explicitly requests tags from the current inventory. It must not create or apply tags. During suggestion, lock the buffer and block submission/overlapping LLM actions. Suggestions populate the later tag prompt; errors retain the draft.
-- **CAP-06 — decided target (D-01)**: Save user-controlled content verbatim. Without an LLM content transformation, preserve submitted text exactly, including relative date words, indentation, metadata and trailing whitespace. Merely configuring a model, running tag suggestion, or searching does not authorize changing content. An LLM-proposed change may be used only after the user has seen and explicitly accepted the complete proposal. Save the resulting user-edited final draft without further transformation. The generated timestamp heading and outer section separation are storage framing, outside the submitted body; do not trim or reformat the body itself.
-- **CAP-13 — decided target (D-01)**: Consent is specific to the displayed proposal. Include any proposed date expansion, metadata rendering, duplicate removal and output cleanup before requesting consent. No deterministic content modification is permitted after acceptance or on a no-LLM save. If a changed proposal cannot obtain consent, do not persist it; retain/save the original text verbatim and report that proposed changes were not applied. Cancellation of the whole capture still writes nothing.
-- **CAP-07**: After a successful save, prompt for tags for the new section. Allow skipping tags. Saving precedes this prompt, so cancelling tagging leaves the saved content in place. There is no automatic suggestion request.
-- **CAP-08**: Without `prompt_toolkit`, collect lines from stdin until an empty line or EOF, then use the interactive save path. This fallback has no editor hotkey actions.
+- **SEARCH-01**: The query or tag filter must not be blank. Score local lexical overlap in section bodies and available tags. Use text chunks for files without sections. Return the highest scores, with a default limit of six. The current tokenizer uses ASCII letters and digits.
+- **SEARCH-02**: Restrict tag-filter results to matching sections. Use HTFS expressions with `&`, `|`, `~`, and parentheses. Without a query, list matching sections and tags.
+- **SEARCH-03**: Pass tag expressions to HTFS. Do not translate natural language in the CLI. Invalid expressions must not cause an unfiltered search.
+- **SEARCH-04**: Retired for the runtime by D-13. Agent answers follow AGENT-03.
+- **SEARCH-05**: Print local results with source references. A backend failure is an error. It must not become unfiltered retrieval with a success result.
+- **SEARCH-06**: No matches is a usual result. Search must not change content or apply tags.
+- **QUAL-01**: Keep Markdown local and readable. Do not add a cloud dependency or automatic model download.
+- **QUAL-02**: Keep terminal prompts safe for the active event loop. Show hints only for available actions.
+- **QUAL-03**: Report configuration, dependency, backend, and command failures clearly. Keep documented input/display fallbacks. Do not hide errors as correct no-change outcomes.
+- **QUAL-04**: Keep day filenames, headings, section IDs, metadata syntax, and the Python entrypoint compatible. D-13 removes model CLI features with user approval. Do not add an incidental storage migration.
 
-Mandatory HTFS preflight now applies at operational CLI startup under D-07, before capture opens or any other workflow is dispatched. Availability of the optional LLM is a separate condition.
+The module boundaries stay in [Design.md](Design.md). All operational mutations use the persistence coordinator. HTFS setup stays a separate preflight operation.
 
-### Capture with `--text` — baseline
+## 10. Decisions and implementation evidence
 
-- **CAP-09**: Do not open the editor or post-save tag prompt. Empty input creates no section.
-- **CAP-10 — decided target (D-01)**: With no LLM transformation, save the supplied text verbatim. When a model generates changed content, treat that content and all proposed cleanup as one reviewable proposal under CAP-13. A TTY may collect consent without opening the multiline editor. Unattended execution must not treat `--text` or model configuration as consent to changed output.
-- **CAP-11 — decided target (D-01)**: Duplicate checks may compare regular notes and TODO lines against target-day content and other candidate lines. Use deterministic normalized-text/lexical heuristics for detection. Removal may occur only within an LLM-associated proposal explicitly accepted under CAP-13; comparison alone must not mutate submitted text. Do not claim general semantic equivalence for regular notes.
-- **CAP-12 — decided target (D-01)**: If an accepted complete proposal has no content, report that nothing was appended. Without an accepted changed proposal, nonempty original content remains eligible for verbatim append, including duplicates. Report any accepted skipped similar tasks with their existing source file and line.
-
-For CAP-11, equality of normalized keys and the near-match heuristic are different relations. Exact key equality defines equivalence classes; heuristic near-matching does not promise transitivity or order-independent filtering. It must not be treated as mathematical equality.
-
-### Mode distinctions
-
-| Behavior | Interactive editor / stdin fallback | `--text` |
+| Decision | Approved behavior | Evidence location |
 | --- | --- | --- |
-| LLM rewrite | Explicit request, then consent to changed proposal | May generate with configured model; changed output requires consent |
-| Explicit rewrite/suggestions | Editor hotkeys when available | No editor |
-| Day-line deduplication | Only within an accepted LLM-associated proposal | Only within an accepted LLM-associated proposal |
-| History-wide TODO duplicate/similarity review | Advisory; changes require proposal consent | Advisory; changes require proposal consent |
-| TODO relative-date normalization | Only within an accepted LLM-associated proposal | Only within an accepted LLM-associated proposal |
-| Post-save tag prompt | Yes | No |
-| Post-save TODO checklist | Never prompted or opened; D-02 resolved | Never prompted or opened; D-02 resolved |
+| D-01 | Storage of the unchanged submitted body. Acceptance before generated changes. | CAP-04/06/10–13. contracts tests. |
+| D-02 | Pending-task review only through `todos`. | TODO-07. command tests. |
+| D-03 | Historical five-task model inventory. D-13 replaces it. | LLM-01. AGENT-01–03. |
+| D-04 | Calendar ordering and correct day filenames. | DATA-06. VIEW-03. |
+| D-05 | Filename/timestamp IDs and ambiguity guards. | DATA-07–09. |
+| D-06 | Byte preservation outside selected spans. | VIEW-08/09. |
+| D-07 | Mandatory pinned HTFS. | DEP-01/02. HTFS.md. |
+| D-08 | Recorded intent, truthful outcomes, metadata-only retry. | PERSIST-01–05. recovery tests. |
+| D-09 | Cancellation differs from accepted empty tags. | TAG-07. contracts tests. |
+| D-10 | One behavior authority. | DOC-01/02. |
+| D-11 | Generated TODO metadata rules. Legacy preservation. | TODO-02/08. |
+| D-12 | Unattended listing and stale-selection rejection. | TODO-03/09/10. |
+| D-13 | Remove built-in model integration. Give agent skills and isolated installation. | AGENT-01–03. DEP-03. task review. |
 
-## 6. TODO contract — baseline
+D-01 through D-12 have application coverage in the recorded sequential scope. D-13 has the checks recorded in the task review. Use [ConformanceReview.md](conformance/ConformanceReview.md) for executed checks and unchecked scope. Do not infer full conformance from this table.
 
-- **TODO-01**: Discover open `- [ ] ...` lines across the Markdown history. Recognize completed `- [x] ...` and `- [X] ...` lines for viewer toggling. Preserve indentation and optional trailing `[due: VALUE]` and `[priority: VALUE]` metadata when updating state.
-- **TODO-02 — decided target (D-01/D-11), proposal expansion implemented**: Relative-date expansion may be proposed only for open TODOs during an LLM content transformation, subject to CAP-13 consent. It must not run as hidden save-time processing, including section edits. Use the target diary date, including backfilled entries: `today` means that date, `tomorrow` the next date, and a weekday the nearest occurrence on or after that date. Generated TODO dates use `DD-MM-YYYY`, for example `26-03-2026`. Do not expand dates in completed `x`/`X` tasks. Without an accepted proposal, preserve the original words and metadata. Existing explicit dates remain unchanged under TODO-08.
-- **TODO-03 — decided target (D-12), selection guards implemented**: `todos` shows pending task text, metadata, source file and one-based line number. Interactive checklist/numeric selection marks selected pending tasks complete only after TODO-09/10 validation. Empty selection makes no task-state changes. Malformed or out-of-range selections reject the entire selection with an error before task writes, including mixed valid/invalid inputs. Repeated valid indices denote one selected task, not repeated mutations.
-- **TODO-04 — decided target (D-01)**: Compare normalized TODO text independently of due/priority metadata to detect exact duplicates against existing open tasks and within new input. Any removal must be part of a complete accepted LLM-associated proposal under CAP-13. Completed history does not count as an existing open task. No-LLM saves retain duplicate text verbatim.
-- **TODO-05 — decided target (D-01)**: When LLM similarity review flags a candidate as the same unresolved action, present any proposed removal for consent under CAP-13. Without consent, including unattended execution, preserve original content. Model configuration alone does not authorize deleting a flagged task.
-- **TODO-06**: A similarity-model call failure currently yields no semantic match; it must not be described as proof that tasks are distinct. Preserve this behavior during a pure refactor and track any policy change explicitly.
-- **TODO-07 — decided target (D-02)**: Open the pending-TODO review/checklist only through the explicit `todos` command. Capture must not ask whether to review pending tasks or open the checklist, even when open tasks exist. After saving and any applicable section tagging, capture finishes. This does not remove the viewer's explicit checkbox toggle or D-01's consent to a proposed content change.
-- **TODO-08 — decided target (D-11), implemented with validation/preservation tests**: Newly generated due metadata uses valid Gregorian `DD-MM-YYYY` dates and newly generated priorities use lowercase `low`, `medium`, or `high`. Read existing valid `DD-MM-YYYY`, `YYYY-MM-DD` and `dd_mm_yyyy` due values while preserving their original text; do not rewrite legacy values merely to canonicalize them. Preserve unknown priorities and invalid/unrecognized due values as unvalidated text rather than guessing, correcting, dropping them or rejecting a verbatim note save. Structured views distinguish validated fields from unvalidated text. Completed task dates remain unchanged by automatic/proposed date expansion; manual user edits remain possible. Out-of-range relative-date results must be reported rather than wrapped or guessed. This TODO-field decision does not rename diary files or change DATA-04's explicit day-input syntax.
-- **TODO-09 — decided target (D-12), selection guards implemented**: Without an interactive stdin terminal, `todos` lists pending tasks and exits successfully without opening a dialog, prompting, consuming piped selections or changing task state. Empty history is a normal no-result outcome. Mandatory HTFS startup still applies; read-only task listing does not imply bypassing DEP-02's metadata initialization.
-- **TODO-10 — decided target (D-12), selection guards implemented**: Retain source-file snapshots and selected-task locations/raw checkbox text/metadata when the list is loaded. Before the first task write, reread every affected file and verify that its snapshot and all selected tasks still match, including their open state. If a file is missing/changed or a task moved/changed/completed, reject the whole stale selection without task writes; report the need to refresh and reselect. Do not select a replacement task by its current line number or guess which occurrence was intended. Files outside the selection need not match. This guard does not promise isolation from races after validation or atomicity across multiple subsequent writes; failures during writes follow truthful outcome/recovery reporting under PERSIST-01–05.
+## 11. Verification
 
-Semantic TODO classification is part of rewriting, not an independent background task. Bare prose is not guaranteed to become a checkbox in no-LLM mode.
-
-## 7. Viewer and modification contract — baseline
-
-- **VIEW-01**: `show` opens today's file by default. If today is absent, offer the latest valid dated entry. An explicitly requested missing day reports no entry without automatically substituting another day.
-- **VIEW-02**: Display stored diary content in a scrollable, read-only text area; tags may be added as display annotations. Without the terminal UI, print content to stdout. Read-only describes direct typing; the explicit mutation actions below remain available.
-- **VIEW-03 — decided target (D-04)**: `[` / `]` navigate to the immediately earlier/later existing dated entry by parsed calendar date, including across month/year boundaries. Only DATA-06's valid dated files participate. At a boundary, do nothing. `g` opens an in-place fuzzy picker in descending calendar-date order with date labels and previews; selection updates the existing viewer and `Esc` cancels. An empty dated-file inventory offers no navigation target.
-- **VIEW-04**: `Space` toggles a checkbox at the cursor, preserving metadata. A non-TODO line causes no change. `e` edits the timestamp section at the cursor; a nonempty submitted body replaces that section's body and retains its heading/identity. The current viewer makes no replacement for an empty submitted body; deletion is the separate confirmed action.
-- **VIEW-05**: `t` manages the current section's tags through the adapter. `d` asks for explicit confirmation before deleting that section and its HTFS resource/tag associations. Declining deletion changes nothing.
-- **VIEW-06**: Refresh the viewer after successful modifications. Provide `q`, `Esc`, and `Ctrl+C` to leave the viewer. Do not provide the removed LLM reorganization action.
-- **VIEW-07**: Suspend terminal rendering for subsidiary editors/dialogs and use event-loop-safe execution, including thread mode when a synchronous prompt is launched from an active asyncio context. Do not start a conflicting application on the viewer's active loop.
-
-- **VIEW-08 — decided target (D-06)**: Editing replaces only the selected section's body, preserving its existing heading. Deletion removes only the selected section, including its heading and owned framing up to the next section boundary or end of file. Preserve every byte outside the targeted span: preamble, other sections, spaces, blank lines, line endings and any final newline outside that span. Do not reconstruct or normalize the whole file from parsed section records.
-- **VIEW-09 — decided target (D-06)**: Determine a unique target and its exact boundaries before writing. If it is missing, ambiguous or cannot be located safely, report the problem without writing. DATA-08's ambiguity guards and CAP-06/13's final-body consent/verbatim rules remain applicable. This preservation contract does not itself promise atomicity, concurrent-edit detection or cross-store recovery; those remain separate decisions.
-
-Section edits and deletion use exact source spans. The conformance review and recovery failure tests record the implemented preservation and outcome guarantees; they do not claim multi-store atomicity.
-
-## 8. HTFS and search contracts — baseline
-
-### Tagging
-
-- **TAG-01 — decided target (D-07), implemented**: Route all HTFS operations through `HTFSAdapter`. Use the diary directory as boundary, with `.tagfs.db` and `.tagfs.ttl` owned by HTFS. Initialize metadata automatically at operational CLI startup when needed, and read the inventory before dispatch. HTFS is mandatory even for otherwise tag-independent operations.
-- **TAG-02**: Tag timestamp sections, not whole files or individual bullets. Map section IDs to HTFS resources in the adapter.
-- **TAG-03**: Show top-level tags for context and complete both atomic names and hierarchical paths, including after commas. Require explicit confirmation for new tags entered through interactive tag prompts. An explicit `tags apply ...` command itself requests creation/application of its supplied tags.
-- **TAG-04**: Pass hierarchical paths unchanged to HTFS for hierarchy creation. Associate resources using the leaf tag name, such as `DiaryAgent` for `Project/DiaryAgent`. Do not implement a parallel hierarchy in Diary Agent.
-- **TAG-05**: `tags apply` adds associations; viewer tag management replaces the selected section's associations. `tags suggest` prints suggestions drawn only from existing tags and never applies them.
-- **TAG-06**: Taxonomy deletion is distinct from untagging a section. `--descendants` includes descendants in child-before-parent order. `--unused-only` refuses the operation if any targeted tag is used. Require final confirmation unless `--yes` supplies it; refuse unattended deletion without `--yes`. These flags do not delete diary text.
-- **TAG-07 — decided target (D-09), selection outcomes and recovery implemented**: Tag management must return distinguishable `Cancelled` and `Accepted(tags)` outcomes. Cancel, Esc or Ctrl+C leaves the section's prior tags unchanged and starts no metadata mutation. Explicitly accepting an empty selection removes all associations from that section; accepting a nonempty selection replaces its associations with that selection. Removing associations does not delete taxonomy tags or diary content. Apply accepted changes through the adapter with D-08 recovery/failure handling. Do not encode cancellation and accepted-empty as the same value. Cancelling post-capture tagging also retains the already saved note under CAP-07.
-
-### Persistence and recovery — decided target (D-08), implemented with fault-injection coverage
-
-- **PERSIST-01**: Markdown is authoritative for diary content. For a confirmed operation changing both content and section metadata, persist its recovery intent first, commit the Markdown change, then reconcile HTFS to the intended metadata state. Do not delete HTFS resources before a section deletion is confirmed in Markdown. Tag-only operations leave Markdown untouched. Tag associations are not reconstructible from Markdown alone; preserve their intended state in the recovery record.
-- **PERSIST-02**: Before mutating either store, persist an operation identity, target file/section IDs, operation kind, expected prior and intended content fingerprints, prior and intended tag associations, and progress/error information sufficient for reconciliation. For deletion, retain the target identity and metadata even after the content disappears. If recovery information cannot be persisted, do not start the mutation. Capture's post-save tagging is a separate metadata operation against the already saved section; cancelling it does not undo the capture.
-- **PERSIST-03**: Distinguish complete success, failure with no confirmed change, partial completion, and an uncertain outcome requiring inspection. After a confirmed content write and failed metadata reconciliation, retain the written content and report, for example, `note saved; tagging pending`, with the recovery operation identity. Do not report a generic no-change failure, silently discard the note, or claim rollback/atomicity across Markdown, SQLite and RDF. Uncertain content outcomes must not be reported as confirmed saves.
-- **PERSIST-04**: Recovery retry targets the recorded operation and checks current content/metadata against its expected state before reconciling. A metadata retry must never rerun capture, append another section or replay a content deletion/edit. If content has diverged or the target is ambiguous, stop without mutation and report a conflict. Retry sets the intended associations rather than incrementally duplicating resources/tags. Preserve a completion receipt so repeating a completed operation causes no additional mutation, including after later manual changes.
-- **PERSIST-05**: Retain pending records and prior tag state until reconciliation is verified after backend close/flush and readback, or the user explicitly resolves the pending operation. Do not clear old tags without preserving their recovery state; do not swallow resource-deletion errors as successful cleanup. The implementation must expose explicit recovery actions, with CLI syntax chosen during implementation. Normal startup still requires HTFS under D-07. This contract promises truthful outcomes and safe retries, not multi-store atomic transactions, automatic rollback, unlimited concurrency safety or power-loss durability.
-
-### Search
-
-- **SEARCH-01**: Require a nonblank query or tag filter. Retrieve locally before answer synthesis. Score lexical overlap in section-body chunks plus available section tags. For files without parsed timestamp sections, allow text-only chunk retrieval. Return the highest-scoring excerpts (current default limit: six).
-- **SEARCH-02**: A tag filter restricts retrieval to matching section IDs using HTFS expressions with `&`, `|`, `~`, and parentheses. With no query, list matching sections and tags without answer synthesis.
-- **SEARCH-03**: Without a model, require an HTFS expression. With a model, support natural-language filter translation using the available inventory. The current implementation passes through filters containing expression operators and sends other filters to translation. Invalid expressions must not silently become an unfiltered search.
-- **SEARCH-04**: With a model and a query, ask for an answer based only on supplied excerpts, including tags as context, filename references, and acknowledgement of insufficient evidence. Print supporting excerpts after the answer. This is a prompt contract, not a guarantee of model factual accuracy.
-- **SEARCH-05**: With no model or failed answer synthesis, print local results; for synthesis failure, warn and retain the same retrieval results. Do not claim that this fallback also covers failed tag-filter translation or HTFS querying.
-- **SEARCH-06**: No matches is a normal result. Search must not rewrite diary content or apply tags.
-
-## 9. Implementation boundaries and quality goals
-
-Keep the existing responsibility split during initial cleanup. Module names are implementation choices, not storage/API contracts.
-
-| Boundary | Responsibility | Dependencies to keep outside it |
-| --- | --- | --- |
-| CLI / orchestration (`cli.py`, `commands.py`) | Parse arguments, resolve runtime dependencies, sequence workflows, report outcomes. | Detailed terminal rendering and model prompt construction. |
-| Deterministic logic (`core.py`) | Parse config/text/TODO metadata, resolve dates, normalize, rank, shortlist. | Interactive input, model calls; existing config I/O can be separated incrementally. |
-| Domain and storage (`DiaryAgent` in `service.py`, `markdown.py`) | Files, sections, task mutations, capture policies, retrieval composition. | Terminal-specific dialogs and command presentation. |
-| Models (`models.py`) | Small explicit records for config, tasks, sections, results, and picker options. | Service startup and side effects. |
-| LLM adapter (`llm.py`) | Ollama calls, prompts, output cleanup, dependency/model errors. | File writes and user confirmation. |
-| HTFS adapter (`htfs_adapter.py`) | Backend import/lifecycle, hierarchy/resource mapping, tag queries and mutations. | Capture UI and diary-content policy. |
-| Terminal UI (`ui.py`, `viewer.py`) | Editors, dialogs, viewer/picker state, background-action feedback. | Direct backend access; use supplied callbacks. |
-
-**Baseline quality constraints:**
-
-- **QUAL-01**: Keep Markdown human-readable and local. Do not add a cloud dependency or automatic model download.
-- **QUAL-02**: Execute LLM work off the active UI loop. Restore editable state after failures and keep toolbar hints consistent with enabled actions.
-- **QUAL-03**: Report missing config, unavailable packages/backend/model, and command failures clearly. Preserve the documented per-workflow fallbacks rather than catching every failure as a successful no-op.
-- **QUAL-04**: Keep existing day filenames, timestamp headings, section IDs, metadata syntax, and CLI entrypoint compatible through refactoring. Do not introduce a storage migration as an incidental cleanup.
-
-**Proposed engineering goals, not current guarantees:** inject a clock for deterministic date/time behavior; isolate storage and external-service access enough for tests. Untouched-byte preservation and distinct tag-selection outcomes now have application tests. Intent records, content-first operations, explicit outcomes and metadata-only retries now implement D-08 within the documented sequential scope. Add abstractions only when these needs justify them. Multi-process safety, physical durability, timeout/cancellation guarantees, diary encryption, and performance targets remain unspecified; multi-store atomicity and automatic rollback are not promised.
-
-## 10. Decisions and observed gaps
-
-Resolved rows record user-approved contracts; their implementation status is separate. Open rows are not authorization to invent behavior. Record the decision and acceptance examples here before implementing an unresolved choice.
-
-| ID | Conflict or gap and evidence | Recommended direction for review |
-| --- | --- | --- |
-| D-01 — resolved, save/consent paths implemented | User decision: saving may change submitted content only when an LLM is used and the user consents to its proposed modification. No-LLM content must be saved verbatim. | CAP-04/06/10–13 and TODO-02/04/05 record the target. Final-save paths preserve submitted bodies; editor and TTY text proposals require acceptance. Unattended text capture retains originals. See Testing.md for finite acceptance coverage and remaining integration checks. |
-| D-02 — resolved | User selected review only through `todos`; no post-capture review prompt or checklist. | TODO-07 records the contract. Current capture behavior agrees; obsolete post-capture prompting requirements have been removed. |
-| D-03 — resolved | User retained all five existing LLM tasks: rewrite/TODO classification, TODO similarity, answers, explicit tag suggestions, and tag-filter translation. | LLM-01 and project guidance use one exhaustive allowlist. D-01 consent and explicit tag application remain required. No new model task or runtime change is needed for this decision. |
-| D-04 — resolved, implemented | User approved calendar-date ordering: earlier/later navigation, newest-first picker, valid `dd_mm_yyyy.md` files only. Other Markdown files remain in TODO/text scans. | DATA-06 and VIEW-03 define filtering, boundaries and ordering. Navigation/picker/latest now share parsed calendar ordering, independently of all-Markdown history scans. |
-| D-05 — resolved, identity guards implemented | User retained file/timestamp IDs and delimiter semantics. View files with duplicate IDs, but block ambiguous section edits, deletion and tagging; never silently rename content. Manual renames change identity and tag migration must be explicit. | DATA-07–09 define the contract. Duplicate-aware lookup blocks ambiguous mutations; raw viewing and verbatim saves remain available. No UUID migration was introduced. |
-| D-06 — resolved, implemented | User approved editing only the selected body and deleting only the selected section, with exact preservation of all unrelated bytes. Missing/ambiguous targets must cause no write. | VIEW-08/09 define byte-span preservation and guards. One source-span parser supports localized changes, with byte-preservation tests for preambles, other sections and LF/CRLF. |
-| D-07 — resolved and implemented | User requires HTFS always, bundled as a pinned Git submodule, with no command/external-checkout discovery or tag-free operation. | DEP-01/02, CFG-02 and TAG-01 define the contract. `deps/HTFS` is registered, config overrides removed, startup required, and tests cover real backend use and failure paths. Post-write failure reporting/recovery remains D-08. |
-| D-08 — resolved, implemented with fault-injection coverage | User approved Markdown authority, explicit partial-completion reporting, retained recovery information and safe metadata retries without duplicated diary content. No multi-store atomicity is promised. | PERSIST-01–05 require recorded intent, content-first ordering for combined changes, verified metadata reconciliation and replay-safe receipts. The persistence coordinator records intent before mutations, verifies content before metadata cleanup, retains prior/intended associations, and exposes metadata-only retry and retained receipts. Physical durability and arbitrary concurrency remain outside the promise. |
-| D-09 — resolved, selection outcomes implemented | User approved cancellation preserving tags, accepted-empty clearing section associations, and accepted-nonempty replacing them, with D-08 failure handling. | TAG-07 requires distinguishable outcomes and no mutation on cancellation. None and accepted lists are distinct; real-backend caller tests cover cancel, clear and replace. Recorded metadata failure/retry behavior follows D-08; completed receipts prevent replay after later manual edits. |
-| D-10 — resolved and applied | User approved this specification as behavior authority; Requirements is its feature index, Design covers architecture, AGENTS operational guidance and Future nonbinding proposals. | DOC-01/02 define the roles. Supporting documents were reconciled, stale claims replaced, requirement IDs indexed and pending implementation distinguished from current behavior. |
-| D-11 — resolved, validation/preservation implemented | User selected `DD-MM-YYYY` for generated TODO dates and accepted legacy-date preservation, generated low/medium/high priorities, consent-only open-task date expansion, unchanged completed dates and unvalidated invalid metadata. | TODO-02/08 define the target. Open-task proposal expansion uses hyphen dates and preserves completed tasks. Structured task observations distinguish validated and unvalidated raw fields; newly generated invalid metadata is rejected before proposal consent and the original input is retained. Diary filenames/day-input syntax remain `dd_mm_yyyy`; no storage migration is implied. |
-| D-12 — resolved, selection guards implemented | User approved noninteractive listing without prompts/mutations, whole-selection errors for invalid/out-of-range input, and snapshot/task verification before writing with refresh/reselection on stale state. | TODO-03/09/10 define the target. Non-TTY listing, whole numeric-selection validation and affected-file/raw-checkbox snapshot guards are implemented. Cross-file write failures use recorded partial/uncertain outcomes; metadata retry does not replay task writes; no isolation after validation is claimed. |
-
-## 11. Acceptance and verification plan
-
-Use requirement IDs to connect observable behavior to tests. Existing tests provide regression evidence; they do not resolve contradictory requirements or prove live-terminal/backend integration.
-
-D-01 acceptance examples (automated save/consent-path coverage; live terminal/Ollama checks remain separate):
-
-- No LLM transformation: save `- [ ] Call mom tomorrow` unchanged, preserving any submitted trailing spaces and duplicate lines.
-- Model configured but no rewrite used: the same verbatim rule applies.
-- Changed proposal rejected or unable to obtain consent: retain the original text; do not apply cleanup or filtering.
-- Changed proposal accepted: use precisely that proposal, allow subsequent user edits, and save the final submitted body without post-processing.
-- Requesting another rewrite requires consent to its new proposal; earlier acceptance is not blanket permission.
-
-[Testing.md](Testing.md) records the retained regression groups, removed/replaced tests, catalog-to-API mapping and deferred obligations. `tests/test_contracts.py` covers exact saves/consent, source-span preservation, ambiguous identities, calendar boundaries, stale TODO batches, non-TTY listing, and distinct tag-selection outcomes. `tests/test_diary_agent.py` retains CLI/config, storage framing, tagging, retrieval and fallback behavior tests.
-
-Tests for unconditional save-time date expansion or duplicate removal are superseded by CAP-06/10–13. Proposal-only duplicate checks remain useful and are labeled as such. Passing a helper test never authorizes applying its transformation without consent.
-
-Run the repository checks from its root:
+Connect tests to requirement IDs and observable outcomes. Examine results and data that must stay unchanged. Use temporary diary and configuration roots. Keep terminal integration, backend integration, finite models, and proof claims separate.
 
 ```bash
-python -m py_compile diary_agent.py diary_agent_app/core.py diary_agent_app/llm.py diary_agent_app/ui.py
-pytest -q tests/test_diary_agent.py tests/test_contracts.py tests/test_recovery.py
+.venv/bin/python -m compileall -q diary_agent.py diary_agent_app
+.venv/bin/python -m pytest -q tests/test_diary_agent.py tests/test_contracts.py tests/test_recovery.py
+.venv/bin/python scripts/conformance/check_implementation.py --render-docs
+.venv/bin/python scripts/specification/check_consistency.py --output docs/specification/evidence.json
 ```
 
-Use temporary diary/config roots and fake external services in automated behavior tests. Add live Ollama/HTFS and real terminal smoke checks when changing those integration boundaries; report them separately from unit-test results. Tests must assert outcomes and preserved data, not just internal calls.
-
-## 12. Incremental cleanup sequence
-
-1. **Maintain the resolved contract.** D-01 through D-12 are resolved. This specification is the behavior authority; maintain supporting documents under DOC-01/02 as implementation status changes. New behavior decisions require explicit recording rather than reopening resolved choices implicitly.
-2. **Establish regression examples.** Run the current suite. Add focused tests for each approved behavior change, including cross-month navigation and unrelated-content preservation where adopted.
-3. **Separate decisions from I/O.** Move terminal confirmations out of domain logic, make time-dependent logic controllable, and isolate file access incrementally while retaining the stable CLI entrypoint and adapter boundaries.
-4. **Refactor one workflow at a time.** Start with configuration and storage/section parsing, then TODO logic, capture, tagging/search, and viewer integration. Keep behavior changes in separately reviewable steps.
-5. **Verify integration and remove dead code.** Exercise no-model, model-enabled, UI-fallback, and backend-failure cases. Update the requirement-to-test mapping and remove obsolete helpers/docs only after replacements are verified.
-
-A cleanup step is complete when its relevant acceptance checks pass, data/CLI compatibility is retained or explicitly changed, applicable documentation agrees, and remaining limitations are recorded. This specification does not require a wholesale rewrite or a new framework.
-
-## 13. Mathematical consistency evidence
-
-Run the independent finite specification models with:
-
-```bash
-python3 scripts/specification/check_consistency.py --output docs/specification/evidence.json
-```
-
-The checks cover full conjunctions within selected finite contract slices, required-input coverage, inhabited initial states, editor safety, and concrete counterexamples for identity/order/equivalence assumptions. The [model and bounds](specification/MathematicalModel.md) and [review findings](specification/ConsistencyReview.md) are part of the evidence contract. Keep the [generated evidence](specification/evidence.json) current after document or encoding changes.
-
-Permitted error outcomes must be distinguished from successful postconditions. Partial correctness does not imply termination; a blocked external service is not ruled out by these models. Cancellation, accepted empty input, no change and partial persistence must not be conflated when specifying future repairs. No global satisfiability, implementation-conformance, atomicity or unbounded liveness proof is claimed.
+[MathematicalModel.md](specification/MathematicalModel.md) gives finite model carriers and bounds. [ConsistencyReview.md](specification/ConsistencyReview.md) separates historical conflicts from current checks. Finite checks do not prove global consistency, arbitrary text behavior, termination, durability, or concurrent execution.

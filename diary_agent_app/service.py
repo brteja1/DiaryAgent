@@ -6,22 +6,17 @@ import datetime as dt
 import re
 from collections import Counter
 from pathlib import Path
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 
-from . import core, llm
+from . import core
 from .core import (
     TODO_RE,
     tokenize,
-    normalize_todo_text,
-    shortlist_similar_tasks,
     split_chunks,
     score_text,
     parse_explicit_day_input,
     format_entry_title,
     build_entry_search_text,
-    lines_are_redundant,
-    todo_reference_date,
-    normalize_todo_dates,
 )
 from .htfs_adapter import HTFSAdapter
 from .markdown import DiaryDocument, read_markdown, write_markdown
@@ -31,16 +26,14 @@ from .models import (
     DiarySection,
     PendingTask,
     SearchResult,
-    SimilarTodoMatch,
 )
 
 SECTION_ID_HEADING_RE = re.compile(r"^(?P<base>\d{2}:\d{2})(?::(?P<serial>[1-9]\d*))?$")
 
 
 class DiaryAgent:
-    def __init__(self, diary_dir: Path, model: str | None) -> None:
+    def __init__(self, diary_dir: Path) -> None:
         self.diary_dir = diary_dir
-        self.model = model.strip() if isinstance(model, str) and model.strip() else None
         self.last_operation_id: str | None = None
 
     def persistence(self) -> DiaryPersistence:
@@ -56,10 +49,6 @@ class DiaryAgent:
         )
         self.last_operation_id = operation.id
 
-    @property
-    def llm_enabled(self) -> bool:
-        return self.model is not None
-
     def ensure_storage(self) -> None:
         self.diary_dir.mkdir(parents=True, exist_ok=True)
 
@@ -72,8 +61,6 @@ class DiaryAgent:
             return self.today_file()
         return self.file_for_day_input(day_text)
 
-    def read_day_context(self, day_text: str | None = None) -> str:
-        return read_markdown(self.day_file(day_text)).strip()
 
     def file_for_day_input(self, day_text: str) -> Path:
         normalized_date = parse_explicit_day_input(day_text)
@@ -172,14 +159,6 @@ class DiaryAgent:
         """Save a final draft; transformations belong to proposal preparation."""
         return self.append_entry_verbatim(entry, day_text)
 
-    def prepare_rewrite_for_review(
-        self, entry: str, day_text: str | None = None, *, original: str | None = None
-    ) -> str:
-        entry = normalize_todo_dates(entry, todo_reference_date(day_text=day_text))
-        if original is not None:
-            core.validate_generated_todo_metadata(entry, original)
-        existing = self.read_day_context(day_text)
-        return "\n".join(self.filter_new_entry_lines(entry, existing)).strip()
 
     def append_entry_verbatim(
         self, entry: str, day_text: str | None = None
@@ -200,62 +179,6 @@ class DiaryAgent:
         )
         return path, True
 
-    def extract_entry_lines(self, entry: str) -> list[str]:
-        return [
-            line.rstrip()
-            for line in entry.splitlines()
-            if line.strip() and not line.lstrip().startswith("#")
-        ]
-
-    def filter_new_entry_lines(self, entry: str, existing: str) -> list[str]:
-        existing_lines = self.extract_entry_lines(existing)
-        accepted_lines: list[str] = []
-        new_lines: list[str] = []
-        for raw_line in entry.strip().splitlines():
-            line = raw_line.rstrip()
-            if not line.strip():
-                continue
-
-            line_text = self.entry_line_text(line)
-            if not line_text:
-                continue
-
-            if any(
-                self._proposal_lines_match(line, old)
-                for old in [*existing_lines, *accepted_lines]
-            ):
-                continue
-            accepted_lines.append(line)
-            new_lines.append(line)
-        return new_lines
-
-    def _proposal_lines_match(self, candidate: str, existing: str) -> bool:
-        task = TODO_RE.match(candidate)
-        previous = TODO_RE.match(existing)
-        if task is not None:
-            # Completed history and ordinary notes cannot stand for an open task.
-            if (
-                task.group("state") != " "
-                or previous is None
-                or previous.group("state") != " "
-            ):
-                return False
-        elif previous is not None:
-            return False
-        return lines_are_redundant(
-            self.entry_line_text(candidate), self.entry_line_text(existing)
-        )
-
-    def entry_line_text(self, line: str) -> str:
-        if line.lstrip().startswith("#"):
-            return ""
-        match = TODO_RE.match(line)
-        if match:
-            return match.group("text").strip()
-        normalized = line.lstrip()
-        if normalized.startswith("- ") and not normalized.startswith("- ["):
-            return normalized[2:].strip()
-        return normalized.strip()
 
     def unique_entry_timestamp_heading(
         self,
@@ -277,57 +200,6 @@ class DiaryAgent:
             return f"## {base_heading}"
         return f"## {base_heading}:{max_serial + 1}"
 
-    def open_todo_keys(self) -> set[str]:
-        return {normalize_todo_text(task.text) for task in self.scan_pending_tasks()}
-
-    def dedupe_entry(self, entry: str) -> str:
-        existing_todos = self.open_todo_keys()
-        seen_new_todos: set[str] = set()
-        filtered_lines: list[str] = []
-
-        for line in entry.splitlines():
-            match = TODO_RE.match(line)
-            if not match or match.group("state") != " ":
-                filtered_lines.append(line)
-                continue
-
-            todo_text, _due, _priority = core.parse_todo_details(match.group("text"))
-            todo_key = normalize_todo_text(todo_text)
-            if todo_key in existing_todos or todo_key in seen_new_todos:
-                continue
-
-            seen_new_todos.add(todo_key)
-            filtered_lines.append(line)
-
-        return "\n".join(filtered_lines).strip()
-
-    def review_entry_todos(
-        self, entry: str, confirm: Callable[[SimilarTodoMatch], bool] | None = None
-    ) -> tuple[str, list[SimilarTodoMatch]]:
-        filtered_lines: list[str] = []
-        flagged_matches: list[SimilarTodoMatch] = []
-
-        for line in self.dedupe_entry(entry).splitlines():
-            match = TODO_RE.match(line)
-            if not match or match.group("state") != " ":
-                filtered_lines.append(line)
-                continue
-
-            candidate_text, _due, _priority = core.parse_todo_details(
-                match.group("text").strip()
-            )
-            similar_match = self.find_similar_open_todo(candidate_text)
-            if similar_match is None:
-                filtered_lines.append(line)
-                continue
-
-            if confirm is not None and confirm(similar_match):
-                filtered_lines.append(line)
-                continue
-
-            flagged_matches.append(similar_match)
-
-        return "\n".join(filtered_lines).strip(), flagged_matches
 
     def scan_pending_tasks(self) -> list[PendingTask]:
         tasks: list[PendingTask] = []
@@ -517,76 +389,3 @@ class DiaryAgent:
                 if section.section_id in section_ids:
                     sections.append(section)
         return sections
-
-    def find_similar_open_todo(self, candidate_text: str) -> SimilarTodoMatch | None:
-        if not self.llm_enabled:
-            return None
-
-        candidate_key = normalize_todo_text(candidate_text)
-        if not candidate_key:
-            return None
-
-        shortlist = shortlist_similar_tasks(
-            candidate_text, self.scan_pending_tasks(), limit=5
-        )
-        for task in shortlist:
-            if normalize_todo_text(task.text) == candidate_key:
-                return SimilarTodoMatch(
-                    candidate_text=candidate_text, existing_task=task
-                )
-
-        for task in shortlist:
-            if self._todos_are_semantically_similar(candidate_text, task.text):
-                return SimilarTodoMatch(
-                    candidate_text=candidate_text, existing_task=task
-                )
-        return None
-
-    def synthesize_entry(self, raw_update: str, day_text: str | None = None) -> str:
-        if not self.llm_enabled:
-            return raw_update
-        return llm.synthesize_entry(
-            model=self.model,
-            raw_update=raw_update,
-            today_context=self.read_day_context(day_text),
-            now=dt.datetime.now(),
-        )
-
-    def answer_query(self, query: str, matches: Sequence[SearchResult]) -> str:
-        if not self.llm_enabled:
-            raise RuntimeError("LLM model is not configured.")
-        return llm.answer_query(model=self.model, query=query, matches=matches)
-
-    def suggest_section_tags(
-        self, section: DiarySection, available_tags: Sequence[str]
-    ) -> list[str]:
-        return self.suggest_tags_for_text(section.body, available_tags)
-
-    def suggest_tags_for_text(
-        self, text: str, available_tags: Sequence[str]
-    ) -> list[str]:
-        if not self.model:
-            return []
-        return llm.suggest_section_tags(self.model, text, available_tags)
-
-    def tag_expression_from_natural_language(
-        self,
-        request: str,
-        available_tags: Sequence[str],
-    ) -> str:
-        if not self.llm_enabled:
-            return request.strip()
-        return llm.tag_expression_from_natural_language(
-            self.model, request, available_tags
-        )
-
-    def _todos_are_semantically_similar(
-        self, candidate_text: str, existing_text: str
-    ) -> bool:
-        if not self.llm_enabled:
-            return False
-        return llm.todos_are_semantically_similar(
-            model=self.model,
-            candidate_text=candidate_text,
-            existing_text=existing_text,
-        )

@@ -1,0 +1,701 @@
+[
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/HoareTriple"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/HoareTriple",
+      "type": "Concept",
+      "shortForm": "HoareTriple",
+      "fullName": "Hoare Triple",
+      "category": [
+        "urn:csabs:category/programming-semantics"
+      ],
+      "kind": "urn:csabs:kind/semantic-model",
+      "definition": "A partial-correctness contract: starting in a state satisfying P, every terminating execution of C ends in a state satisfying Q.",
+      "notation": "{P} C {Q} iff ∀s,t: P(s)∧C(s,t)⇒Q(t)",
+      "requiresConcept": [
+        "urn:csabs:concept/PredicateLogic",
+        "urn:csabs:concept/Relation"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "verificationObligation": [
+        "Partial correctness does not imply termination. State the command relation and treatment of faults.",
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: A partial-correctness contract: starting in a state satisfying P, every terminating execution of C ends in a state satisfying Q. Governing rules: A Hoare triple constrains every normally terminating behavior; it does not require termination. Sequential command semantics joins the intermediate state.",
+      "basisKind": "defined-structure",
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "source": [
+        "urn:csabs:source/sf-hoare"
+      ],
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "For C⊆S×S and predicates P,Q⊆S, {P}C{Q} ⇔ ∀s,t, P(s)∧C(s,t)⇒Q(t). This is partial correctness: absent terminating outcomes satisfy the implication vacuously.",
+      "synonyms": [
+        "Hoare logic assertion triple"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/TransitionSystem"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/TransitionSystem",
+      "type": "Concept",
+      "shortForm": "TransitionSystem",
+      "fullName": "Transition System",
+      "category": [
+        "urn:csabs:category/programming-semantics",
+        "urn:csabs:category/behavior"
+      ],
+      "kind": "urn:csabs:kind/semantic-model",
+      "definition": "States, initial states, and a transition relation describe allowed executions.",
+      "notation": "T=(S,I,→); I⊆S; →⊆S×S",
+      "requiresConcept": [
+        "urn:csabs:concept/Relation"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "verificationObligation": [
+        "Instantiate carrier, equality, and stated semantic conventions before using this entry.",
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: States, initial states, and a transition relation describe allowed executions. Governing rules: A transition system has initial states and an arbitrary next-state relation; determinism and totality are additional properties. Reachable states are the least set containing the initial states and closed under Next. Utility definitions are recorded separately; optional bottom, subtype and goal-relative conventions are conditional and do not strengthen the base carrier.",
+      "basisKind": "defined-structure",
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "provenanceStatus": "legacy-source-missing",
+      "relatedConcept": [
+        "urn:csabs:concept/LabelledTransitionSystem",
+        "urn:csabs:concept/KripkeStructure"
+      ],
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "A transition system is (S,I,→) with I⊆S and →⊆S×S. reachable(s) ⇔ ∃i∈I,i→*s, where →* is reflexive-transitive closure. Initial states and transition successors may be absent. Utility profile: enabled(s) iff ∃t,next(s,t); counts stuttering self-loops as transitions.; terminal(s) iff ¬enabled(s), without adding implicit stuttering.; goal(G,s) iff s∈G, an external designated predicate independent of enabledness.; deadlock(G,s) iff terminal(s) and s∉G; this chosen goal-relative convention distinguishes successful termination.; ∀i<|xs|,Q(xs[i])⇒∃j<i,P(xs[j]); strict earlier occurrence; Q at index zero violates precedence. Empty and Q-free traces satisfy it vacuously. Apply to valid finite state paths separately; no fairness or infinite-time claim.",
+      "synonyms": [
+        "State-transition system"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/TotalOrder"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/TotalOrder",
+      "type": "Concept",
+      "shortForm": "TotalOrder",
+      "fullName": "Total Order",
+      "category": [
+        "urn:csabs:category/order"
+      ],
+      "kind": "urn:csabs:kind/relation",
+      "definition": "A partial order in which every two elements are comparable.",
+      "notation": "∀x,y∈A: x≤y ∨ y≤x",
+      "requiresConcept": [
+        "urn:csabs:concept/PartialOrder"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "verificationObligation": [
+        "Instantiate carrier, equality, and stated semantic conventions before using this entry.",
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: A partial order in which every two elements are comparable. Governing rules: The order is reflexive. The order is transitive. Mutual ordering implies equality. Any pair is comparable.",
+      "basisKind": "defined-structure",
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "source": [
+        "urn:csabs:source/mathlib-order"
+      ],
+      "specializationOf": [
+        "urn:csabs:concept/PartialOrder"
+      ],
+      "specializationNote": "Keep the same carrier and relation; comparability of every pair is the additional constraint.",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "A total order is a partial order with ∀a,b,a≤b∨b≤a. The selected Lean LinearOrder also supplies decidable equality and comparisons.",
+      "synonyms": [
+        "Linear order"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/OptionType"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/OptionType",
+      "type": "Concept",
+      "shortForm": "OptionType",
+      "fullName": "Option Type",
+      "category": [
+        "urn:csabs:category/types"
+      ],
+      "kind": "urn:csabs:kind/data-type",
+      "definition": "A value that is either absent or a present payload, using a tag to distinguish absence from every payload.",
+      "notation": "Option(A)=1+A; None or Some(a)",
+      "requiresConcept": [
+        "urn:csabs:concept/SumType",
+        "urn:csabs:concept/UnitType"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "verificationObligation": [
+        "Instantiate type parameters and operation domains.",
+        "Function equality here is extensional; translating to intensional type theory may require function extensionality.",
+        "Account separately for nontermination, exceptions, mutation, or untagged representation in concrete software.",
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Extensional total set-like types: constructor/eliminator beta and eta equations; operation-definition equations where specified. Equality of functions is pointwise; no divergence, effects, or bottom values.",
+      "source": [
+        "urn:csabs:source/awodey-types"
+      ],
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "basisKind": "extensional-type-theory",
+      "specializationOf": [
+        "urn:csabs:concept/SumType"
+      ],
+      "specializationNote": "Instantiate SumType at UnitType and A: None corresponds to inl(⋆), Some(a) to inr(a), with the corresponding case eliminator. This is an explicit tagged-type identification.",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "Option(A)=1+A with constructors none and some(a). some(a)=some(b) ⇔ a=b; none≠some(a). Case analysis distinguishes absence from every present value.",
+      "synonyms": [
+        "Maybe type",
+        "Optional value type"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/EquivalenceRelation"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/EquivalenceRelation",
+      "type": "Concept",
+      "shortForm": "EquivalenceRelation",
+      "fullName": "Equivalence relation",
+      "category": [
+        "urn:csabs:category/foundations"
+      ],
+      "kind": "urn:csabs:kind/relation",
+      "definition": "A homogeneous relation that is reflexive, symmetric, and transitive.",
+      "notation": "~ ⊆ A×A; ∀a:a~a; a~b⇒b~a; (a~b∧b~c)⇒a~c.",
+      "relatedConcept": [
+        "urn:csabs:concept/Relation",
+        "urn:csabs:concept/Partition"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "requiresConcept": [],
+      "verificationObligation": [
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: A homogeneous relation that is reflexive, symmetric, and transitive. Governing rules: Every element is related to itself. Related pairs remain related when reversed. Relatedness composes transitively. The class of an element comprises all elements equivalent to it.",
+      "basisKind": "defined-structure",
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "provenanceStatus": "legacy-source-missing",
+      "specializationOf": [
+        "urn:csabs:concept/Preorder"
+      ],
+      "specializationNote": "Keep the same homogeneous relation and carrier; reflexivity and transitivity give a preorder, with symmetry as an additional constraint.",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "A setoid is (A,≈) with ∀a, a≈a; ∀a b, a≈b⇒b≈a; ∀a b c, a≈b∧b≈c⇒a≈c. Relation equivalence need not coincide with equality of representatives.",
+      "synonyms": [
+        "Reflexive symmetric transitive relation"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/Function"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/Function",
+      "type": "Concept",
+      "shortForm": "Function",
+      "fullName": "Total function",
+      "category": [
+        "urn:csabs:category/foundations"
+      ],
+      "kind": "urn:csabs:kind/function",
+      "definition": "A mapping assigning each element of a domain exactly one element of a codomain.",
+      "notation": "f : A → B; ∀a∈A ∃!b∈B: f(a)=b.",
+      "relatedConcept": [
+        "urn:csabs:concept/PartialFunction",
+        "urn:csabs:concept/CartesianProduct"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "requiresConcept": [],
+      "verificationObligation": [
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: A mapping assigning each element of a domain exactly one element of a codomain. Governing rules: Every element of the domain has an output in the codomain. Each input has at most one output. A total function is a single-valued total relation with specified domain and codomain. Typed functions are equal if they agree on every input. Composition evaluates the right function first.",
+      "basisKind": "defined-structure",
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "provenanceStatus": "legacy-source-missing",
+      "specializationOf": [
+        "urn:csabs:concept/PartialFunction"
+      ],
+      "specializationNote": "Take the defined domain D=A; evaluation and extensional equality then agree with the total-function interface.",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "Fun(A,B)=A→B with total evaluation. f=g ⇔ ∀a∈A, f(a)=g(a); (g∘f)(a)=g(f(a)); id_A(a)=a. Empty domains and codomains follow the ordinary typed function conventions.",
+      "synonyms": [
+        "Total map between sets"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/PropositionalLogic"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/PropositionalLogic",
+      "type": "Concept",
+      "shortForm": "PropositionalLogic",
+      "fullName": "Propositional Logic",
+      "category": [
+        "urn:csabs:category/logic"
+      ],
+      "kind": "urn:csabs:kind/semantic-model",
+      "definition": "Classical two-valued formulas built from atomic propositions and Boolean connectives, interpreted under valuations.",
+      "notation": "v:Atoms→{false,true}; v(¬p)=¬v(p)",
+      "requiresConcept": [
+        "urn:csabs:concept/BooleanAlgebra",
+        "urn:csabs:concept/PropositionalFormula"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "verificationObligation": [
+        "Instantiate carrier, equality, and stated semantic conventions before using this entry.",
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: Classical two-valued formulas built from atomic propositions and Boolean connectives, interpreted under valuations. Governing rules: Boolean valuations interpret connectives by classical truth functions. Semantic consequence quantifies over all valuations.",
+      "basisKind": "defined-structure",
+      "basisScope": "Classical two-valued semantics of finite formulas. Primitive ⊥, ¬, ∧ use PropositionalFormula; ⊤, ∨, ⇒, ↔ are its macros. Atom set may be empty. Raw syntax equality and all-valuations equivalence are different. Infinite premise sets are permitted; truth-table algorithms below require finite total atom support.",
+      "reviewStatus": "Editorial source and mathematical interface review; no compiled proof witness asserted.",
+      "relatedConcept": [
+        "urn:csabs:concept/ModalLogic",
+        "urn:csabs:concept/LinearTemporalLogic",
+        "urn:csabs:concept/PropositionalNaturalDeduction"
+      ],
+      "source": [
+        "urn:csabs:source/open-logic-propositional-2026"
+      ],
+      "sourceLocator": "§§1.1–1.6: syntax, valuations and semantic notions",
+      "sourceNote": "Verified against the cited definitions. Existing stable ID and classical semantics retained; derived results follow from the explicitly linked premises.",
+      "provenanceKind": "adapted",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected Bool evaluation on primitive atom/bottom/neg/conj syntax; other connectives expand as graph macros. Semantic-query predicates and normal-form/truth-table algorithms have no wrapper or registered proof witness.",
+      "mathematicalFormulation": "For v:AP→Bool, ⟦atom(p)⟧_v=v(p), ⟦⊥⟧_v=false, ⟦¬φ⟧_v=not(⟦φ⟧_v), and ⟦φ∧ψ⟧_v=⟦φ⟧_v∧⟦ψ⟧_v. The semantics is classical two-valued evaluation of the selected syntax.",
+      "synonyms": [
+        "Propositional calculus"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/SumType"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/SumType",
+      "type": "Concept",
+      "shortForm": "SumType",
+      "fullName": "Sum Type",
+      "category": [
+        "urn:csabs:category/types"
+      ],
+      "kind": "urn:csabs:kind/data-type",
+      "definition": "The tagged disjoint union of A and B: each value is exactly a left-tagged A value or a right-tagged B value, eliminated by exhaustive case analysis.",
+      "notation": "A+B = ({L}×A) ∪ ({R}×B), L≠R; inl(a)=(L,a), inr(b)=(R,b).",
+      "requiresConcept": [
+        "urn:csabs:concept/Set",
+        "urn:csabs:concept/FunctionType",
+        "urn:csabs:concept/EmptyType",
+        "urn:csabs:concept/UnitType"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "verificationObligation": [
+        "Instantiate type parameters and operation domains.",
+        "Function equality here is extensional; translating to intensional type theory may require function extensionality.",
+        "Account separately for nontermination, exceptions, mutation, or untagged representation in concrete software.",
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Extensional total set-like types: constructor/eliminator beta and eta equations; operation-definition equations where specified. Equality of functions is pointwise; no divergence, effects, or bottom values.",
+      "source": [
+        "urn:csabs:source/awodey-types",
+        "urn:csabs:source/lean-sum"
+      ],
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "basisKind": "extensional-type-theory",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "A+B has disjoint constructors inl:A→A+B and inr:B→A+B. Each constructor is injective, inl(a)≠inr(b), and case(f,g)(inl(a))=f(a), case(f,g)(inr(b))=g(b).",
+      "synonyms": [
+        "Disjoint union type",
+        "Tagged union type"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/CandidateKey"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/CandidateKey",
+      "type": "Concept",
+      "shortForm": "CandidateKey",
+      "fullName": "Candidate key relative to functional dependencies",
+      "category": [
+        "urn:csabs:category/data-modelling"
+      ],
+      "kind": "urn:csabs:kind/principle",
+      "definition": "An inclusion-minimal attribute set whose agreement identifies an entire row in every instance permitted by the declared functional dependencies.",
+      "notation": "Key_F(K) iff F⊨K→U ∧ ∀J⊊K: F⊭J→U",
+      "requiresConcept": [
+        "urn:csabs:concept/FunctionalDependency"
+      ],
+      "relatedConcept": [
+        "urn:csabs:concept/RelationalSchema",
+        "urn:csabs:concept/Map"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "axiomBasis": "Selected defining presentation: A candidate key is an inclusion-minimal superkey.",
+      "basisKind": "defined-structure",
+      "basisScope": "U is finite, possibly empty; F is a set of FDs over the fixed schema. Empty keys are allowed. Minimality uses proper subsets. No SQL primary-key selection or NULL convention is added.",
+      "source": [
+        "urn:csabs:source/ahv-database-model"
+      ],
+      "sourceLocator": "§11.2, p. 257, superkeys and keys before Definition 11.2.11",
+      "sourceNote": "Records the source key as a candidate key, with inclusion-minimal rather than minimum-cardinality meaning. It is not inferred solely from an observed instance.",
+      "provenanceKind": "adapted",
+      "reviewStatus": "editorial review of defining basis and selected laws, theorems and proof principles; no machine-checked proof",
+      "verificationObligation": [
+        "U is finite, possibly empty; F is a set of FDs over the fixed schema. Empty keys are allowed. Minimality uses proper subsets. No SQL primary-key selection or NULL convention is added."
+      ],
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "Relative to an FD theory F, K is a candidate key iff F⊨K→Attr and ∀J⊊K,F⊭J→Attr, where entailment quantifies over all finite instances satisfying F. Minimality is by inclusion, not minimum cardinality.",
+      "synonyms": [
+        "Minimal relational superkey"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/TotalOrder-basis-le"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/TotalOrder-basis-le",
+      "type": "Operation",
+      "name": "le",
+      "signature": "le : A×A→Prop",
+      "description": "Returns the total-order comparison proposition.",
+      "concept": "urn:csabs:concept/TotalOrder"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/option-none"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/option-none",
+      "type": "Operation",
+      "name": "None",
+      "signature": "None : Option(A)",
+      "description": "Constructs absence, distinct from every present value.",
+      "concept": "urn:csabs:concept/OptionType",
+      "source": [
+        "urn:csabs:source/awodey-types"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/OptionType-some"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/OptionType-some",
+      "type": "Operation",
+      "name": "some",
+      "signature": "Some : A→Option(A)",
+      "description": "Constructs a present value.",
+      "concept": "urn:csabs:concept/OptionType"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/option-case"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/option-case",
+      "type": "Operation",
+      "name": "optionCase",
+      "signature": "optionCase : C×(A→C)×Option(A)→C",
+      "description": "Returns the default value for None and applies a branch to a Some payload.",
+      "concept": "urn:csabs:concept/OptionType",
+      "source": [
+        "urn:csabs:source/awodey-types"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:axiom/option-case-none"
+    ],
+    "result": {
+      "id": "urn:csabs:axiom/option-case-none",
+      "type": "Axiom",
+      "name": "option-case-none",
+      "statement": "Case analysis of absence returns the default.",
+      "formalStatement": "optionCase(c,f,None)=c",
+      "assumptions": [
+        "Extensional total set-like types; all displayed functions total and correctly typed."
+      ],
+      "appliesTo": [
+        "urn:csabs:concept/OptionType"
+      ],
+      "dependsOn": [
+        "urn:csabs:operation/option-case",
+        "urn:csabs:operation/option-none"
+      ],
+      "source": [
+        "urn:csabs:source/awodey-types"
+      ],
+      "reviewStatus": "editorial-summary; not machine-proved",
+      "notationLanguage": "informal mathematical Unicode",
+      "ruleRole": "structure-law"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:axiom/option-case-some"
+    ],
+    "result": {
+      "id": "urn:csabs:axiom/option-case-some",
+      "type": "Axiom",
+      "name": "option-case-some",
+      "statement": "Case analysis of a present value applies the branch.",
+      "formalStatement": "optionCase(c,f,Some(a))=f(a)",
+      "assumptions": [
+        "Extensional total set-like types; all displayed functions total and correctly typed."
+      ],
+      "appliesTo": [
+        "urn:csabs:concept/OptionType"
+      ],
+      "dependsOn": [
+        "urn:csabs:operation/option-case"
+      ],
+      "source": [
+        "urn:csabs:source/awodey-types"
+      ],
+      "reviewStatus": "editorial-summary; not machine-proved",
+      "notationLanguage": "informal mathematical Unicode",
+      "ruleRole": "structure-law"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/EquivalenceRelation-basis-class"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/EquivalenceRelation-basis-class",
+      "type": "Operation",
+      "name": "class",
+      "signature": "class : A→𝒫(A)",
+      "description": "Returns the equivalence class [a]={x∈A:x~a}.",
+      "concept": "urn:csabs:concept/EquivalenceRelation"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:axiom/equivalence-transitive"
+    ],
+    "result": {
+      "id": "urn:csabs:axiom/equivalence-transitive",
+      "type": "Axiom",
+      "statement": "Relatedness composes transitively.",
+      "formalStatement": "∀a,b,c∈A: (a~b∧b~c)⇒a~c",
+      "appliesTo": [
+        "urn:csabs:concept/EquivalenceRelation"
+      ],
+      "reviewStatus": "editorial-summary; not machine-proved",
+      "notationLanguage": "informal mathematical Unicode",
+      "ruleRole": "structure-law",
+      "name": "equivalence-transitive",
+      "assumptions": [
+        "Use the linked concept’s explicit basis and carrier conventions."
+      ],
+      "provenanceStatus": "legacy-source-missing"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/function-identity"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/function-identity",
+      "type": "Operation",
+      "name": "identity",
+      "signature": "id_A : A → A; id_A(x)=x",
+      "description": "Maps each value to itself.",
+      "concept": "urn:csabs:concept/Function"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:concept/Relation"
+    ],
+    "result": {
+      "id": "urn:csabs:concept/Relation",
+      "type": "Concept",
+      "shortForm": "Relation",
+      "fullName": "Binary relation",
+      "category": [
+        "urn:csabs:category/foundations"
+      ],
+      "kind": "urn:csabs:kind/relation",
+      "definition": "A relation from A to B is a set of ordered pairs with first component in A and second in B; properties such as reflexivity or transitivity are optional constraints.",
+      "notation": "R ⊆ A × B; a R b iff (a,b) ∈ R.",
+      "relatedConcept": [
+        "urn:csabs:concept/Set",
+        "urn:csabs:concept/CartesianProduct",
+        "urn:csabs:concept/EquivalenceRelation"
+      ],
+      "coverageStatus": "basis-reviewed",
+      "requiresConcept": [],
+      "verificationObligation": [
+        "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
+      ],
+      "axiomBasis": "Selected presentation: A relation from A to B is a set of ordered pairs with first component in A and second in B; properties such as reflexivity or transitivity are optional constraints. Governing rules: A relation is a subset of its typed Cartesian product. Inverse reverses the ordered pairs. Relational composition existentially joins over the middle carrier.",
+      "basisKind": "defined-structure",
+      "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
+      "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
+      "provenanceStatus": "legacy-source-missing",
+      "formulationScope": "model",
+      "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
+      "mathematicalFormulation": "Rel(A,B)=A→B→Prop, equivalently ℘(A×B). R=S ⇔ ∀a∈A ∀b∈B, R(a,b)↔S(a,b). No totality, functionality or nonemptiness is imposed.",
+      "synonyms": [
+        "Two-place relation"
+      ]
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/HoareTriple-basis-holds"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/HoareTriple-basis-holds",
+      "type": "Operation",
+      "name": "holds",
+      "signature": "holds : Predicate×Command×Predicate→Prop",
+      "description": "Returns the partial-correctness assertion defined by terminating command executions.",
+      "concept": "urn:csabs:concept/HoareTriple"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:operation/TransitionSystem-post"
+    ],
+    "result": {
+      "id": "urn:csabs:operation/TransitionSystem-post",
+      "type": "Operation",
+      "name": "post",
+      "signature": "post : 𝒫(S)→𝒫(S)",
+      "description": "Returns all one-step successors of any state in the input subset.",
+      "concept": "urn:csabs:concept/TransitionSystem"
+    }
+  },
+  {
+    "command": [
+      "python3",
+      "/linuxdev/github/mathematical-abstractions/scripts/agent_query.py",
+      "node",
+      "urn:csabs:axiom/TotalOrder-transitive"
+    ],
+    "result": {
+      "id": "urn:csabs:axiom/TotalOrder-transitive",
+      "type": "Axiom",
+      "name": "transitive",
+      "statement": "The order is transitive.",
+      "formalStatement": "x≤y ∧ y≤z ⇒ x≤z",
+      "appliesTo": [
+        "urn:csabs:concept/TotalOrder"
+      ],
+      "assumptions": [
+        "All variables range over the carriers and semantic conventions specified in this concept."
+      ],
+      "ruleRole": "defining-rule",
+      "reviewStatus": "editorial-summary; not machine-proved",
+      "notationLanguage": "informal mathematical Unicode",
+      "provenanceStatus": "legacy-source-missing"
+    }
+  }
+]

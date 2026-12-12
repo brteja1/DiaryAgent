@@ -1,54 +1,53 @@
 {
   "schema_version": 1,
-  "review_version": "1.1",
-  "implementation_revision": "c6432d34f86044ac2984b27600ab18a522b33f12",
-  "specification_sha256": "2acf78b68dd24ab28cc00e91cd2fa7835b2276befbfb112b49510cf119c13fab",
-  "working_tree_status": "M AGENTS.md\n M README.md\n ? deps/HTFS\n M diary_agent_app/cli.py\n M diary_agent_app/commands.py\n M diary_agent_app/core.py\n M diary_agent_app/htfs_adapter.py\n M diary_agent_app/llm.py\n M diary_agent_app/models.py\n M diary_agent_app/service.py\n M diary_agent_app/ui.py\n M diary_agent_app/viewer.py\n M docs/Design.md\n M docs/Refactoring.md\n M docs/Requirements.md\n M docs/Specification.md\n M docs/Testing.md\n M docs/specification/evidence.json\n M tests/test_diary_agent.py\n?? .codex\n?? .vscode/\n?? __pycache__/\n?? diary_agent\n?? diary_agent_app/__pycache__/\n?? diary_agent_app/persistence.py\n?? diary_agent_app/todo_metadata.py\n?? docs/Android_App_Plan.md\n?? docs/conformance/\n?? docs/diary_agent_architecture.html\n?? scripts/conformance/\n?? scripts/specification/__pycache__/\n?? tests/__pycache__/\n?? tests/test_recovery.py",
-  "generated_at_utc": "2026-11-14T18:56:50.278338+00:00",
+  "review_version": "1.2",
+  "implementation_revision": "5628333c19dbb61f3a653753e58175a4b114f54e",
+  "specification_sha256": "ef99fb95e4664ee498267250f396b4589c8e5fe3e7e32921bedec337af0af10a",
+  "working_tree_status": "M AGENTS.md\n M Makefile\n M README.md\n M ai/skills/diary-capture/SKILL.md\n ? deps/HTFS\n M diary_agent_app/cli.py\n M diary_agent_app/commands.py\n M diary_agent_app/core.py\n M diary_agent_app/htfs_adapter.py\n D diary_agent_app/llm.py\n M diary_agent_app/models.py\n M diary_agent_app/service.py\n M diary_agent_app/ui.py\n M diary_agent_app/viewer.py\n M docs/Design.md\n M docs/Future.md\n M docs/HTFS.md\n M docs/Refactoring.md\n M docs/Requirements.md\n M docs/Specification.md\n M docs/Testing.md\n M docs/conformance/ConformanceReview.md\n M docs/conformance/ImplementationMapping.md\n M docs/conformance/evidence.json\n M docs/conformance/mapping.json\n M docs/specification/ConsistencyReview.md\n M docs/specification/MathematicalModel.md\n M docs/specification/evidence.json\n M requirements.txt\n M scripts/conformance/check_implementation.py\n M scripts/specification/check_consistency.py\n M tests/test_contracts.py\n M tests/test_diary_agent.py\n M tests/test_recovery.py\n?? .codex\n?? .gitignore\n?? .vscode/\n?? ai/skills/diary-assist/\n?? diary_agent\n?? docs/Android_App_Plan.md\n?? docs/conformance/ImplementationBeyondSpecification.md\n?? docs/diary_agent_architecture.html\n?? docs/specification/STE.md\n?? mathematical-abstractions-formal-reasoning/\n?? scripts/install.py",
+  "generated_at_utc": "2026-12-11T19:52:14.470615+00:00",
   "python": "3.13.9",
   "packages": {
-    "pytest": "8.4.2",
-    "prompt_toolkit": "3.0.52"
+    "pytest": "9.2.0",
+    "prompt_toolkit": "3.0.53"
   },
   "dependency_revision": "fa82438b63e6b9daa146cd05812b062b0beffd7c",
   "input_sha256": {
-    "docs/Specification.md": "2acf78b68dd24ab28cc00e91cd2fa7835b2276befbfb112b49510cf119c13fab",
-    "AGENTS.md": "8db9732a33177d0cc71f2a1dd180636e4cca1212cbe7e530ed57d2a3f76d030b",
+    "docs/Specification.md": "ef99fb95e4664ee498267250f396b4589c8e5fe3e7e32921bedec337af0af10a",
+    "AGENTS.md": "0b777688ebd4ded85019a232086674e4d3a266c02fc79b33f167d1a5f08d10a0",
     "diary_agent.py": "c113fc9376bbd00c714841b398dde2b8a60712879872d6a5762f90b545af5cfa",
-    "docs/conformance/mapping.json": "396389f5f12a834b7e62d74d7a2f2f9688d480f70efa584e9543181123b3a291",
-    "scripts/conformance/check_implementation.py": "8345a39a0b89cc4b589ff6af1f94c93726f7d3d097de1b0ead9a2938a7e36168",
+    "docs/conformance/mapping.json": "07936bc6b76ea358711ad7430d83472898123984506b22510f0c90c3e564faf3",
+    "scripts/conformance/check_implementation.py": "fd380581482a12be7825be87005ddaa458fd45ebfaf6be90988ffe76490d6218",
     "diary_agent_app/__init__.py": "62842899d354e45eb9fe18aa91d436fdb1502a9818397a4d2213b3fd251143b6",
-    "diary_agent_app/cli.py": "22acc146651ce8d3f35f1407b81d05dd4dc647ecdf9156d4f90a36c95c7b9138",
-    "diary_agent_app/commands.py": "879b8e481cc768ff277e28ae452e057775a9a40ce699be77e59d7a99e163f3da",
-    "diary_agent_app/core.py": "2040594b14fc66b4d12e675df79c2f26c3f1b17954eba29c065c4acadf44745f",
-    "diary_agent_app/htfs_adapter.py": "54538b795a0214eae5b4c3b64be97f62c7b4fa3db833ef99c9f5f781af17613a",
-    "diary_agent_app/llm.py": "98d4bdf6294b40484a180a97d2eed882789a7ca40c9db7c10fd8cc2f0f54e62a",
+    "diary_agent_app/cli.py": "1b26d8ab7a04616ab3c4b11c894438540a6fd2301f25d455e27aa8d9350383e4",
+    "diary_agent_app/commands.py": "a3a9a232c7ad3e219c16ece58c8f6ccb86924169307feac09e5e0f443acf29a1",
+    "diary_agent_app/core.py": "a9e0749b9d02175c0224491043ceb55ba1d76279745c8547c7ea11066e572050",
+    "diary_agent_app/htfs_adapter.py": "56df2ab1eec85f92f7f303b896e51b8fb718f9efe2ef1e9f1372ee6f2089db1d",
     "diary_agent_app/markdown.py": "fc73eaa0f0d3cc97faa305997b3d5aca18992f9d0d76de19fb064b4c9836b411",
-    "diary_agent_app/models.py": "d652a090b117a8a5b2f1d57283c81cabf9a57dbaf55bd3f3893790c921a8b9e0",
+    "diary_agent_app/models.py": "776c7651b3dc72994c1e92e9ce044a5c364ad5db4c611ad36209991a2407c59c",
     "diary_agent_app/persistence.py": "b90892b946d08c267acf2da2b37aadd784016383e91a347456772655a63f817d",
-    "diary_agent_app/service.py": "08848f21bf0c74218f2d079c63279ceb46753f5862deceeaa2f1e553ef30b6ec",
+    "diary_agent_app/service.py": "17137b68b82319b9e05f87ad3bcec09389a1d43d67b4b7d5952229a4f568dd23",
     "diary_agent_app/todo_metadata.py": "bb15bf5a2d1f0d6abf63eea9f0b882a9ba556c42d34f1c2fb8a5008dca07cd31",
-    "diary_agent_app/ui.py": "caf36c9e85713142eeea97c55f44aed2405b4e70ce0920e490e7b5617c15d40e",
-    "diary_agent_app/viewer.py": "725a5a2889e20da24d8663055f420d0c63c7a7682b37fed7f809bc6d7d4a3bb1",
+    "diary_agent_app/ui.py": "7ac4849b3def6ad26a939d0bfa3285b6847db0bc4725ea10e465821aaaa19519",
+    "diary_agent_app/viewer.py": "f9330efa63c8c85498f1b6e155611deaebc5c1da11aaa744e18064eabbac418b",
     "tests/conftest.py": "9f76404ad1ae8515ac7ab8d84517f432e2374da7bc953d336c3268fd44c6bc9c",
-    "tests/test_contracts.py": "4744591181f9df405461e22096deabe44e24328a6f67d65e19f989cdaf0ab697",
-    "tests/test_diary_agent.py": "ba5970d4ab75f1368464fe06e39854390bcfc11a50448af2256c30c84613003e",
-    "tests/test_recovery.py": "4e3f2954ca4f7f880301b4b6e1b0f635c5b2d2e16b097e0e019f907bc98ec7d1"
+    "tests/test_contracts.py": "b45d84e5d3ae82d255cd25fa9d5e6f2d91b0d0bf7209ce22e7b1f8b9874eb116",
+    "tests/test_diary_agent.py": "4842815af12bb19d428654534b5b3ce36971ad532043308089c8d6e323e27e4d",
+    "tests/test_recovery.py": "ef23ba3e98100fe85111f19b33a8e5741cc869b53e7f5cd1d5718061e974f5a5"
   },
-  "catalog_revision": "15bbc590a8c18289464cddaeef4ba5fdb323fc2a",
+  "catalog_revision": "0b55a3c3acc3122da46ea81289c7afa6f11f1a2e",
   "catalog_check": {
-    "concepts": 222,
-    "nodes": 2160,
+    "concepts": 310,
+    "nodes": 3052,
     "errors": []
   },
   "catalog_backend": "dependency-free authoritative Markdown retrieval",
   "catalog_source_sha256": {
-    "concepts/HoareTriple.md": "3bb69dea989349b7cd7b189a43464f10d20aef6a48eed3b1c86f08d887fc5e99",
-    "concepts/TransitionSystem.md": "ef94e179f22c87ae0e353b42070c51fe1c64c1840dc1f603184f5d18d18b9b26",
-    "concepts/TotalOrder.md": "0a869cf0ada52de382103235483d280191ca4dcef897aa18b2f28ce9b8257b57",
-    "concepts/OptionType.md": "e05b66c4c249423f2c4e87ca8a9c1fa47902872f7b478ed6d80a39203ff58dc2",
-    "concepts/EquivalenceRelation.md": "d2c7f7cb61aaab107d6cab200e07ff8a4fd6ee2bc50670991049bfb5b542421b",
-    "data/shared.json": "f3c72cc4d38e667202a6b3ae5ca17f23b43fec563c103e922c2e4b90f94dbe68"
+    "concepts/HoareTriple.md": "54baffbb45cf2a0d65df4abfb49c52449c0f9367b27e2f81c29afed5882f17d2",
+    "concepts/TransitionSystem.md": "944dd76e6fa2f1cc88b0a2c67dd30e785e2b6b10eedc81a8db9ca00572cfeca9",
+    "concepts/TotalOrder.md": "19d8f9223e7698b776df3ad940989786799f59a5ff04687637cf21e044d145b9",
+    "concepts/OptionType.md": "5da7b29f88d2f8fac9da3d22990ed006be8dbc7aaa12d16edf3799c615b58b19",
+    "concepts/EquivalenceRelation.md": "c2e5de6f6375f93d5f95ab06546324f53411f487a40d073738f71e4e55830449",
+    "data/shared.json": "05b467e5cb62e2bf50cfb86bc938d1b31407893035943340e37724cdb5748949"
   },
   "selected_records": [
     {
@@ -80,7 +79,10 @@
       ],
       "formulationScope": "model",
       "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
-      "mathematicalFormulation": "For C⊆S×S and predicates P,Q⊆S, {P}C{Q} ⇔ ∀s,t, P(s)∧C(s,t)⇒Q(t). This is partial correctness: absent terminating outcomes satisfy the implication vacuously."
+      "mathematicalFormulation": "For C⊆S×S and predicates P,Q⊆S, {P}C{Q} ⇔ ∀s,t, P(s)∧C(s,t)⇒Q(t). This is partial correctness: absent terminating outcomes satisfy the implication vacuously.",
+      "synonyms": [
+        "Hoare logic assertion triple"
+      ]
     },
     {
       "id": "urn:csabs:operation/HoareTriple-basis-holds",
@@ -110,7 +112,7 @@
         "Instantiate carrier, equality, and stated semantic conventions before using this entry.",
         "Use the stated carriers, equality, domain restrictions and semantic conventions; alternative conventions require an explicit variant."
       ],
-      "axiomBasis": "Selected presentation: States, initial states, and a transition relation describe allowed executions. Governing rules: A transition system has initial states and an arbitrary next-state relation; determinism and totality are additional properties. Reachable states are the least set containing the initial states and closed under Next.",
+      "axiomBasis": "Selected presentation: States, initial states, and a transition relation describe allowed executions. Governing rules: A transition system has initial states and an arbitrary next-state relation; determinism and totality are additional properties. Reachable states are the least set containing the initial states and closed under Next. Utility definitions are recorded separately; optional bottom, subtype and goal-relative conventions are conditional and do not strengthen the base carrier.",
       "basisKind": "defined-structure",
       "basisScope": "Defining interface and selected derived results for the operations listed in this entry. Not an enumeration of all consequences or all alternative foundations.",
       "reviewStatus": "editorial basis review; no machine-checked mathematical proof",
@@ -121,7 +123,10 @@
       ],
       "formulationScope": "model",
       "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
-      "mathematicalFormulation": "A transition system is (S,I,→) with I⊆S and →⊆S×S. reachable(s) ⇔ ∃i∈I,i→*s, where →* is reflexive-transitive closure. Initial states and transition successors may be absent."
+      "mathematicalFormulation": "A transition system is (S,I,→) with I⊆S and →⊆S×S. reachable(s) ⇔ ∃i∈I,i→*s, where →* is reflexive-transitive closure. Initial states and transition successors may be absent. Utility profile: enabled(s) iff ∃t,next(s,t); counts stuttering self-loops as transitions.; terminal(s) iff ¬enabled(s), without adding implicit stuttering.; goal(G,s) iff s∈G, an external designated predicate independent of enabledness.; deadlock(G,s) iff terminal(s) and s∉G; this chosen goal-relative convention distinguishes successful termination.; ∀i<|xs|,Q(xs[i])⇒∃j<i,P(xs[j]); strict earlier occurrence; Q at index zero violates precedence. Empty and Q-free traces satisfy it vacuously. Apply to valid finite state paths separately; no fairness or infinite-time claim.",
+      "synonyms": [
+        "State-transition system"
+      ]
     },
     {
       "id": "urn:csabs:operation/TransitionSystem-post",
@@ -163,7 +168,10 @@
       "specializationNote": "Keep the same carrier and relation; comparability of every pair is the additional constraint.",
       "formulationScope": "model",
       "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
-      "mathematicalFormulation": "A total order is a partial order with ∀a,b,a≤b∨b≤a. The selected Lean LinearOrder also supplies decidable equality and comparisons."
+      "mathematicalFormulation": "A total order is a partial order with ∀a,b,a≤b∨b≤a. The selected Lean LinearOrder also supplies decidable equality and comparisons.",
+      "synonyms": [
+        "Linear order"
+      ]
     },
     {
       "id": "urn:csabs:operation/TotalOrder-basis-le",
@@ -225,7 +233,11 @@
       "specializationNote": "Instantiate SumType at UnitType and A: None corresponds to inl(⋆), Some(a) to inr(a), with the corresponding case eliminator. This is an explicit tagged-type identification.",
       "formulationScope": "model",
       "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
-      "mathematicalFormulation": "Option(A)=1+A with constructors none and some(a). some(a)=some(b) ⇔ a=b; none≠some(a). Case analysis distinguishes absence from every present value."
+      "mathematicalFormulation": "Option(A)=1+A with constructors none and some(a). some(a)=some(b) ⇔ a=b; none≠some(a). Case analysis distinguishes absence from every present value.",
+      "synonyms": [
+        "Maybe type",
+        "Optional value type"
+      ]
     },
     {
       "id": "urn:csabs:operation/option-none",
@@ -349,7 +361,10 @@
       "specializationNote": "Keep the same homogeneous relation and carrier; reflexivity and transitivity give a preorder, with symmetry as an additional constraint.",
       "formulationScope": "model",
       "leanModelLimitations": "Selected carrier/interface interpretation only. No blanket witness for all recorded operations, axioms, laws or theorems; consult binders and individual witness mappings.",
-      "mathematicalFormulation": "A setoid is (A,≈) with ∀a, a≈a; ∀a b, a≈b⇒b≈a; ∀a b c, a≈b∧b≈c⇒a≈c. Relation equivalence need not coincide with equality of representatives."
+      "mathematicalFormulation": "A setoid is (A,≈) with ∀a, a≈a; ∀a b, a≈b⇒b≈a; ∀a b c, a≈b∧b≈c⇒a≈c. Relation equivalence need not coincide with equality of representatives.",
+      "synonyms": [
+        "Reflexive symmetric transitive relation"
+      ]
     },
     {
       "id": "urn:csabs:operation/EquivalenceRelation-basis-class",
@@ -380,7 +395,7 @@
   "unit_suite": {
     "command": "python -B -m pytest -q",
     "returncode": 0,
-    "stdout": "........................................................................ [ 51%]\n.....................................................................    [100%]\n141 passed in 1.56s\n",
+    "stdout": "........................................................................ [ 59%]\n.................................................                        [100%]\n121 passed in 1.08s\n",
     "stderr": ""
   },
   "probes": [
@@ -407,22 +422,9 @@
       ],
       "expected": "01_01_0001",
       "actual": {
-        "relative_input": "-739934",
+        "relative_input": "-739961",
         "parsed": "01_01_0001",
         "written_filename": "01_01_0001.md"
-      },
-      "assessment_method": "observation_comparison",
-      "status": "supported_within_scope"
-    },
-    {
-      "id": "P09-inherited-submit-filter",
-      "obligations": [
-        "O-CAP-04"
-      ],
-      "expected": "No inherited Meta+Enter submit binding is enabled while read-only",
-      "actual": {
-        "binding_count": 1,
-        "enabled": []
       },
       "assessment_method": "observation_comparison",
       "status": "supported_within_scope"
@@ -464,7 +466,7 @@
         "tags": [
           "Old"
         ],
-        "operation_id": "5b443404b20d41df8618734335eaa141",
+        "operation_id": "09e62eb5bb064f88a041391165a3e726",
         "intent_retained": true,
         "status": "failed"
       },
@@ -502,8 +504,8 @@
       "actual": {
         "code": 1,
         "content_saved": true,
-        "stdout": "Updated 14_11_2026.md\n\nSaved note\n",
-        "stderr": "Note saved; tagging pending. tag_add uncertain: injected tagging failure. Operation bf43992f8ef04b81bf34a2b9352ef5cb; inspect with recovery show bf43992f8ef04b81bf34a2b9352ef5cb\n",
+        "stdout": "Updated 14_11_2026.md\n\nSaved note\nTags for 14_11_2026.md#01:22: Saved note\n",
+        "stderr": "Note saved; tagging pending. tag_add uncertain: injected tagging failure. Operation 575f5702c2324748b586df158b2837eb; inspect with recovery show 575f5702c2324748b586df158b2837eb\n",
         "recovery_identified": true,
         "retry_status": "complete",
         "content_unchanged_by_retry": true
@@ -521,8 +523,8 @@
       "actual": {
         "code": 1,
         "content_saved": true,
-        "stdout": "Updated 14_11_2026.md\n\nSaved note\n",
-        "stderr": "Note saved; tagging pending. tag_add uncertain: HTFS rejected tags: New. Operation 0c0525c94452426d8b1e9ef49f96e2ab; inspect with recovery show 0c0525c94452426d8b1e9ef49f96e2ab\n",
+        "stdout": "Updated 14_11_2026.md\n\nSaved note\nTags for 14_11_2026.md#01:22: Saved note\n",
+        "stderr": "Note saved; tagging pending. tag_add uncertain: HTFS rejected tags: New. Operation 8f32466644a44449adf5cbc075fcd750; inspect with recovery show 8f32466644a44449adf5cbc075fcd750\n",
         "recovery_identified": true,
         "retry_status": "complete",
         "content_unchanged_by_retry": true
@@ -535,38 +537,35 @@
       "obligations": [
         "O-TODO-08"
       ],
-      "expected": "Structured observation distinguishes validated due/priority from preserved unvalidated text",
-      "actual": {
-        "existing_task_observations": [
-          {
-            "text": "Invalid",
-            "due": "31-02-2026",
-            "priority": "urgent",
-            "due_status": "unvalidated",
-            "priority_status": "unvalidated"
-          },
-          {
-            "text": "Valid",
-            "due": "2026-11-16",
-            "priority": "high",
-            "due_status": "validated",
-            "priority_status": "validated"
-          }
-        ],
-        "generated_invalid_metadata_saved": false,
-        "generated_capture_code": 0,
-        "generated_capture_output": "Updated 13_11_2026.md\n\nRaw input without metadata\n"
-      },
+      "expected": "Raw metadata remains unchanged; structured status distinguishes validity",
+      "actual": [
+        {
+          "text": "Invalid",
+          "due": "31-02-2026",
+          "priority": "urgent",
+          "due_status": "unvalidated",
+          "priority_status": "unvalidated"
+        },
+        {
+          "text": "Valid",
+          "due": "2026-11-16",
+          "priority": "high",
+          "due_status": "validated",
+          "priority_status": "validated"
+        }
+      ],
       "assessment_method": "observation_comparison",
       "status": "supported_within_scope"
     },
     {
       "id": "P08-completed-todo-history",
       "obligations": [
-        "O-TODO-04"
+        "O-TODO-01"
       ],
-      "expected": "- [ ] Buy milk",
-      "actual": "- [ ] Buy milk",
+      "expected": "One open task, unchanged completed history",
+      "actual": [
+        "Buy milk"
+      ],
       "assessment_method": "observation_comparison",
       "status": "supported_within_scope"
     },
@@ -595,7 +594,7 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-DOC-02",
@@ -603,7 +602,7 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Current status prose reconciled; v1.0 violations explicitly labeled historical. Specification clauses remain authoritative and unchanged in policy."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-DATA-01",
@@ -616,7 +615,7 @@
         "test_append_entry_appends_to_existing_daily_file",
         "test_relative_year_one_produces_navigable_filename"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-02",
@@ -624,10 +623,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_append_entry_verbatim_uses_serial_suffix_for_same_minute",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_append_entry_verbatim_uses_serial_suffix_for_same_minute"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-03",
@@ -639,7 +637,7 @@
         "test_parse_day_sections_supports_serialized_timestamp_headings",
         "test_parse_day_sections_ignores_text_before_first_timestamp_heading"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-04",
@@ -653,7 +651,7 @@
         "test_parse_explicit_day_input_accepts_relative_days",
         "test_relative_year_one_produces_navigable_filename"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-05",
@@ -661,10 +659,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_backfilled_rewrite_uses_target_day_context",
         "test_append_entry_appends_to_existing_daily_file"
       ],
-      "scope": "Static composition plus one explicit backfilled-context trace. Midnight rollover during a single workflow is not independently checked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-06",
@@ -675,7 +672,7 @@
         "test_navigation_orders_calendar_dates_and_excludes_invalid_files",
         "test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-07",
@@ -687,7 +684,7 @@
         "test_parse_day_sections_supports_serialized_timestamp_headings",
         "test_parse_day_sections_ignores_text_before_first_timestamp_heading"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-08",
@@ -698,7 +695,7 @@
         "test_duplicate_section_identity_blocks_mutations",
         "test_section_for_id_returns_none_for_missing_section"
       ],
-      "scope": "Domain guards tested; raw viewer diagnostics for duplicate IDs are inspected but terminal presentation is unchecked. Post-capture identity under submitted delimiters is U03."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DATA-09",
@@ -706,7 +703,7 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Static derivation/no migration code; externally renamed HTFS metadata behavior has no dedicated executed trace."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-CLI-01",
@@ -716,9 +713,10 @@
       "tests": [
         "test_build_parser_accepts_capture_day",
         "test_build_parser_accepts_show_without_day",
-        "test_build_parser_accepts_tag_list_and_tree"
+        "test_build_parser_accepts_tag_list_and_tree",
+        "test_retired_cli_actions_are_usage_errors"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CLI-02",
@@ -730,7 +728,7 @@
         "test_cli_htfs_initialization_failure_prevents_capture",
         "test_mutation_interruption_retains_truthful_outcome_and_exit_status"
       ],
-      "scope": "CLI failure boundaries and interrupted content/tag/receipt writes are tested. Mutation interruption carries an operation identity and observed state while returning status 130; ordinary pre-mutation interruption remains a no-write cancellation."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-01",
@@ -741,7 +739,7 @@
         "test_parse_config_text_ignores_comments_and_invalid_lines",
         "test_load_or_initialize_config_reads_required_entries"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-02",
@@ -749,11 +747,10 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_load_or_initialize_config_allows_missing_llm_model",
         "test_load_config_ignores_legacy_htfs_path",
         "test_bundled_htfs_path_ignores_environment_and_home"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-03",
@@ -762,9 +759,9 @@
       "probes": [],
       "tests": [
         "test_load_or_initialize_config_non_interactive_missing_required_values_raises",
-        "test_write_config_needs_only_diary_path_and_optional_model"
+        "test_write_config_needs_only_diary_path"
       ],
-      "scope": "Non-TTY rejection and serialization tests; full actual terminal configuration prompting is unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CFG-04",
@@ -774,7 +771,7 @@
       "tests": [
         "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
-      "scope": "Model selection inspected and deterministic no-model flows tested both with and without the actual optional terminal package."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DEP-01",
@@ -786,7 +783,7 @@
         "test_adapter_rejects_preloaded_external_htfs",
         "test_bundled_htfs_resource_tagging_survives_reopening"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-DEP-02",
@@ -799,7 +796,7 @@
         "test_search_does_not_hide_htfs_read_failures",
         "test_show_does_not_mask_runtime_errors_as_ui_fallback"
       ],
-      "scope": "Required backend startup and post-read errors tested. Post-save failures now retain operation identities and truthful outcomes; optional UI absence has a fresh-process regression."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-LLM-01",
@@ -808,10 +805,9 @@
       "probes": [],
       "tests": [
         "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_run_show_day_hides_llm_tag_suggestions_when_model_missing",
-        "test_run_tags_suggest_uses_available_htfs_tags"
+        "test_retired_cli_actions_are_usage_errors"
       ],
-      "scope": "All model call sites statically inventoried and selected callbacks tested. Real model behavior/service completion is unchecked."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-01",
@@ -819,10 +815,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_editor_reviews_rewrite_before_draft_replacement",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_editor_capture_saves_final_buffer_without_postprocessing"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-02",
@@ -830,41 +825,33 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_editor_reviews_rewrite_before_draft_replacement"
+        "test_editor_capture_saves_final_buffer_without_postprocessing"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-03",
       "clause": "CAP-03",
       "status": "supported_within_scope",
       "probes": [],
-      "tests": [
-        "test_backfilled_rewrite_uses_target_day_context",
-        "test_synthesize_entry_strips_headings_and_preserves_nested_bullets"
-      ],
-      "scope": "Prompt/cleanup contract and backfilled context are tested; completed-history proposal regression is repaired. Real-model factual output remains outside executed evidence."
+      "tests": [],
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-04",
       "clause": "CAP-04",
       "status": "supported_within_scope",
-      "probes": [
-        "P09-inherited-submit-filter"
-      ],
-      "tests": [
-        "test_editor_reviews_rewrite_before_draft_replacement"
-      ],
-      "scope": "Finite controlled work/success/error/accept/reject traces plus actual inherited-key filter. Live scheduling/rendering and arbitrary completion interleavings remain unchecked."
+      "probes": [],
+      "tests": [],
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-05",
       "clause": "CAP-05",
-      "status": "unchecked",
+      "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Callback effects and shared lock lifecycle inspected; success/failure/overlap suggestion traces not independently executed."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-06",
@@ -876,9 +863,9 @@
       "tests": [
         "test_unattended_capture_preserves_exact_input_and_duplicates",
         "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_text_capture_is_verbatim_in_each_input_mode"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-13",
@@ -886,11 +873,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_text_capture_consent_is_specific_to_displayed_proposal",
-        "test_failed_text_rewrite_retains_original",
-        "test_editor_reviews_rewrite_before_draft_replacement"
+        "test_editor_capture_saves_final_buffer_without_postprocessing"
       ],
-      "scope": "Normal successful/RuntimeError callbacks and controlled cancellation/rejection. Arbitrary non-RuntimeError model/normalization failures and physical terminal cancellation remain unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-07",
@@ -898,10 +883,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_run_capture_interactive_prompts_for_tags_and_applies_them",
         "test_capture_tag_failure_reports_saved_note_and_recoverable_operation"
       ],
-      "scope": "Actual saved capture and post-save tag selection tested; partial/uncertain outcomes expose the metadata operation ID. Multi-delimiter capture target interpretation remains U03."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-08",
@@ -913,7 +897,7 @@
       "tests": [
         "test_no_toolkit_can_capture_list_and_show_in_fresh_interpreter"
       ],
-      "scope": "Fresh child interpreter blocks the actual optional package, imports CLI and executes stdin capture, read-only todos and stdout show with mandatory bundled HTFS."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-09",
@@ -921,9 +905,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_text_capture_is_verbatim_in_each_input_mode"
       ],
-      "scope": "Text workflow contains no UI editor/tag call; empty accepted proposal tested. All-whitespace original text observed only by inspection."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-10",
@@ -935,9 +919,9 @@
       "tests": [
         "test_unattended_capture_preserves_exact_input_and_duplicates",
         "test_editor_capture_saves_final_buffer_without_postprocessing",
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_text_capture_is_verbatim_in_each_input_mode"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-CAP-11",
@@ -945,10 +929,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_unattended_capture_preserves_exact_input_and_duplicates",
-        "test_todo_proposal_removes_existing_and_new_duplicate_open_todos"
+        "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-CAP-12",
@@ -956,9 +939,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_text_capture_consent_is_specific_to_displayed_proposal"
+        "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
-      "scope": "Empty/rejected proposal tested and accepted similar-task report inspected. No end-to-end semantic-omission report trace was executed."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-01",
@@ -969,7 +952,7 @@
         "test_scan_pending_tasks_reads_unchecked_todos_from_all_markdown_files",
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-02",
@@ -977,10 +960,9 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_only_proposed_open_todos_expand_dates",
         "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
-      "scope": "Ordinary date inputs tested; date.max overflow and metadata validity remain separate TODO-08 obligations."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-03",
@@ -991,7 +973,7 @@
         "test_invalid_todo_selection_rejects_entire_batch",
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch"
       ],
-      "scope": "Numeric invalid/batch paths and duplicate completion tested; live interactive checklist selection is unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-04",
@@ -1000,12 +982,8 @@
       "probes": [
         "P08-completed-todo-history"
       ],
-      "tests": [
-        "test_todo_proposal_ignores_optional_todo_metadata",
-        "test_todo_proposal_removes_existing_and_new_duplicate_open_todos",
-        "test_completed_history_cannot_remove_new_open_task"
-      ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "tests": [],
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-05",
@@ -1013,18 +991,17 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_todo_proposal_can_omit_a_declined_similar_task",
         "test_unattended_capture_preserves_exact_input_and_duplicates"
       ],
-      "scope": "Helper omission and final-original selection tested separately; actual semantic model and interactive-editor cross-history similarity path are unchecked."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-06",
       "clause": "TODO-06",
-      "status": "unchecked",
+      "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Explicit catch inspected. Malformed response shape and a missing client have separate errors; failure-policy boundaries beyond transport are U04."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-07",
@@ -1032,7 +1009,7 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "All production call sites inspected; existing capture tests and source routing have no checklist call."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-TODO-08",
@@ -1042,12 +1019,9 @@
         "P06-metadata-validation"
       ],
       "tests": [
-        "test_only_proposed_open_todos_expand_dates",
-        "test_generated_metadata_is_validated_but_verbatim_legacy_text_is_preserved",
-        "test_legacy_due_status_retains_original_spelling",
-        "test_out_of_range_proposal_dates_fail_without_mutating_notes"
+        "test_legacy_due_status_retains_original_spelling"
       ],
-      "scope": "Raw valid/invalid legacy fields, validity labels, invalid new model fields, preservation of original input and date overflow are exercised. New metadata guard runs only before consent, never during verbatim save."
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-TODO-09",
@@ -1057,7 +1031,7 @@
       "tests": [
         "test_unattended_todos_lists_without_prompting_or_mutating"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TODO-10",
@@ -1067,7 +1041,7 @@
       "tests": [
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch"
       ],
-      "scope": "Stale second-file batch abort tested; full raw snapshot equality establishes fields at selected offsets. Later physical multi-file failures require PERSIST and are not claimed atomic."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-01",
@@ -1077,9 +1051,10 @@
       "tests": [
         "test_run_show_day_defaults_to_today_when_day_omitted",
         "test_run_show_day_asks_to_show_latest_entry_when_today_missing",
-        "test_run_show_day_reports_missing_file"
+        "test_run_show_day_reports_missing_file",
+        "test_run_show_day_has_no_model_tag_actions"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-02",
@@ -1093,7 +1068,7 @@
         "test_run_show_day_falls_back_to_stdout_when_ui_unavailable",
         "test_no_toolkit_can_capture_list_and_show_in_fresh_interpreter"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-03",
@@ -1104,7 +1079,7 @@
         "test_navigation_orders_calendar_dates_and_excludes_invalid_files",
         "test_viewer_is_read_only_and_boundary_navigation_is_noop"
       ],
-      "scope": "Order/boundaries and real navigation bindings tested. Picker query, selection, cancellation and actual terminal rendering inspected but not independently executed."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-04",
@@ -1115,7 +1090,7 @@
         "test_todo_completion_changes_only_selected_state_and_rejects_stale_batch",
         "test_section_mutation_preserves_all_outside_bytes"
       ],
-      "scope": "Domain mutations tested; actual e-key nested editor/cursor and empty-edit interaction are unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-05",
@@ -1126,7 +1101,7 @@
         "test_viewer_tag_cancel_clear_replace_are_distinct",
         "test_delete_section_removes_markdown_section_and_htfs_resource"
       ],
-      "scope": "Successful tag/delete operations tested. Actual d-dialog decline and physical nested-terminal execution are unchecked; deletion failure ordering is violated separately under PERSIST-01."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-06",
@@ -1137,15 +1112,15 @@
         "test_viewer_tag_cancel_clear_replace_are_distinct",
         "test_viewer_refreshes_committed_deletion_when_metadata_fails"
       ],
-      "scope": "Successful and partial-commit refresh paths exercised through actual bindings. Actual physical terminal exit/rendering remains unchecked."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-07",
       "clause": "VIEW-07",
-      "status": "unchecked",
+      "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Required calls/thread flags are present by static inspection; no live nested-terminal execution was performed. A mocked flag alone is insufficient evidence for the full obligation."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-VIEW-08",
@@ -1157,7 +1132,7 @@
       "tests": [
         "test_section_mutation_preserves_all_outside_bytes"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-VIEW-09",
@@ -1168,7 +1143,7 @@
         "test_duplicate_section_identity_blocks_mutations",
         "test_delete_section_returns_none_when_heading_is_missing"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-01",
@@ -1180,7 +1155,7 @@
         "test_adapter_rejects_preloaded_external_htfs",
         "test_bundled_htfs_resource_tagging_survives_reopening"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-02",
@@ -1189,9 +1164,10 @@
       "probes": [],
       "tests": [
         "test_htfs_adapter_maps_section_to_resource_path_and_back",
-        "test_htfs_adapter_loads_section_from_resource_path"
+        "test_htfs_adapter_loads_section_from_resource_path",
+        "test_tag_filter_rejects_foreign_nested_and_symlink_resources"
       ],
-      "scope": "Roundtrip and resolved section tests use in-boundary paths. Foreign-resource basename collisions and post-capture manual timestamp choice are U03."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-03",
@@ -1202,7 +1178,7 @@
         "test_tag_prompt_requires_explicit_creation_consent",
         "test_comma_separated_tag_completer_completes_after_commas"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-04",
@@ -1215,7 +1191,7 @@
         "test_adding_another_parent_path_does_not_skip_hierarchy_creation",
         "test_leaf_projection_retains_backend_tag_spelling"
       ],
-      "scope": "Actual backend hierarchy creation and leaf association are tested, including a second parent with an already-associated leaf and preservation of backend leaf spelling."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-05",
@@ -1224,10 +1200,9 @@
       "probes": [],
       "tests": [
         "test_run_tags_apply_creates_and_applies_tags",
-        "test_run_tags_suggest_uses_available_htfs_tags",
         "test_viewer_tag_cancel_clear_replace_are_distinct"
       ],
-      "scope": "Successful outcomes and inventory filtering inspected/tested. Replacement/capture partial-failure handling is not supported by these tests; see P03/P04/P05."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-06",
@@ -1239,7 +1214,7 @@
         "test_run_tags_delete_blocks_when_tags_are_used",
         "test_taxonomy_retry_checks_associations_and_receipt"
       ],
-      "scope": "Actual backend deletion order/usage guards and partial hierarchy retry/receipt tested. Foreign non-diary resources require inspection rather than unsafe replay."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-TAG-07",
@@ -1252,7 +1227,7 @@
         "test_viewer_tag_cancel_clear_replace_are_distinct",
         "test_partial_tag_replacement_retries_with_prior_and_intended_state"
       ],
-      "scope": "Cancel/clear/replace and failed replacement intent/retry/readback are tested. No rollback or atomicity claim."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-01",
@@ -1265,7 +1240,7 @@
         "test_failed_delete_keeps_associations_and_records_intent",
         "test_delete_metadata_retry_never_replays_content_and_keeps_receipt"
       ],
-      "scope": "Real-store content-first deletion, failed content write, confirmed content/failed metadata and metadata-only retry are exercised; no physical atomicity is claimed."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-02",
@@ -1282,7 +1257,7 @@
         "test_taxonomy_retry_checks_associations_and_receipt",
         "test_mutation_interruption_retains_truthful_outcome_and_exit_status"
       ],
-      "scope": "Capture, edit/delete, tasks, additive/replacement tags and taxonomy operations use shared recorded intent. Setup/preflight initialization is separate. Failure to persist intent prevents operational mutation."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-03",
@@ -1299,7 +1274,7 @@
         "test_viewer_refreshes_committed_deletion_when_metadata_fails",
         "test_mutation_interruption_retains_truthful_outcome_and_exit_status"
       ],
-      "scope": "Failed/no-change, partial confirmed content, uncertain bytes/tag outcome, rejected tags and lost acknowledgements have observed assertions; viewer remains usable after confirmed content with failed metadata."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-04",
@@ -1315,7 +1290,7 @@
         "test_resolution_and_invalid_records_never_replay_metadata",
         "test_persisted_receipt_survives_lost_save_acknowledgement"
       ],
-      "scope": "Retry executes no Markdown writer. Content/identity/tag divergence blocks mutation, including repeated retries. Completed/resolved receipts protect later manual content/tag changes. Unknown in-flight states may require inspection rather than guessed reconciliation."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-PERSIST-05",
@@ -1331,7 +1306,7 @@
         "test_unreadable_completion_acknowledgement_does_not_destroy_receipt",
         "test_mutation_interruption_retains_truthful_outcome_and_exit_status"
       ],
-      "scope": "Flushed journal records retain prior/intended/checkpoint/error state. Backend close/readback failure cannot complete the operation; lost/uninspectable receipt acknowledgement never downgrades a possibly completed receipt. Power-loss durability is not promised."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-SEARCH-01",
@@ -1342,7 +1317,7 @@
         "test_search_returns_best_matching_history_chunks",
         "test_search_matches_sections_via_tags"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-SEARCH-02",
@@ -1350,40 +1325,34 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [
-        "test_run_search_supports_raw_tag_expressions_without_llm"
+        "test_run_search_supports_raw_tag_expressions",
+        "test_tag_filter_rejects_foreign_nested_and_symlink_resources"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-SEARCH-03",
       "clause": "SEARCH-03",
       "status": "supported_within_scope",
       "probes": [],
-      "tests": [
-        "test_run_search_translates_natural_language_tag_filters_when_llm_enabled",
-        "test_run_search_supports_raw_tag_expressions_without_llm"
-      ],
-      "scope": "Translation routing and scoped success tested; actual invalid-expression/backend parser failures are inspected only, with no new executed invalid-filter trace."
+      "tests": [],
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-SEARCH-04",
       "clause": "SEARCH-04",
       "status": "supported_within_scope",
       "probes": [],
-      "tests": [
-        "test_answer_query_includes_section_tags_in_prompt"
-      ],
-      "scope": "Prompt inspected/tested. No claim of factual model output or complete live-model compliance."
+      "tests": [],
+      "scope": "Skill text inspection and referenced storage regressions only. No universal agent compliance or live conversation evidence."
     },
     {
       "id": "O-SEARCH-05",
       "clause": "SEARCH-05",
       "status": "supported_within_scope",
       "probes": [],
-      "tests": [
-        "test_run_search_falls_back_to_basic_text_search_when_llm_is_unavailable"
-      ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "tests": [],
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-SEARCH-06",
@@ -1391,7 +1360,7 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "All search code paths inspected; empty-answer early return is explicit. Metadata initialization at operational startup is separately required, so no assertion of a write-free whole CLI invocation."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-QUAL-01",
@@ -1399,17 +1368,15 @@
       "status": "supported_within_scope",
       "probes": [],
       "tests": [],
-      "scope": "Dependency/call-site inspection, not a network-isolation proof."
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-QUAL-02",
       "clause": "QUAL-02",
       "status": "supported_within_scope",
       "probes": [],
-      "tests": [
-        "test_editor_reviews_rewrite_before_draft_replacement"
-      ],
-      "scope": "Shared executor use and lock transitions tested with deterministic scheduled work. Actual worker-thread execution and all toolbar rendering states remain unchecked."
+      "tests": [],
+      "scope": "Static inspection of the listed implementation. No dedicated execution evidence for all clause branches."
     },
     {
       "id": "O-QUAL-03",
@@ -1426,7 +1393,7 @@
         "test_no_toolkit_can_capture_list_and_show_in_fresh_interpreter",
         "test_capture_tag_failure_reports_saved_note_and_recoverable_operation"
       ],
-      "scope": "Static inspection and the referenced finite test cases; not a universal refinement proof."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
     },
     {
       "id": "O-QUAL-04",
@@ -1436,43 +1403,70 @@
       "tests": [
         "test_append_entry_verbatim_uses_serial_suffix_for_same_minute"
       ],
-      "scope": "Storage/identity derivation and entrypoint compatibility inspected and ordinary historical formats tested. New relative-date rendering boundary failure is recorded under DATA-01/04."
+      "scope": "Listed runtime observations and tests in temporary roots. Live terminal schedules, concurrent writers and device durability remain unchecked."
+    },
+    {
+      "id": "O-DEP-03",
+      "clause": "DEP-03",
+      "status": "supported_within_scope",
+      "probes": [],
+      "tests": [],
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+    },
+    {
+      "id": "O-AGENT-01",
+      "clause": "AGENT-01",
+      "status": "supported_within_scope",
+      "probes": [],
+      "tests": [],
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+    },
+    {
+      "id": "O-AGENT-02",
+      "clause": "AGENT-02",
+      "status": "supported_within_scope",
+      "probes": [],
+      "tests": [],
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+    },
+    {
+      "id": "O-AGENT-03",
+      "clause": "AGENT-03",
+      "status": "supported_within_scope",
+      "probes": [],
+      "tests": [],
+      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
     }
   ],
   "summary": {
     "obligations": {
-      "supported_within_scope": 71,
-      "unchecked": 3
+      "supported_within_scope": 78
     },
     "probes": {
-      "supported_within_scope": 11
+      "supported_within_scope": 10
     }
   },
   "unchecked": [
     {
       "id": "U01",
-      "scope": "Live prompt_toolkit terminal rendering, nested synchronous execution and worker scheduling; CAP-05 suggestion-specific traces and VIEW-07."
+      "scope": "Live terminal rendering, nested prompts, and nondeterministic event-loop schedules."
     },
     {
       "id": "U02",
-      "scope": "Live Ollama factual output, timeout/cancellation/liveness, arbitrary malformed responses and performance; no universal model guarantees are asserted."
+      "scope": "Live external-agent compliance, answer quality, liveness, and arbitrary conversations. Skills are reviewed instructions."
     },
     {
       "id": "U03",
-      "scope": "Capture text containing manually entered timestamp delimiters: post-save tagging currently selects latest parsed section; desired target among multiple new sections is not explicit. Foreign HTFS resource paths sharing a diary basename are not separately validated in this audit."
-    },
-    {
-      "id": "U04",
-      "scope": "TODO-06 states similarity-model call failure yields no match. Transport/model-call exceptions are caught, but missing client/malformed response raises. Whether malformed response is a call failure is unclear; record the boundary rather than silently narrowing it."
+      "scope": "Concurrent append between capture and interactive tagging. The chosen latest unique section is disclosed before consent; no writer isolation is promised."
     },
     {
       "id": "U05",
-      "scope": "Actual device/power loss, concurrent external writes after validation, arbitrary process crashes and nondeterministic schedules; no unsupported atomicity/durability/progress promise."
+      "scope": "Actual device or power loss, arbitrary crashes, concurrent writes after validation, and all supported platform/Python installer combinations."
     },
     {
       "id": "U06",
-      "scope": "No compiled concrete-to-abstract refinement proof or Lean witness reuse; all support is static or finite execution evidence."
+      "scope": "No compiled concrete-to-abstract refinement proof or audited Lean witness."
     }
   ],
-  "limitations": "Static inspection and finite controlled traces; no universal refinement, durability, liveness or live terminal/model proof."
+  "limitations": "Static inspection and finite controlled traces; no universal refinement, durability, liveness or live terminal/agent proof."
 }

@@ -38,14 +38,16 @@ class HTFSAdapter:
         return f"{section.file_path.resolve()}#{section.heading}"
 
     def section_id_from_resource_path(self, resource_path: str) -> str | None:
-        path_text = str(Path(resource_path.split("#", 1)[0]).resolve())
-        file_name = Path(path_text).name
         if "#" not in resource_path:
             return None
-        _, heading = resource_path.rsplit("#", 1)
-        if not heading:
+        path_text, heading = resource_path.rsplit("#", 1)
+        path = Path(path_text)
+        if not path.is_absolute() or not heading:
             return None
-        return f"{file_name}#{heading}"
+        path = path.resolve()
+        if path.parent != self.boundary.resolve() or path.suffix != ".md":
+            return None
+        return f"{path.name}#{heading}"
 
     def load_section_by_resource_path(
         self, agent, resource_path: str

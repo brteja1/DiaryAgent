@@ -1,18 +1,19 @@
-PYTHON ?= python
-PYTEST ?= pytest
+PYTHON ?= python3
 .DEFAULT_GOAL := test
 
-.PHONY: submodules deps test clean
+.PHONY: submodules deps check-install test clean
 
 submodules:
 	git submodule update --init --recursive
 
-deps: submodules
-	$(PYTHON) -m pip install -r requirements.txt
+deps:
+	$(PYTHON) scripts/install.py
+
+check-install:
+	$(PYTHON) scripts/install.py --check
 
 test:
-	$(PYTEST) -q
+	.venv/bin/python -m pytest -q
 
 clean:
-	find . -type d \( -name .git -o -name deps \) -prune -o -type d \( -name __pycache__ -o -name .pytest_cache \) -prune -exec rm -rf {} +
-	find . -type d \( -name .git -o -name deps \) -prune -o -type f \( -name '*.pyc' -o -name '*.pyo' \) -exec rm -f {} +
+	find diary_agent_app tests scripts -type d -name __pycache__ -prune -exec rm -rf {} +

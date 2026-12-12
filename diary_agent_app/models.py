@@ -39,16 +39,11 @@ class PendingTask:
         return " ".join(parts)
 
 
-@dataclass(frozen=True)
-class SimilarTodoMatch:
-    candidate_text: str
-    existing_task: PendingTask
 
 
 @dataclass(frozen=True)
 class AppConfig:
     diary_dir: Path
-    llm_model: str | None
 
 
 @dataclass(frozen=True)

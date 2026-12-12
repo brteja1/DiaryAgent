@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "name": "Diary Agent external skills and specification review",
+  "dependencyGraphComplete": false,
+  "decisions": [],
+  "artifacts": [
+    {
+      "id": "review",
+      "path": "review.md",
+      "role": "requirement"
+    },
+    {
+      "id": "snapshot",
+      "path": "snapshot.json",
+      "role": "implementation"
+    },
+    {
+      "id": "checks",
+      "path": "checks.py",
+      "role": "checker"
+    },
+    {
+      "id": "catalog",
+      "path": "catalog-lookup.json",
+      "role": "environment"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "statement": "Remove built-in model behavior and dependencies; use external agent skills.",
+      "origin": "human",
+      "source": "review",
+      "locator": "User authority and Guarantee comparison",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "implementing agent interpreting explicit user instructions",
+        "rationale": "Explicit user requests recorded in the task; no independent stakeholder validation of this interpretation."
+      }
+    },
+    {
+      "id": "R2",
+      "statement": "Keep storage safety while repairing repository inconsistencies and installation.",
+      "origin": "human",
+      "source": "review",
+      "locator": "User authority and Guarantee comparison",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "implementing agent interpreting explicit user instructions",
+        "rationale": "Explicit user requests recorded in the task; no independent stakeholder validation of this interpretation."
+      }
+    },
+    {
+      "id": "R3",
+      "statement": "Rewrite current specifications with ASD-STE100 vocabulary and grammar.",
+      "origin": "human",
+      "source": "review",
+      "locator": "User authority and Guarantee comparison",
+      "validation": {
+        "status": "accepted",
+        "reviewer": "implementing agent interpreting explicit user instructions",
+        "rationale": "Explicit user requests recorded in the task; no independent stakeholder validation of this interpretation."
+      }
+    }
+  ],
+  "obligations": [
+    {
+      "id": "O1",
+      "statement": "Review and check the changed contract, retained guarantees, installation, runtime and language within the recorded scope.",
+      "requirements": [
+        "R1",
+        "R2",
+        "R3"
+      ],
+      "artifacts": [
+        "review",
+        "snapshot",
+        "checks",
+        "catalog"
+      ],
+      "dependsOn": [],
+      "assumptions": [
+        "Sequential controlled runtime observations in this Python environment.",
+        "Root inputs must match the frozen snapshot; installed backend and external catalog remain environment dependencies.",
+        "Language review is by the implementing agent; no independent certification."
+      ],
+      "catalog": [
+        {
+          "id": "urn:csabs:concept/HoareTriple",
+          "mapping": {
+            "carrier": "Pairs of pre-operation and post-operation states: text, file bytes, metadata and operation outcomes.",
+            "equality": "Unicode body equality, byte equality outside target spans, finite tag-set equality, and exact recorded outcomes.",
+            "operations": "Finite independent policy functions and controlled production commands, with exceptional outcomes stated separately.",
+            "assumptions": "Partial correctness over terminating observed operations; not a termination assertion.",
+            "scope": "Frozen specification and code, finite policy carriers and temporary-store runtime traces.",
+            "limitations": "No universal refinement, live terminal, arbitrary agent behavior, platform matrix, concurrency or power-loss proof."
+          }
+        }
+      ],
+      "evidenceRequired": [
+        "bounded",
+        "test",
+        "review"
+      ],
+      "checks": [
+        {
+          "id": "finite",
+          "kind": "bounded",
+          "argv": [
+            "python3",
+            "checks.py",
+            "bounded"
+          ],
+          "scope": "Independent finite policy bounds and historical counterexamples."
+        },
+        {
+          "id": "runtime",
+          "kind": "test",
+          "argv": [
+            "python3",
+            "checks.py",
+            "test"
+          ],
+          "scope": "Production regression and backend observations with temporary stores."
+        },
+        {
+          "id": "inspection",
+          "kind": "review",
+          "argv": [
+            "python3",
+            "checks.py",
+            "review"
+          ],
+          "scope": "Recorded semantic/language review, source match, removed dependency inspection, and current installation.",
+          "reviewer": "implementing agent",
+          "rationale": "Postimplementation self-review of the recorded obligations; no independent audit."
+        }
+      ]
+    }
+  ]
+}
