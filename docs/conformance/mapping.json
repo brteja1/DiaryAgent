@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "version": "1.2",
-  "reviewed_implementation_revision": "Working-tree review, 12 December 2026; exact source fingerprints below",
+  "version": "1.3",
+  "reviewed_implementation_revision": "Working-tree capture-helper review, 12 December 2026; exact source fingerprints below",
   "specification": "docs/Specification.md",
-  "specification_version": "1.1",
-  "specification_sha256": "ef99fb95e4664ee498267250f396b4589c8e5fe3e7e32921bedec337af0af10a",
+  "specification_version": "1.2",
+  "specification_sha256": "d47cc340d5d31058dc704a2a0f05155df01476527ebb39895f72e7252b88c190",
   "catalog_revision": "15bbc590a8c18289464cddaeef4ba5fdb323fc2a",
   "catalog_source_sha256": {
     "concepts/HoareTriple.md": "54baffbb45cf2a0d65df4abfb49c52449c0f9367b27e2f81c29afed5882f17d2",
@@ -30,8 +30,9 @@
     "diary_agent_app/viewer.py": "f9330efa63c8c85498f1b6e155611deaebc5c1da11aaa744e18064eabbac418b",
     "scripts/install.py": "f5b7fac50a86dd344d804328383dcab9164c0b620ccd73629177705c875ec5cf",
     "requirements.txt": "393e1bbc77239375bb44f8291c2bb520026ca9d129f533c5aa052e492995e0a9",
-    "ai/skills/diary-assist/SKILL.md": "5d48a52cf6d372d9d7646e35f4ee0fe588c4932001f2691f24c6422e1212703b",
-    "ai/skills/diary-capture/SKILL.md": "03a971279aa29b52c40e9e69c22df26346d0e6d7effd0c1cbd1215b1dd88ccbd"
+    "ai/skills/diary-assist/SKILL.md": "6bed306ff96296da98aedf1fdd2fe61ad32ab5ac3f6fccaf204f891ac1165bff",
+    "ai/skills/diary-capture/SKILL.md": "0519171cad42f3cf5ce49f24bb1fff16be02c8ed542545e18a25f91441ea15ff",
+    "scripts/capture_note.py": "98bbc6aaf639f6e2494d57c243127f75c3458da8899716ccebe6afa77dd3d8f4"
   },
   "profiles": {
     "direct-contract": {
@@ -561,7 +562,7 @@
     {
       "id": "O-CAP-01",
       "clause": "CAP-01",
-      "specification_locator": "docs/Specification.md:84",
+      "specification_locator": "docs/Specification.md:86",
       "symbols": [
         "ui.launch_editor",
         "service.DiaryAgent._append_body"
@@ -581,7 +582,7 @@
     {
       "id": "O-CAP-02",
       "clause": "CAP-02",
-      "specification_locator": "docs/Specification.md:85",
+      "specification_locator": "docs/Specification.md:87",
       "symbols": [
         "commands._capture_in_editor",
         "ui.launch_editor"
@@ -601,7 +602,7 @@
     {
       "id": "O-CAP-03",
       "clause": "CAP-03",
-      "specification_locator": "docs/Specification.md:86",
+      "specification_locator": "docs/Specification.md:88",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md"
       ],
@@ -618,7 +619,7 @@
     {
       "id": "O-CAP-04",
       "clause": "CAP-04",
-      "specification_locator": "docs/Specification.md:87",
+      "specification_locator": "docs/Specification.md:89",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md",
         "ai/skills/diary-capture/SKILL.md"
@@ -636,7 +637,7 @@
     {
       "id": "O-CAP-05",
       "clause": "CAP-05",
-      "specification_locator": "docs/Specification.md:88",
+      "specification_locator": "docs/Specification.md:90",
       "symbols": [
         "ui.launch_editor",
         "ai/skills/diary-assist/SKILL.md"
@@ -654,7 +655,7 @@
     {
       "id": "O-CAP-06",
       "clause": "CAP-06",
-      "specification_locator": "docs/Specification.md:89",
+      "specification_locator": "docs/Specification.md:91",
       "symbols": [
         "commands._capture_text",
         "commands._capture_in_editor",
@@ -681,7 +682,7 @@
     {
       "id": "O-CAP-13",
       "clause": "CAP-13",
-      "specification_locator": "docs/Specification.md:96",
+      "specification_locator": "docs/Specification.md:98",
       "symbols": [
         "commands._capture_text",
         "ui.launch_editor"
@@ -701,7 +702,7 @@
     {
       "id": "O-CAP-07",
       "clause": "CAP-07",
-      "specification_locator": "docs/Specification.md:90",
+      "specification_locator": "docs/Specification.md:92",
       "symbols": [
         "commands._capture_in_editor"
       ],
@@ -720,7 +721,7 @@
     {
       "id": "O-CAP-08",
       "clause": "CAP-08",
-      "specification_locator": "docs/Specification.md:91",
+      "specification_locator": "docs/Specification.md:93",
       "symbols": [
         "ui.launch_editor"
       ],
@@ -741,7 +742,7 @@
     {
       "id": "O-CAP-09",
       "clause": "CAP-09",
-      "specification_locator": "docs/Specification.md:92",
+      "specification_locator": "docs/Specification.md:94",
       "symbols": [
         "commands._capture_text"
       ],
@@ -760,7 +761,7 @@
     {
       "id": "O-CAP-10",
       "clause": "CAP-10",
-      "specification_locator": "docs/Specification.md:93",
+      "specification_locator": "docs/Specification.md:95",
       "symbols": [
         "commands._capture_text",
         "commands._capture_in_editor",
@@ -787,7 +788,7 @@
     {
       "id": "O-CAP-11",
       "clause": "CAP-11",
-      "specification_locator": "docs/Specification.md:94",
+      "specification_locator": "docs/Specification.md:96",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md",
         "service.DiaryAgent.append_entry_verbatim"
@@ -807,7 +808,7 @@
     {
       "id": "O-CAP-12",
       "clause": "CAP-12",
-      "specification_locator": "docs/Specification.md:95",
+      "specification_locator": "docs/Specification.md:97",
       "symbols": [
         "commands._capture_text"
       ],
@@ -826,7 +827,7 @@
     {
       "id": "O-TODO-01",
       "clause": "TODO-01",
-      "specification_locator": "docs/Specification.md:100",
+      "specification_locator": "docs/Specification.md:102",
       "symbols": [
         "core.TODO_RE",
         "core.todo_with_state",
@@ -850,7 +851,7 @@
     {
       "id": "O-TODO-02",
       "clause": "TODO-02",
-      "specification_locator": "docs/Specification.md:101",
+      "specification_locator": "docs/Specification.md:103",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md"
       ],
@@ -869,7 +870,7 @@
     {
       "id": "O-TODO-03",
       "clause": "TODO-03",
-      "specification_locator": "docs/Specification.md:102",
+      "specification_locator": "docs/Specification.md:104",
       "symbols": [
         "commands.run_todos",
         "ui.select_pending_tasks",
@@ -891,7 +892,7 @@
     {
       "id": "O-TODO-04",
       "clause": "TODO-04",
-      "specification_locator": "docs/Specification.md:103",
+      "specification_locator": "docs/Specification.md:105",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md"
       ],
@@ -910,7 +911,7 @@
     {
       "id": "O-TODO-05",
       "clause": "TODO-05",
-      "specification_locator": "docs/Specification.md:104",
+      "specification_locator": "docs/Specification.md:106",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md"
       ],
@@ -929,7 +930,7 @@
     {
       "id": "O-TODO-06",
       "clause": "TODO-06",
-      "specification_locator": "docs/Specification.md:105",
+      "specification_locator": "docs/Specification.md:107",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md"
       ],
@@ -946,7 +947,7 @@
     {
       "id": "O-TODO-07",
       "clause": "TODO-07",
-      "specification_locator": "docs/Specification.md:106",
+      "specification_locator": "docs/Specification.md:108",
       "symbols": [
         "commands.run_capture",
         "commands.run_todos",
@@ -965,7 +966,7 @@
     {
       "id": "O-TODO-08",
       "clause": "TODO-08",
-      "specification_locator": "docs/Specification.md:107",
+      "specification_locator": "docs/Specification.md:109",
       "symbols": [
         "todo_metadata.parsed_due_date",
         "models.PendingTask.due_status",
@@ -989,7 +990,7 @@
     {
       "id": "O-TODO-09",
       "clause": "TODO-09",
-      "specification_locator": "docs/Specification.md:108",
+      "specification_locator": "docs/Specification.md:110",
       "symbols": [
         "commands.run_todos"
       ],
@@ -1008,7 +1009,7 @@
     {
       "id": "O-TODO-10",
       "clause": "TODO-10",
-      "specification_locator": "docs/Specification.md:109",
+      "specification_locator": "docs/Specification.md:111",
       "symbols": [
         "models.PendingTask.source_snapshot",
         "service.DiaryAgent.scan_pending_tasks",
@@ -1029,7 +1030,7 @@
     {
       "id": "O-VIEW-01",
       "clause": "VIEW-01",
-      "specification_locator": "docs/Specification.md:113",
+      "specification_locator": "docs/Specification.md:115",
       "symbols": [
         "commands.run_show_day",
         "service.DiaryAgent.latest_diary_file"
@@ -1052,7 +1053,7 @@
     {
       "id": "O-VIEW-02",
       "clause": "VIEW-02",
-      "specification_locator": "docs/Specification.md:114",
+      "specification_locator": "docs/Specification.md:116",
       "symbols": [
         "commands.run_show_day",
         "viewer.show_diary_entry"
@@ -1076,7 +1077,7 @@
     {
       "id": "O-VIEW-03",
       "clause": "VIEW-03",
-      "specification_locator": "docs/Specification.md:115",
+      "specification_locator": "docs/Specification.md:117",
       "symbols": [
         "service.DiaryAgent.dated_diary_files",
         "service.DiaryAgent.adjacent_entry",
@@ -1099,7 +1100,7 @@
     {
       "id": "O-VIEW-04",
       "clause": "VIEW-04",
-      "specification_locator": "docs/Specification.md:116",
+      "specification_locator": "docs/Specification.md:118",
       "symbols": [
         "viewer.show_diary_entry",
         "service.DiaryAgent.toggle_todo",
@@ -1121,7 +1122,7 @@
     {
       "id": "O-VIEW-05",
       "clause": "VIEW-05",
-      "specification_locator": "docs/Specification.md:117",
+      "specification_locator": "docs/Specification.md:119",
       "symbols": [
         "viewer.show_diary_entry",
         "service.DiaryAgent.delete_section",
@@ -1143,7 +1144,7 @@
     {
       "id": "O-VIEW-06",
       "clause": "VIEW-06",
-      "specification_locator": "docs/Specification.md:118",
+      "specification_locator": "docs/Specification.md:120",
       "symbols": [
         "viewer.show_diary_entry"
       ],
@@ -1163,7 +1164,7 @@
     {
       "id": "O-VIEW-07",
       "clause": "VIEW-07",
-      "specification_locator": "docs/Specification.md:119",
+      "specification_locator": "docs/Specification.md:121",
       "symbols": [
         "viewer.show_diary_entry",
         "ui._prompt_should_run_in_thread",
@@ -1183,7 +1184,7 @@
     {
       "id": "O-VIEW-08",
       "clause": "VIEW-08",
-      "specification_locator": "docs/Specification.md:120",
+      "specification_locator": "docs/Specification.md:122",
       "symbols": [
         "markdown.DiaryDocument.replace_body",
         "markdown.DiaryDocument.delete_section",
@@ -1207,7 +1208,7 @@
     {
       "id": "O-VIEW-09",
       "clause": "VIEW-09",
-      "specification_locator": "docs/Specification.md:121",
+      "specification_locator": "docs/Specification.md:123",
       "symbols": [
         "markdown.DiaryDocument.unique_section",
         "service.DiaryAgent.update_section",
@@ -1229,7 +1230,7 @@
     {
       "id": "O-TAG-01",
       "clause": "TAG-01",
-      "specification_locator": "docs/Specification.md:125",
+      "specification_locator": "docs/Specification.md:127",
       "symbols": [
         "core.default_htfs_path",
         "htfs_adapter.HTFSAdapter.require_backend",
@@ -1255,7 +1256,7 @@
     {
       "id": "O-TAG-02",
       "clause": "TAG-02",
-      "specification_locator": "docs/Specification.md:126",
+      "specification_locator": "docs/Specification.md:128",
       "symbols": [
         "models.DiarySection.section_id",
         "htfs_adapter.HTFSAdapter.resource_path_for_section",
@@ -1278,7 +1279,7 @@
     {
       "id": "O-TAG-03",
       "clause": "TAG-03",
-      "specification_locator": "docs/Specification.md:127",
+      "specification_locator": "docs/Specification.md:129",
       "symbols": [
         "ui.prompt_for_section_tags",
         "commands.run_tags_apply"
@@ -1299,7 +1300,7 @@
     {
       "id": "O-TAG-04",
       "clause": "TAG-04",
-      "specification_locator": "docs/Specification.md:128",
+      "specification_locator": "docs/Specification.md:130",
       "symbols": [
         "core.resource_tags_for_specs",
         "htfs_adapter.HTFSAdapter.add_tags",
@@ -1323,7 +1324,7 @@
     {
       "id": "O-TAG-05",
       "clause": "TAG-05",
-      "specification_locator": "docs/Specification.md:129",
+      "specification_locator": "docs/Specification.md:131",
       "symbols": [
         "commands.run_tags_apply",
         "service.DiaryAgent.set_section_tags"
@@ -1344,7 +1345,7 @@
     {
       "id": "O-TAG-06",
       "clause": "TAG-06",
-      "specification_locator": "docs/Specification.md:130",
+      "specification_locator": "docs/Specification.md:132",
       "symbols": [
         "commands.run_tags_delete",
         "service.DiaryAgent.delete_taxonomy_tags",
@@ -1367,7 +1368,7 @@
     {
       "id": "O-TAG-07",
       "clause": "TAG-07",
-      "specification_locator": "docs/Specification.md:131",
+      "specification_locator": "docs/Specification.md:133",
       "symbols": [
         "ui.prompt_for_section_tags",
         "viewer.show_diary_entry",
@@ -1392,7 +1393,7 @@
     {
       "id": "O-PERSIST-01",
       "clause": "PERSIST-01",
-      "specification_locator": "docs/Specification.md:132",
+      "specification_locator": "docs/Specification.md:134",
       "symbols": [
         "persistence.DiaryPersistence.content_change",
         "persistence.DiaryPersistence._finish",
@@ -1416,7 +1417,7 @@
     {
       "id": "O-PERSIST-02",
       "clause": "PERSIST-02",
-      "specification_locator": "docs/Specification.md:133",
+      "specification_locator": "docs/Specification.md:135",
       "symbols": [
         "persistence.OperationJournal.create",
         "persistence.DiaryPersistence._prepare",
@@ -1445,7 +1446,7 @@
     {
       "id": "O-PERSIST-03",
       "clause": "PERSIST-03",
-      "specification_locator": "docs/Specification.md:134",
+      "specification_locator": "docs/Specification.md:136",
       "symbols": [
         "persistence.PersistenceError",
         "persistence.DiaryPersistence._fail",
@@ -1474,7 +1475,7 @@
     {
       "id": "O-PERSIST-04",
       "clause": "PERSIST-04",
-      "specification_locator": "docs/Specification.md:135",
+      "specification_locator": "docs/Specification.md:137",
       "symbols": [
         "persistence.DiaryPersistence.retry",
         "persistence.DiaryPersistence._guard_content",
@@ -1503,7 +1504,7 @@
     {
       "id": "O-PERSIST-05",
       "clause": "PERSIST-05",
-      "specification_locator": "docs/Specification.md:136",
+      "specification_locator": "docs/Specification.md:138",
       "symbols": [
         "persistence.OperationJournal.save",
         "persistence.DiaryPersistence._step",
@@ -1531,7 +1532,7 @@
     {
       "id": "O-SEARCH-01",
       "clause": "SEARCH-01",
-      "specification_locator": "docs/Specification.md:140",
+      "specification_locator": "docs/Specification.md:142",
       "symbols": [
         "commands.run_search",
         "service.DiaryAgent.search",
@@ -1554,7 +1555,7 @@
     {
       "id": "O-SEARCH-02",
       "clause": "SEARCH-02",
-      "specification_locator": "docs/Specification.md:141",
+      "specification_locator": "docs/Specification.md:143",
       "symbols": [
         "commands._section_ids_for_tag_expression",
         "commands.run_search",
@@ -1577,7 +1578,7 @@
     {
       "id": "O-SEARCH-03",
       "clause": "SEARCH-03",
-      "specification_locator": "docs/Specification.md:142",
+      "specification_locator": "docs/Specification.md:144",
       "symbols": [
         "commands.run_search"
       ],
@@ -1594,7 +1595,7 @@
     {
       "id": "O-SEARCH-04",
       "clause": "SEARCH-04",
-      "specification_locator": "docs/Specification.md:143",
+      "specification_locator": "docs/Specification.md:145",
       "symbols": [
         "ai/skills/diary-assist/SKILL.md"
       ],
@@ -1611,7 +1612,7 @@
     {
       "id": "O-SEARCH-05",
       "clause": "SEARCH-05",
-      "specification_locator": "docs/Specification.md:144",
+      "specification_locator": "docs/Specification.md:146",
       "symbols": [
         "commands.run_search"
       ],
@@ -1628,7 +1629,7 @@
     {
       "id": "O-SEARCH-06",
       "clause": "SEARCH-06",
-      "specification_locator": "docs/Specification.md:145",
+      "specification_locator": "docs/Specification.md:147",
       "symbols": [
         "commands.run_search",
         "service.DiaryAgent.search"
@@ -1646,7 +1647,7 @@
     {
       "id": "O-QUAL-01",
       "clause": "QUAL-01",
-      "specification_locator": "docs/Specification.md:146",
+      "specification_locator": "docs/Specification.md:148",
       "symbols": [
         "diary_agent_app/markdown.py",
         "requirements.txt"
@@ -1664,7 +1665,7 @@
     {
       "id": "O-QUAL-02",
       "clause": "QUAL-02",
-      "specification_locator": "docs/Specification.md:147",
+      "specification_locator": "docs/Specification.md:149",
       "symbols": [
         "ui.launch_editor"
       ],
@@ -1681,7 +1682,7 @@
     {
       "id": "O-QUAL-03",
       "clause": "QUAL-03",
-      "specification_locator": "docs/Specification.md:148",
+      "specification_locator": "docs/Specification.md:150",
       "symbols": [
         "cli.main",
         "commands._capture_in_editor"
@@ -1708,7 +1709,7 @@
     {
       "id": "O-QUAL-04",
       "clause": "QUAL-04",
-      "specification_locator": "docs/Specification.md:149",
+      "specification_locator": "docs/Specification.md:151",
       "symbols": [
         "service.DiaryAgent.day_file",
         "models.DiarySection.section_id",
@@ -1761,7 +1762,7 @@
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+      "scope": "Skills inspected for taxonomy discovery, tag proposal/consent, additive application/readback and tag-aware retrieval; DEC-H2 in capture-helper task record. Existing runtime tests do not prove live agent compliance. Installer platform limits remain unchanged."
     },
     {
       "id": "O-AGENT-02",
@@ -1779,7 +1780,7 @@
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+      "scope": "Skills inspected for taxonomy discovery, tag proposal/consent, additive application/readback and tag-aware retrieval; DEC-H2 in capture-helper task record. Existing runtime tests do not prove live agent compliance. Installer platform limits remain unchanged."
     },
     {
       "id": "O-AGENT-03",
@@ -1796,7 +1797,35 @@
       "tests": [],
       "probes": [],
       "inspection_status": "supported_within_scope",
-      "scope": "Installer executed in the project environment; skills inspected as instructions. No clean-machine matrix or universal agent behavior proof."
+      "scope": "Skills inspected for taxonomy discovery, tag proposal/consent, additive application/readback and tag-aware retrieval; DEC-H2 in capture-helper task record. Existing runtime tests do not prove live agent compliance. Installer platform limits remain unchanged."
+    },
+    {
+      "id": "O-AGENT-04",
+      "clause": "AGENT-04",
+      "specification_locator": "docs/Specification.md:82",
+      "symbols": [
+        "scripts/capture_note.py:capture_file",
+        "scripts/capture_note.py:main",
+        "ai/skills/diary-capture/SKILL.md"
+      ],
+      "catalog_profile": "store",
+      "representation": "UTF-8 input bytes are preserved by decoding into one literal CLI argument. Before/after byte equality verifies the generated append frame; failures remain explicit. Partial correctness does not promise durability, isolation or successful I/O.",
+      "admissible_inputs": "Accepted UTF-8 file without NUL, valid diary day and configured backend. Invalid input must not start capture.",
+      "allowed_outcomes": "Give a capture helper for an approved UTF-8 file and an optional diary day. Reject invalid UTF-8 and NUL before capture. Use unattended capture once, without automatic retries, and keep valid input bytes. Verify the body, then report the file and section or a no-change outcome. Distinguish errors before capture from uncertain results after capture starts. The helper gives neither user acceptance nor isolation from concurrent writers.",
+      "authority": "Specification v1.2 AGENT-04; user requested reusable capture support",
+      "tests": [
+        "test_capture_exact_body_and_observed_section",
+        "test_empty_body_is_no_change",
+        "test_reject_input_before_capture",
+        "test_uncertainty_never_replays_capture",
+        "test_missing_input_json",
+        "test_missing_config_does_not_prompt",
+        "test_process_cannot_start",
+        "test_real_process_capture"
+      ],
+      "probes": [],
+      "inspection_status": "supported_within_scope",
+      "scope": "15 focused tests: real CLI/storage with process-boundary fault injection and a real subprocess using an isolated test home. No real diary modified. Byte framing checked, approval remains instructional. No concurrent-writer or durability claim. Rationale: mathematical-abstractions-formal-reasoning/capture-helper/README.md."
     }
   ],
   "design_choices": [

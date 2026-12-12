@@ -59,6 +59,30 @@ If content storage succeeds but metadata fails, keep the operation ID. Inspect `
 
 Read [diary-assist](ai/skills/diary-assist/SKILL.md) for note proposals, TODO review, answers from diary excerpts, tag suggestions, and tag-filter assistance. Read [diary-capture](ai/skills/diary-capture/SKILL.md) to save supplied text or an accepted proposal. Any local agent can read these skills and use the existing CLI. No agent framework runs inside Diary Agent.
 
+To register both skills with Claude Code or Codex, run from this checkout:
+
+```bash
+python3 scripts/install_skills.py --agent claude
+python3 scripts/install_skills.py --agent codex
+# Or register with both:
+python3 scripts/install_skills.py --agent both
+```
+
+The script creates directory symlinks in `~/.claude/skills` for Claude Code and `~/.agents/skills` for Codex. Add `--dry-run` to preview. For a custom skill directory, use `--agent codex --skills-dir ~/.codex/skills` (or `--agent claude --skills-dir PATH`). Correct existing links stay in place. Conflicting files, directories, and links cause an error before link creation. Filesystem errors can leave some new links; rerun after resolving the error. Links follow checkout updates, so keep the checkout in place. Resolve a skill directory symlink to find the source checkout. Restart the agent if the skills do not appear. To unregister a skill, remove its destination symlink only.
+
+The default locations follow the [Claude Code skill documentation](https://code.claude.com/docs/en/skills) and [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills).
+
+The skills inspect the existing taxonomy, propose relevant tags alongside notes, apply authorized additions to the verified saved section, and check them with `tags show`. They also use tag filters for retrieval. A save request alone does not authorize tagging; accepted tags or a request to select and apply tags does.
+
+For approved notes in a UTF-8 file, use the supported helper:
+
+```bash
+.venv/bin/python scripts/capture_note.py --file /absolute/path/to/accepted-note.md
+# Add --day=25_03_2026 for a backfill.
+```
+
+It preserves the body, calls unattended capture once, and returns JSON with a verified file and section reference. Empty input reports `no_change`. Failures report `not_started` or `uncertain`; inspect uncertain writes before retrying. User acceptance stays in the skill workflow.
+
 ## Development
 
 [Specification.md](docs/Specification.md) is the behavior authority. [Requirements.md](docs/Requirements.md) is the feature index. [Design.md](docs/Design.md) describes module boundaries. See [Testing.md](docs/Testing.md) for checks and evidence limits, and [AGENTS.md](AGENTS.md) for contributor instructions.

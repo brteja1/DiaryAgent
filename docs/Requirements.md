@@ -1,6 +1,6 @@
 # Requirements index
 
-Version: 1.1. Date: 12 December 2026.
+Version: 1.2. Date: 12 December 2026.
 
 [Specification.md](Specification.md) gives the behavior requirements. This document is an index. Each row refers to stable requirement IDs.
 
@@ -11,7 +11,7 @@ Version: 1.1. Date: 12 December 2026.
 | Commands and exit codes | CLI-01/02 |
 | Configuration | CFG-01–04 |
 | Pinned HTFS and isolated installation | DEP-01–03 |
-| External AI agent skills and user acceptance | AGENT-01–03 |
+| External AI agent skills and user acceptance | AGENT-01–04 |
 | Note capture and same last storage | CAP-01–13 |
 | TODO state, metadata, and selection guards | TODO-01–10 |
 | Day navigation, section changes, and terminal safety | VIEW-01–09 |

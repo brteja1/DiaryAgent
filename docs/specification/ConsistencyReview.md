@@ -1,6 +1,6 @@
 # Specification consistency review
 
-Version: 1.1. Date: 12 December 2026.
+Version: 1.2. Date: 12 December 2026.
 
 ## Assessment
 
@@ -40,3 +40,5 @@ The independent finite checks cover consent and append outcomes. Runtime tests c
 [STE.md](STE.md) records the language reference and technical terms. The review uses the official dictionary and grammar rules. A word count alone cannot show language conformance.
 
 `evidence.json` records the finite checker output and source hashes. Source changes make earlier evidence stale. The conformance mapping records application observations independently. No theorem witness, universal refinement result, durability proof, or concurrency proof is supplied.
+
+AGENT-04 (specification 1.2) adds a file-based CLI helper. Its byte-preservation and acceptance rules retain CAP-10 and AGENT-02. The no-retry rule retains PERSIST-02. Input validation happens before capture; the day is resolved once. Empty input has an explicit no-change outcome. This is a scoped editorial consistency argument, not a new solver or finite-model result. Helper runtime evidence is in the capture-helper task record.

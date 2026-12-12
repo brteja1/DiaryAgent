@@ -67,3 +67,5 @@ There is no independent language certification.
 Sentence counts alone do not show conformance to the language standard.
 Runtime tests and finite mathematical checks do not check all language rules.
 A later edit needs a new language review.
+
+The specification 1.2 extension adds AGENT-04. Its six sentences retain the earlier language limits. UTF-8 and NUL are technical data terms: UTF-8 is the file encoding; NUL is the zero code point, which a CLI argument cannot contain. This review does not certify compliance.

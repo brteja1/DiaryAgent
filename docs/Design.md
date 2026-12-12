@@ -27,3 +27,5 @@ Operational mutations use the persistence coordinator. It records intent before 
 Section changes use unique timestamp IDs and exact source spans. Resource paths must resolve to immediate Markdown files within the diary boundary. TODO selections retain snapshots and raw task identity and reject affected-file drift before writes. These checks do not provide isolation after validation.
 
 The installer uses an isolated `.venv`. Dependency installation and verification do not initialize a user diary. Tests use temporary roots and controlled failure boundaries. See [HTFS.md](HTFS.md), [Testing.md](Testing.md), and [conformance/ConformanceReview.md](conformance/ConformanceReview.md).
+
+The external `scripts/capture_note.py` helper reads an approved UTF-8 file, resolves the day through core, and invokes the stable CLI once. It checks the exact appended body against before/after file bytes and returns JSON. It uses no storage internals and does not retry content writes. This check does not isolate concurrent writers.

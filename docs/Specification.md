@@ -1,6 +1,6 @@
 # Diary Agent specification
 
-Version: 1.1. Date: 12 December 2026.
+Version: 1.2. Date: 12 December 2026.
 
 ## 1. Authority and terms
 
@@ -78,6 +78,8 @@ D-01 through D-12 stay approved, except for the changes recorded under D-13. Ins
 - **AGENT-01**: Give skills for note proposals, TODO review, search answers, tag suggestions, and tag-filter aid. Keep these skills outside the runtime. A skill must read the applicable CLI contract before use.
 - **AGENT-02**: Show the full generated note proposal before storage. Get user acceptance for the full proposal. A request to generate text is not acceptance. Save supplied final text without changes. Use the diary-capture skill for storage and uncertain outcomes.
 - **AGENT-03**: Use retrieved excerpts for search answers. Give source file and section references. Tell the user when the evidence is not sufficient. Suggest existing tags without automatic application. Apply tags or complete tasks only when the user requests that action.
+
+- **AGENT-04**: Give a capture helper for an approved UTF-8 file and an optional diary day. Reject invalid UTF-8 and NUL before capture. Use unattended capture once, without automatic retries, and keep valid input bytes. Verify the body, then report the file and section or a no-change outcome. Distinguish errors before capture from uncertain results after capture starts. The helper gives neither user acceptance nor isolation from concurrent writers.
 
 ## 5. Capture
 

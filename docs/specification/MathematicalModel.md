@@ -1,6 +1,6 @@
 # Mathematical model
 
-Version: 1.1. Date: 12 December 2026.
+Version: 1.2. Date: 12 December 2026.
 
 ## Purpose and limits
 
@@ -60,3 +60,7 @@ For TODO selection, the state includes listed raw tasks and file snapshots. Inva
 [ConsistencyReview.md](ConsistencyReview.md) gives the current assessment. `evidence.json` records the executed bounds and input hashes. Runtime evidence belongs in [ConformanceReview.md](../conformance/ConformanceReview.md).
 
 The checks do not show global consistency, arbitrary text semantics, implementation refinement, live terminal behavior, live agent behavior, or concurrent execution safety.
+
+## Capture helper extension (specification 1.2)
+
+AGENT-04 uses the same byte-preservation and single-attempt constraints. The new helper delegates date and storage rules to the existing CLI. Its before/after check observes one append; it does not make storage atomic. See [the task record](../../mathematical-abstractions-formal-reasoning/capture-helper/README.md), ARG-H1 and TEST-H1. No new independent finite model is claimed for this helper.

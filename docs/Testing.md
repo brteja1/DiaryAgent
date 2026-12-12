@@ -17,3 +17,5 @@ D-13 removes tests for retired built-in proposal APIs. Those tests are supersede
 The finite specification checker implements independent reference models. It reproduces historical conflicts and checks selected current policies over stated finite carriers. It does not call runtime code. The conformance checker compares controlled runtime traces with the mapped obligations and runs the suite. Static inspection, executable comparisons and unchecked scope remain separate in its evidence.
 
 Tests include requirement IDs and claim-to-observation descriptions. Tests and finite checks do not establish universal refinement, arbitrary text semantics, terminal integration, live agent behavior, durability, or concurrency safety. Review mapped changes before refreshing source fingerprints.
+
+Run `.venv/bin/python -m pytest -q tests/test_capture_helper.py` for AGENT-04. The helper tests observe process arguments, real temporary diary bytes, no-change outcomes, rejected inputs and uncertainty without replay. Process dispatch is controlled in these tests; a separate subprocess smoke check is recorded in the task rationale.
